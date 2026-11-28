@@ -22,6 +22,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from financial_reports_generated_client.models.company_minimal import CompanyMinimal
+from financial_reports_generated_client.models.line_role_enum import LineRoleEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -41,7 +42,9 @@ class ISIN(BaseModel):
     market_sector: StrictStr = Field(description="Market sector classification from OpenFIGI (e.g., Equity, Govt, Corp).")
     exch_code: StrictStr = Field(description="Exchange code where this security is listed (e.g., GY, US, LN).")
     figi_last_updated: Optional[datetime] = Field(description="When OpenFIGI was last checked for this ISIN. Also set when OpenFIGI returned no match, in which case the FIGI fields above keep their earlier values.")
-    __properties: ClassVar[List[str]] = ["code", "is_primary", "company", "figi", "composite_figi", "share_class_figi", "security_type", "security_type2", "market_sector", "exch_code", "figi_last_updated"]
+    line_role: LineRoleEnum = Field(description="What this ISIN is to the company: `primary` (the primary ISIN), `former_primary` (an earlier ISIN of the primary line, replaced after a redenomination, split, conversion or re-registration), `share_class` (another share class), `other_instrument` (debt, warrants and other instruments) or `unclassified` (no classification published with a FIGI). To follow the ordinary share across an ISIN change, take the `primary` ISIN plus its `former_primary` ones.")
+    primary_until: Optional[datetime] = Field(description="`former_primary` only: when we stopped treating this ISIN as the company's primary (UTC). That is the date of our record, not the date the change took effect. Null where we did not observe it.")
+    __properties: ClassVar[List[str]] = ["code", "is_primary", "company", "figi", "composite_figi", "share_class_figi", "security_type", "security_type2", "market_sector", "exch_code", "figi_last_updated", "line_role", "primary_until"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +87,8 @@ class ISIN(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "code",
@@ -97,6 +102,8 @@ class ISIN(BaseModel):
             "market_sector",
             "exch_code",
             "figi_last_updated",
+            "line_role",
+            "primary_until",
         ])
 
         _dict = self.model_dump(
@@ -111,6 +118,11 @@ class ISIN(BaseModel):
         # and model_fields_set contains the field
         if self.figi_last_updated is None and "figi_last_updated" in self.model_fields_set:
             _dict['figi_last_updated'] = None
+
+        # set to None if primary_until (nullable) is None
+        # and model_fields_set contains the field
+        if self.primary_until is None and "primary_until" in self.model_fields_set:
+            _dict['primary_until'] = None
 
         return _dict
 
@@ -134,7 +146,9 @@ class ISIN(BaseModel):
             "security_type2": obj.get("security_type2"),
             "market_sector": obj.get("market_sector"),
             "exch_code": obj.get("exch_code"),
-            "figi_last_updated": obj.get("figi_last_updated")
+            "figi_last_updated": obj.get("figi_last_updated"),
+            "line_role": obj.get("line_role"),
+            "primary_until": obj.get("primary_until")
         })
         return _obj
 

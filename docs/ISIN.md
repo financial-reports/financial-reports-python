@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **market_sector** | **str** | Market sector classification from OpenFIGI (e.g., Equity, Govt, Corp). | [readonly] 
 **exch_code** | **str** | Exchange code where this security is listed (e.g., GY, US, LN). | [readonly] 
 **figi_last_updated** | **datetime** | When OpenFIGI was last checked for this ISIN. Also set when OpenFIGI returned no match, in which case the FIGI fields above keep their earlier values. | [readonly] 
+**line_role** | [**LineRoleEnum**](LineRoleEnum.md) | What this ISIN is to the company: &#x60;primary&#x60; (the primary ISIN), &#x60;former_primary&#x60; (an earlier ISIN of the primary line, replaced after a redenomination, split, conversion or re-registration), &#x60;share_class&#x60; (another share class), &#x60;other_instrument&#x60; (debt, warrants and other instruments) or &#x60;unclassified&#x60; (no classification published with a FIGI). To follow the ordinary share across an ISIN change, take the &#x60;primary&#x60; ISIN plus its &#x60;former_primary&#x60; ones. | [readonly] 
+**primary_until** | **datetime** | &#x60;former_primary&#x60; only: when we stopped treating this ISIN as the company&#39;s primary (UTC). That is the date of our record, not the date the change took effect. Null where we did not observe it. | [readonly] 
 
 ## Example
 

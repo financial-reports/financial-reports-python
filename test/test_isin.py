@@ -57,7 +57,9 @@ class TestISIN(unittest.TestCase):
                 security_type2 = '',
                 market_sector = '',
                 exch_code = '',
-                figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
+                figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                line_role = 'primary',
+                primary_until = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )
         else:
             return ISIN(
@@ -83,6 +85,8 @@ class TestISIN(unittest.TestCase):
                 market_sector = '',
                 exch_code = '',
                 figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
+                line_role = 'primary',
+                primary_until = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
         )
         """
 

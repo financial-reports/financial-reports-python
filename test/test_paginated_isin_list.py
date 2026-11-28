@@ -51,7 +51,9 @@ class TestPaginatedISINList(unittest.TestCase):
                         security_type2 = '', 
                         market_sector = '', 
                         exch_code = '', 
-                        figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        line_role = null, 
+                        primary_until = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
                 count_is_estimate = True
             )
@@ -70,7 +72,9 @@ class TestPaginatedISINList(unittest.TestCase):
                         security_type2 = '', 
                         market_sector = '', 
                         exch_code = '', 
-                        figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                        figi_last_updated = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                        line_role = null, 
+                        primary_until = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
         )
         """

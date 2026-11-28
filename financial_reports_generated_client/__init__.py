@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.4.214"
+__version__ = "1.4.215"
 
 # Define package exports
 __all__ = [
@@ -145,6 +145,7 @@ __all__ = [
     "Language",
     "LastStatusEnum",
     "LineItemDefinition",
+    "LineRoleEnum",
     "ListedStockExchange",
     "MajorHolding",
     "MarkdownBatchSearchHit",
@@ -360,6 +361,7 @@ from financial_reports_generated_client.models.kind_enum import KindEnum as Kind
 from financial_reports_generated_client.models.language import Language as Language
 from financial_reports_generated_client.models.last_status_enum import LastStatusEnum as LastStatusEnum
 from financial_reports_generated_client.models.line_item_definition import LineItemDefinition as LineItemDefinition
+from financial_reports_generated_client.models.line_role_enum import LineRoleEnum as LineRoleEnum
 from financial_reports_generated_client.models.listed_stock_exchange import ListedStockExchange as ListedStockExchange
 from financial_reports_generated_client.models.major_holding import MajorHolding as MajorHolding
 from financial_reports_generated_client.models.markdown_batch_search_hit import MarkdownBatchSearchHit as MarkdownBatchSearchHit
