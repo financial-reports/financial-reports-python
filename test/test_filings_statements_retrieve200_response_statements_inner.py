@@ -41,6 +41,20 @@ class TestFilingsStatementsRetrieve200ResponseStatementsInner(unittest.TestCase)
                 title = '',
                 role = '',
                 doc_lang = '',
+                foot_failures = [
+                    financial_reports_generated_client.models.filings_statements_retrieve_200_response_statements_inner_foot_failures_inner.filings_statements_retrieve_200_response_statements_inner_foot_failures_inner(
+                        concept = '', 
+                        dims = {
+                            'key' : ''
+                            }, 
+                        period_index = 56, 
+                        actual = '', 
+                        expected = '', 
+                        diff = '', 
+                        tolerance = '', 
+                        pinpointed = True, 
+                        withheld = True, )
+                    ],
                 periods = [
                     financial_reports_generated_client.models.companies_series_list_200_response_results_inner_latest_period.companies_series_list_200_response_results_inner_latest_period(
                         start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
@@ -78,6 +92,9 @@ class TestFilingsStatementsRetrieve200ResponseStatementsInner(unittest.TestCase)
                             ''
                             ], 
                         folded_member = True, 
+                        withheld_reasons = [
+                            ''
+                            ], 
                         children = [
                             None
                             ], )
@@ -124,6 +141,9 @@ class TestFilingsStatementsRetrieve200ResponseStatementsInner(unittest.TestCase)
                             ''
                             ], 
                         folded_member = True, 
+                        withheld_reasons = [
+                            ''
+                            ], 
                         children = [
                             None
                             ], )

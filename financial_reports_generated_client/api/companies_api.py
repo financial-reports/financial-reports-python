@@ -32,6 +32,7 @@ from financial_reports_generated_client.models.company_resolve_response import C
 from financial_reports_generated_client.models.next_annual_report import NextAnnualReport
 from financial_reports_generated_client.models.paginated_company_merge_list import PaginatedCompanyMergeList
 from financial_reports_generated_client.models.paginated_company_minimal_list import PaginatedCompanyMinimalList
+from financial_reports_generated_client.models.sector_kpi_company_response import SectorKpiCompanyResponse
 
 from financial_reports_generated_client.api_client import ApiClient, RequestSerialized
 from financial_reports_generated_client.api_response import ApiResponse
@@ -2856,6 +2857,416 @@ class CompaniesApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/companies/{id}/',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def companies_sector_kpis_retrieve(
+        self,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this company.")],
+        as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
+        fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
+        fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
+        include_history: Annotated[Optional[StrictBool], Field(description="When true, return all historical filing observations instead of deduplicating each period slot.")] = None,
+        include_predecessors: Annotated[Optional[StrictBool], Field(description="When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.")] = None,
+        metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        vertical: Annotated[Optional[StrictStr], Field(description="Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> SectorKpiCompanyResponse:
+        """Retrieve Company Sector KPIs
+
+        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_label, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+
+        :param id: A unique integer value identifying this company. (required)
+        :type id: int
+        :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
+        :type as_of: str
+        :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
+        :type fiscal_period: str
+        :param fiscal_year: Filter by exact fiscal year (e.g. 2025).
+        :type fiscal_year: int
+        :param include_history: When true, return all historical filing observations instead of deduplicating each period slot.
+        :type include_history: bool
+        :param include_predecessors: When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.
+        :type include_predecessors: bool
+        :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
+        :type metrics: str
+        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :type trust: str
+        :param vertical: Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
+        :type vertical: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._companies_sector_kpis_retrieve_serialize(
+            id=id,
+            as_of=as_of,
+            fiscal_period=fiscal_period,
+            fiscal_year=fiscal_year,
+            include_history=include_history,
+            include_predecessors=include_predecessors,
+            metrics=metrics,
+            trust=trust,
+            vertical=vertical,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SectorKpiCompanyResponse",
+            '400': "Dict[str, object]",
+            '404': None,
+            '403': "ErrorDetail",
+            '429': "RateLimitError",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def companies_sector_kpis_retrieve_with_http_info(
+        self,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this company.")],
+        as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
+        fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
+        fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
+        include_history: Annotated[Optional[StrictBool], Field(description="When true, return all historical filing observations instead of deduplicating each period slot.")] = None,
+        include_predecessors: Annotated[Optional[StrictBool], Field(description="When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.")] = None,
+        metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        vertical: Annotated[Optional[StrictStr], Field(description="Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[SectorKpiCompanyResponse]:
+        """Retrieve Company Sector KPIs
+
+        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_label, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+
+        :param id: A unique integer value identifying this company. (required)
+        :type id: int
+        :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
+        :type as_of: str
+        :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
+        :type fiscal_period: str
+        :param fiscal_year: Filter by exact fiscal year (e.g. 2025).
+        :type fiscal_year: int
+        :param include_history: When true, return all historical filing observations instead of deduplicating each period slot.
+        :type include_history: bool
+        :param include_predecessors: When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.
+        :type include_predecessors: bool
+        :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
+        :type metrics: str
+        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :type trust: str
+        :param vertical: Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
+        :type vertical: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._companies_sector_kpis_retrieve_serialize(
+            id=id,
+            as_of=as_of,
+            fiscal_period=fiscal_period,
+            fiscal_year=fiscal_year,
+            include_history=include_history,
+            include_predecessors=include_predecessors,
+            metrics=metrics,
+            trust=trust,
+            vertical=vertical,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SectorKpiCompanyResponse",
+            '400': "Dict[str, object]",
+            '404': None,
+            '403': "ErrorDetail",
+            '429': "RateLimitError",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def companies_sector_kpis_retrieve_without_preload_content(
+        self,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this company.")],
+        as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
+        fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
+        fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
+        include_history: Annotated[Optional[StrictBool], Field(description="When true, return all historical filing observations instead of deduplicating each period slot.")] = None,
+        include_predecessors: Annotated[Optional[StrictBool], Field(description="When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.")] = None,
+        metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        vertical: Annotated[Optional[StrictStr], Field(description="Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Retrieve Company Sector KPIs
+
+        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_label, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+
+        :param id: A unique integer value identifying this company. (required)
+        :type id: int
+        :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
+        :type as_of: str
+        :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
+        :type fiscal_period: str
+        :param fiscal_year: Filter by exact fiscal year (e.g. 2025).
+        :type fiscal_year: int
+        :param include_history: When true, return all historical filing observations instead of deduplicating each period slot.
+        :type include_history: bool
+        :param include_predecessors: When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.
+        :type include_predecessors: bool
+        :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
+        :type metrics: str
+        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :type trust: str
+        :param vertical: Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
+        :type vertical: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._companies_sector_kpis_retrieve_serialize(
+            id=id,
+            as_of=as_of,
+            fiscal_period=fiscal_period,
+            fiscal_year=fiscal_year,
+            include_history=include_history,
+            include_predecessors=include_predecessors,
+            metrics=metrics,
+            trust=trust,
+            vertical=vertical,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "SectorKpiCompanyResponse",
+            '400': "Dict[str, object]",
+            '404': None,
+            '403': "ErrorDetail",
+            '429': "RateLimitError",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _companies_sector_kpis_retrieve_serialize(
+        self,
+        id,
+        as_of,
+        fiscal_period,
+        fiscal_year,
+        include_history,
+        include_predecessors,
+        metrics,
+        trust,
+        vertical,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        if as_of is not None:
+            
+            _query_params.append(('as_of', as_of))
+            
+        if fiscal_period is not None:
+            
+            _query_params.append(('fiscal_period', fiscal_period))
+            
+        if fiscal_year is not None:
+            
+            _query_params.append(('fiscal_year', fiscal_year))
+            
+        if include_history is not None:
+            
+            _query_params.append(('include_history', include_history))
+            
+        if include_predecessors is not None:
+            
+            _query_params.append(('include_predecessors', include_predecessors))
+            
+        if metrics is not None:
+            
+            _query_params.append(('metrics', metrics))
+            
+        if trust is not None:
+            
+            _query_params.append(('trust', trust))
+            
+        if vertical is not None:
+            
+            _query_params.append(('vertical', vertical))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'CognitoJWT', 
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/companies/{id}/sector-kpis/',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

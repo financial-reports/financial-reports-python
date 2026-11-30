@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**companies_next_annual_report_retrieve**](CompaniesApi.md#companies_next_annual_report_retrieve) | **GET** /companies/{id}/next-annual-report/ | Predict Next Annual Report
 [**companies_resolve_create**](CompaniesApi.md#companies_resolve_create) | **POST** /companies/resolve/ | Resolve Companies by Identifier (Batch)
 [**companies_retrieve**](CompaniesApi.md#companies_retrieve) | **GET** /companies/{id}/ | Retrieve Company Details
+[**companies_sector_kpis_retrieve**](CompaniesApi.md#companies_sector_kpis_retrieve) | **GET** /companies/{id}/sector-kpis/ | Retrieve Company Sector KPIs
 [**companies_segments_retrieve**](CompaniesApi.md#companies_segments_retrieve) | **GET** /companies/{id}/segments/ | Retrieve Company Segments
 [**companies_series_list**](CompaniesApi.md#companies_series_list) | **GET** /companies/{id}/series/ | List Company Series (As Reported)
 [**companies_series_retrieve**](CompaniesApi.md#companies_series_retrieve) | **GET** /companies/{id}/series/{key}/ | Retrieve Company Series (As Reported)
@@ -846,6 +847,120 @@ Name | Type | Description  | Notes
 **200** | Success |  -  |
 **401** | Unauthorized |  -  |
 **404** | Not Found |  -  |
+**403** | Missing or invalid API key, or the plan does not include this endpoint. |  -  |
+**429** | Rate limit, plan quota or spend cap reached. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **companies_sector_kpis_retrieve**
+> SectorKpiCompanyResponse companies_sector_kpis_retrieve(id, as_of=as_of, fiscal_period=fiscal_period, fiscal_year=fiscal_year, include_history=include_history, include_predecessors=include_predecessors, metrics=metrics, trust=trust, vertical=vertical)
+
+Retrieve Company Sector KPIs
+
+**Cost:** 40 credits per request.
+
+---
+Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).
+
+**Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.
+
+**Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_label, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.
+
+**Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+
+### Example
+
+* Bearer (JWT) Authentication (CognitoJWT):
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import financial_reports_generated_client
+from financial_reports_generated_client.models.sector_kpi_company_response import SectorKpiCompanyResponse
+from financial_reports_generated_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.financialreports.eu
+# See configuration.py for a list of all supported configuration parameters.
+configuration = financial_reports_generated_client.Configuration(
+    host = "https://api.financialreports.eu"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): CognitoJWT
+configuration = financial_reports_generated_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with financial_reports_generated_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = financial_reports_generated_client.CompaniesApi(api_client)
+    id = 56 # int | A unique integer value identifying this company.
+    as_of = 'as_of_example' # str | Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). (optional)
+    fiscal_period = 'fiscal_period_example' # str | Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). (optional)
+    fiscal_year = 56 # int | Filter by exact fiscal year (e.g. 2025). (optional)
+    include_history = True # bool | When true, return all historical filing observations instead of deduplicating each period slot. (optional)
+    include_predecessors = True # bool | When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date. (optional)
+    metrics = 'metrics_example' # str | Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). (optional)
+    trust = 'trust_example' # str | Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. (optional)
+    vertical = 'vertical_example' # str | Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). (optional)
+
+    try:
+        # Retrieve Company Sector KPIs
+        api_response = await api_instance.companies_sector_kpis_retrieve(id, as_of=as_of, fiscal_period=fiscal_period, fiscal_year=fiscal_year, include_history=include_history, include_predecessors=include_predecessors, metrics=metrics, trust=trust, vertical=vertical)
+        print("The response of CompaniesApi->companies_sector_kpis_retrieve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CompaniesApi->companies_sector_kpis_retrieve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this company. | 
+ **as_of** | **str**| Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). | [optional] 
+ **fiscal_period** | **str**| Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). | [optional] 
+ **fiscal_year** | **int**| Filter by exact fiscal year (e.g. 2025). | [optional] 
+ **include_history** | **bool**| When true, return all historical filing observations instead of deduplicating each period slot. | [optional] 
+ **include_predecessors** | **bool**| When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date. | [optional] 
+ **metrics** | **str**| Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). | [optional] 
+ **trust** | **str**| Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. | [optional] 
+ **vertical** | **str**| Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). | [optional] 
+
+### Return type
+
+[**SectorKpiCompanyResponse**](SectorKpiCompanyResponse.md)
+
+### Authorization
+
+[CognitoJWT](../README.md#CognitoJWT), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Standardized Layer 1 operational KPIs for the requested company. |  -  |
+**400** | Invalid query parameter. |  -  |
+**404** | Company not found. |  -  |
 **403** | Missing or invalid API key, or the plan does not include this endpoint. |  -  |
 **429** | Rate limit, plan quota or spend cap reached. |  -  |
 

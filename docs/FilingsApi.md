@@ -2065,7 +2065,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | The filing&#39;s statements. |  -  |
 **400** | Invalid query parameter. |  -  |
-**404** | Filing not found, or the filing has no statements. |  -  |
+**404** | Filing not found, or the filing has no statements (when flat numeric facts exist without a presentation structure, the 404 body sets &#x60;code: \&quot;statements_structure_unavailable\&quot;&#x60;, &#x60;facts_available: true&#x60;, &#x60;methods_available&#x60;, and &#x60;reason&#x60; so callers can fall back to GET /filings/{id}/facts/). |  -  |
 **403** | Missing or invalid API key, or the plan does not include this endpoint. |  -  |
 **429** | Rate limit, plan quota or spend cap reached. |  -  |
 

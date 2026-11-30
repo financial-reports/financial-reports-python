@@ -65,6 +65,9 @@ class TestFilingsStatementsRetrieve200ResponseStatementsInnerRowsInner(unittest.
                     ''
                     ],
                 folded_member = True,
+                withheld_reasons = [
+                    ''
+                    ],
                 children = [
                     None
                     ]

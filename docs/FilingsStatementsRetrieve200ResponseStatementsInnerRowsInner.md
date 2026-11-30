@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **negated** | **bool** | Present, &#x60;true&#x60;, when the company prints this line with the opposite sign to the tagged value. | [optional] 
 **printed_values** | **List[Optional[decimal.Decimal]]** | With &#x60;negated&#x60;: the values with the sign the company prints. | [optional] 
 **folded_member** | **bool** | Present, &#x60;true&#x60;, when the line&#39;s values come from its only breakdown member. | [optional] 
+**withheld_reasons** | **List[Optional[str]]** | Aligned with &#x60;values&#x60;: non-null where a cell was withheld by a quality check (such as a calculation-linkbase foot mismatch). | [optional] 
 **children** | **List[object]** | Lines under this one in the company&#39;s own presentation, same shape. | [optional] 
 
 ## Example

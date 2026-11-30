@@ -83,6 +83,13 @@ class TestCompaniesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_companies_sector_kpis_retrieve(self) -> None:
+        """Test case for companies_sector_kpis_retrieve
+
+        Retrieve Company Sector KPIs
+        """
+        pass
+
     async def test_companies_segments_retrieve(self) -> None:
         """Test case for companies_segments_retrieve
 

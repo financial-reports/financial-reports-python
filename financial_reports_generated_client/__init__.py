@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.4.216"
+__version__ = "1.4.217"
 
 # Define package exports
 __all__ = [
@@ -31,6 +31,7 @@ __all__ = [
     "ISINsApi",
     "InsidersHoldingsApi",
     "LanguagesApi",
+    "SectorKPIsApi",
     "SecurityListingsApi",
     "SourcesApi",
     "WatchlistApi",
@@ -131,6 +132,7 @@ __all__ = [
     "FilingsFactsRetrieve200ResponseResultsInner",
     "FilingsStatementsRetrieve200Response",
     "FilingsStatementsRetrieve200ResponseStatementsInner",
+    "FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner",
     "FilingsStatementsRetrieve200ResponseStatementsInnerRowsInner",
     "FiscalPeriodEnum",
     "ISICClass",
@@ -180,6 +182,7 @@ __all__ = [
     "PaginatedMajorHoldingList",
     "PaginatedRemovedFilingList",
     "PaginatedSavedSearchList",
+    "PaginatedSectorKpiScreenRowList",
     "PaginatedSecurityListingList",
     "PaginatedSourceList",
     "PaginatedWebhookDeliveryList",
@@ -201,6 +204,17 @@ __all__ = [
     "SavedSearchPullWindow",
     "SavedSearchRef",
     "SavedSearchWindow",
+    "SectorKpiCatalogMetric",
+    "SectorKpiCompanyFilters",
+    "SectorKpiCompanyResponse",
+    "SectorKpiHistoryWindow",
+    "SectorKpiInvariantSummary",
+    "SectorKpiScreenRow",
+    "SectorKpiSourceFiling",
+    "SectorKpiSubProfileSummary",
+    "SectorKpiValue",
+    "SectorKpiVerticalListResponse",
+    "SectorKpiVerticalSummary",
     "SecurityListing",
     "Source",
     "StatementTypeEnum",
@@ -243,6 +257,7 @@ from financial_reports_generated_client.api.isic_classifications_api import ISIC
 from financial_reports_generated_client.api.isins_api import ISINsApi as ISINsApi
 from financial_reports_generated_client.api.insiders_holdings_api import InsidersHoldingsApi as InsidersHoldingsApi
 from financial_reports_generated_client.api.languages_api import LanguagesApi as LanguagesApi
+from financial_reports_generated_client.api.sector_kpis_api import SectorKPIsApi as SectorKPIsApi
 from financial_reports_generated_client.api.security_listings_api import SecurityListingsApi as SecurityListingsApi
 from financial_reports_generated_client.api.sources_api import SourcesApi as SourcesApi
 from financial_reports_generated_client.api.watchlist_api import WatchlistApi as WatchlistApi
@@ -347,6 +362,7 @@ from financial_reports_generated_client.models.filings_facts_retrieve200_respons
 from financial_reports_generated_client.models.filings_facts_retrieve200_response_results_inner import FilingsFactsRetrieve200ResponseResultsInner as FilingsFactsRetrieve200ResponseResultsInner
 from financial_reports_generated_client.models.filings_statements_retrieve200_response import FilingsStatementsRetrieve200Response as FilingsStatementsRetrieve200Response
 from financial_reports_generated_client.models.filings_statements_retrieve200_response_statements_inner import FilingsStatementsRetrieve200ResponseStatementsInner as FilingsStatementsRetrieve200ResponseStatementsInner
+from financial_reports_generated_client.models.filings_statements_retrieve200_response_statements_inner_foot_failures_inner import FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner as FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner
 from financial_reports_generated_client.models.filings_statements_retrieve200_response_statements_inner_rows_inner import FilingsStatementsRetrieve200ResponseStatementsInnerRowsInner as FilingsStatementsRetrieve200ResponseStatementsInnerRowsInner
 from financial_reports_generated_client.models.fiscal_period_enum import FiscalPeriodEnum as FiscalPeriodEnum
 from financial_reports_generated_client.models.isic_class import ISICClass as ISICClass
@@ -396,6 +412,7 @@ from financial_reports_generated_client.models.paginated_line_item_definition_li
 from financial_reports_generated_client.models.paginated_major_holding_list import PaginatedMajorHoldingList as PaginatedMajorHoldingList
 from financial_reports_generated_client.models.paginated_removed_filing_list import PaginatedRemovedFilingList as PaginatedRemovedFilingList
 from financial_reports_generated_client.models.paginated_saved_search_list import PaginatedSavedSearchList as PaginatedSavedSearchList
+from financial_reports_generated_client.models.paginated_sector_kpi_screen_row_list import PaginatedSectorKpiScreenRowList as PaginatedSectorKpiScreenRowList
 from financial_reports_generated_client.models.paginated_security_listing_list import PaginatedSecurityListingList as PaginatedSecurityListingList
 from financial_reports_generated_client.models.paginated_source_list import PaginatedSourceList as PaginatedSourceList
 from financial_reports_generated_client.models.paginated_webhook_delivery_list import PaginatedWebhookDeliveryList as PaginatedWebhookDeliveryList
@@ -417,6 +434,17 @@ from financial_reports_generated_client.models.saved_search_pull_ref import Save
 from financial_reports_generated_client.models.saved_search_pull_window import SavedSearchPullWindow as SavedSearchPullWindow
 from financial_reports_generated_client.models.saved_search_ref import SavedSearchRef as SavedSearchRef
 from financial_reports_generated_client.models.saved_search_window import SavedSearchWindow as SavedSearchWindow
+from financial_reports_generated_client.models.sector_kpi_catalog_metric import SectorKpiCatalogMetric as SectorKpiCatalogMetric
+from financial_reports_generated_client.models.sector_kpi_company_filters import SectorKpiCompanyFilters as SectorKpiCompanyFilters
+from financial_reports_generated_client.models.sector_kpi_company_response import SectorKpiCompanyResponse as SectorKpiCompanyResponse
+from financial_reports_generated_client.models.sector_kpi_history_window import SectorKpiHistoryWindow as SectorKpiHistoryWindow
+from financial_reports_generated_client.models.sector_kpi_invariant_summary import SectorKpiInvariantSummary as SectorKpiInvariantSummary
+from financial_reports_generated_client.models.sector_kpi_screen_row import SectorKpiScreenRow as SectorKpiScreenRow
+from financial_reports_generated_client.models.sector_kpi_source_filing import SectorKpiSourceFiling as SectorKpiSourceFiling
+from financial_reports_generated_client.models.sector_kpi_sub_profile_summary import SectorKpiSubProfileSummary as SectorKpiSubProfileSummary
+from financial_reports_generated_client.models.sector_kpi_value import SectorKpiValue as SectorKpiValue
+from financial_reports_generated_client.models.sector_kpi_vertical_list_response import SectorKpiVerticalListResponse as SectorKpiVerticalListResponse
+from financial_reports_generated_client.models.sector_kpi_vertical_summary import SectorKpiVerticalSummary as SectorKpiVerticalSummary
 from financial_reports_generated_client.models.security_listing import SecurityListing as SecurityListing
 from financial_reports_generated_client.models.source import Source as Source
 from financial_reports_generated_client.models.statement_type_enum import StatementTypeEnum as StatementTypeEnum

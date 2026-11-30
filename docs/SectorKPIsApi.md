@@ -1,0 +1,212 @@
+# financial_reports_generated_client.SectorKPIsApi
+
+All URIs are relative to *https://api.financialreports.eu*
+
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**sector_kpis_screen_list**](SectorKPIsApi.md#sector_kpis_screen_list) | **GET** /sector-kpis/{vertical_id}/screen/ | Screen Companies by Sector KPIs
+[**sector_kpis_verticals_list**](SectorKPIsApi.md#sector_kpis_verticals_list) | **GET** /sector-kpis/verticals/ | List Sector KPI Verticals
+
+
+# **sector_kpis_screen_list**
+> PaginatedSectorKpiScreenRowList sector_kpis_screen_list(vertical_id, as_of=as_of, countries=countries, fiscal_period=fiscal_period, fiscal_year=fiscal_year, metrics=metrics, oics=oics, ordering=ordering, page=page, page_size=page_size, trust=trust)
+
+Screen Companies by Sector KPIs
+
+**Cost:** 40 credits per request.
+
+---
+Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.
+
+**Deduplication and precedence.** Each `(company, metric_id, period_label, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.
+
+**Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
+
+### Example
+
+* Bearer (JWT) Authentication (CognitoJWT):
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import financial_reports_generated_client
+from financial_reports_generated_client.models.paginated_sector_kpi_screen_row_list import PaginatedSectorKpiScreenRowList
+from financial_reports_generated_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.financialreports.eu
+# See configuration.py for a list of all supported configuration parameters.
+configuration = financial_reports_generated_client.Configuration(
+    host = "https://api.financialreports.eu"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): CognitoJWT
+configuration = financial_reports_generated_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with financial_reports_generated_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = financial_reports_generated_client.SectorKPIsApi(api_client)
+    vertical_id = 'vertical_id_example' # str | Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
+    as_of = 'as_of_example' # str | Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). (optional)
+    countries = 'countries_example' # str | Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). (optional)
+    fiscal_period = 'fiscal_period_example' # str | Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). (optional)
+    fiscal_year = 56 # int | Filter by exact fiscal year (e.g. 2025). (optional)
+    metrics = 'metrics_example' # str | Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). (optional)
+    oics = 'oics_example' # str | Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST). (optional)
+    ordering = 'ordering_example' # str | Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. (optional)
+    page = 56 # int | A page number within the paginated result set. (optional)
+    page_size = 56 # int | Number of results to return per page. (optional)
+    trust = 'trust_example' # str | Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. (optional)
+
+    try:
+        # Screen Companies by Sector KPIs
+        api_response = await api_instance.sector_kpis_screen_list(vertical_id, as_of=as_of, countries=countries, fiscal_period=fiscal_period, fiscal_year=fiscal_year, metrics=metrics, oics=oics, ordering=ordering, page=page, page_size=page_size, trust=trust)
+        print("The response of SectorKPIsApi->sector_kpis_screen_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SectorKPIsApi->sector_kpis_screen_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **vertical_id** | **str**| Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). | 
+ **as_of** | **str**| Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). | [optional] 
+ **countries** | **str**| Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). | [optional] 
+ **fiscal_period** | **str**| Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). | [optional] 
+ **fiscal_year** | **int**| Filter by exact fiscal year (e.g. 2025). | [optional] 
+ **metrics** | **str**| Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). | [optional] 
+ **oics** | **str**| Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST). | [optional] 
+ **ordering** | **str**| Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. | [optional] 
+ **page** | **int**| A page number within the paginated result set. | [optional] 
+ **page_size** | **int**| Number of results to return per page. | [optional] 
+ **trust** | **str**| Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. | [optional] 
+
+### Return type
+
+[**PaginatedSectorKpiScreenRowList**](PaginatedSectorKpiScreenRowList.md)
+
+### Authorization
+
+[CognitoJWT](../README.md#CognitoJWT), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**400** | Invalid query parameter. |  -  |
+**404** | Unknown vertical identifier. |  -  |
+**403** | Missing or invalid API key, or the plan does not include this endpoint. |  -  |
+**429** | Rate limit, plan quota or spend cap reached. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **sector_kpis_verticals_list**
+> SectorKpiVerticalListResponse sector_kpis_verticals_list()
+
+List Sector KPI Verticals
+
+**Cost:** 1 credit per request.
+
+---
+Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants.
+
+### Example
+
+* Bearer (JWT) Authentication (CognitoJWT):
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import financial_reports_generated_client
+from financial_reports_generated_client.models.sector_kpi_vertical_list_response import SectorKpiVerticalListResponse
+from financial_reports_generated_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.financialreports.eu
+# See configuration.py for a list of all supported configuration parameters.
+configuration = financial_reports_generated_client.Configuration(
+    host = "https://api.financialreports.eu"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): CognitoJWT
+configuration = financial_reports_generated_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with financial_reports_generated_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = financial_reports_generated_client.SectorKPIsApi(api_client)
+
+    try:
+        # List Sector KPI Verticals
+        api_response = await api_instance.sector_kpis_verticals_list()
+        print("The response of SectorKPIsApi->sector_kpis_verticals_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SectorKPIsApi->sector_kpis_verticals_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SectorKpiVerticalListResponse**](SectorKpiVerticalListResponse.md)
+
+### Authorization
+
+[CognitoJWT](../README.md#CognitoJWT), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Active Layer 1 OICS Sector KPI vertical catalogs. |  -  |
+**403** | Missing or invalid API key, or the plan does not include this endpoint. |  -  |
+**429** | Rate limit, plan quota or spend cap reached. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

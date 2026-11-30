@@ -45,8 +45,9 @@ class FilingsStatementsRetrieve200ResponseStatementsInnerRowsInner(BaseModel):
     negated: Optional[StrictBool] = Field(default=None, description="Present, `true`, when the company prints this line with the opposite sign to the tagged value.")
     printed_values: Optional[List[Optional[StrictStr]]] = Field(default=None, description="With `negated`: the values with the sign the company prints.")
     folded_member: Optional[StrictBool] = Field(default=None, description="Present, `true`, when the line's values come from its only breakdown member.")
+    withheld_reasons: Optional[List[Optional[StrictStr]]] = Field(default=None, description="Aligned with `values`: non-null where a cell was withheld by a quality check (such as a calculation-linkbase foot mismatch).")
     children: Optional[List[Dict[str, Any]]] = Field(default=None, description="Lines under this one in the company's own presentation, same shape.")
-    __properties: ClassVar[List[str]] = ["label", "label_printed", "label_doc_lang", "label_doc_lang_source", "concept", "dims", "kind", "unit", "values", "refs", "period_edge", "balance_at", "scopes", "printed_sign_sources", "negated", "printed_values", "folded_member", "children"]
+    __properties: ClassVar[List[str]] = ["label", "label_printed", "label_doc_lang", "label_doc_lang_source", "concept", "dims", "kind", "unit", "values", "refs", "period_edge", "balance_at", "scopes", "printed_sign_sources", "negated", "printed_values", "folded_member", "withheld_reasons", "children"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +117,7 @@ class FilingsStatementsRetrieve200ResponseStatementsInnerRowsInner(BaseModel):
             "negated": obj.get("negated"),
             "printed_values": obj.get("printed_values"),
             "folded_member": obj.get("folded_member"),
+            "withheld_reasons": obj.get("withheld_reasons"),
             "children": obj.get("children")
         })
         return _obj
