@@ -20,7 +20,7 @@ Insider dealings as rows you can query across filings: one row per line of an in
 
 Filter by issuer (`company`, `company_isin`, `lei`, `countries`), by `nature` (`buy`, `sell`, ...), `row_kind`, `regime`, `insider_ref`, the transaction date or the publication date. Example: all Carvana insider sales in 2026 are `?company=30038&nature=sell&transaction_date_from=2026-01-01`.
 
-Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings published from the endpoint's launch; history is being added. Values are as reported; fields a market does not report are empty.
+Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
 ### Example
 
@@ -144,7 +144,7 @@ Major-shareholding notices as rows: one row per reporting person, with voting an
 
 Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date.
 
-Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings published from the endpoint's launch; history is being added. Values are as reported; fields a market does not report are empty.
+Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
 ### Example
 
