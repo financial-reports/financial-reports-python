@@ -44,7 +44,7 @@ class SecurityListingsApi:
     async def security_listings_list(
         self,
         company: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Company ID.")] = None,
-        exch_code: Annotated[Optional[StrictStr], Field(description="OpenFIGI exchange code, e.g. `US`. Case-insensitive.")] = None,
+        exch_code: Annotated[Optional[StrictStr], Field(description="Exchange code, e.g. `US`. Case-insensitive.")] = None,
         figi: Annotated[Optional[StrictStr], Field(description="FIGI of the listing. Case-insensitive.")] = None,
         mic: Annotated[Optional[StrictStr], Field(description="ISO 10383 market identifier code, e.g. `XNAS`. Case-insensitive.")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
@@ -70,7 +70,7 @@ class SecurityListingsApi:
 
         :param company: Company ID.
         :type company: float
-        :param exch_code: OpenFIGI exchange code, e.g. `US`. Case-insensitive.
+        :param exch_code: Exchange code, e.g. `US`. Case-insensitive.
         :type exch_code: str
         :param figi: FIGI of the listing. Case-insensitive.
         :type figi: str
@@ -141,7 +141,7 @@ class SecurityListingsApi:
     async def security_listings_list_with_http_info(
         self,
         company: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Company ID.")] = None,
-        exch_code: Annotated[Optional[StrictStr], Field(description="OpenFIGI exchange code, e.g. `US`. Case-insensitive.")] = None,
+        exch_code: Annotated[Optional[StrictStr], Field(description="Exchange code, e.g. `US`. Case-insensitive.")] = None,
         figi: Annotated[Optional[StrictStr], Field(description="FIGI of the listing. Case-insensitive.")] = None,
         mic: Annotated[Optional[StrictStr], Field(description="ISO 10383 market identifier code, e.g. `XNAS`. Case-insensitive.")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
@@ -167,7 +167,7 @@ class SecurityListingsApi:
 
         :param company: Company ID.
         :type company: float
-        :param exch_code: OpenFIGI exchange code, e.g. `US`. Case-insensitive.
+        :param exch_code: Exchange code, e.g. `US`. Case-insensitive.
         :type exch_code: str
         :param figi: FIGI of the listing. Case-insensitive.
         :type figi: str
@@ -238,7 +238,7 @@ class SecurityListingsApi:
     async def security_listings_list_without_preload_content(
         self,
         company: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Company ID.")] = None,
-        exch_code: Annotated[Optional[StrictStr], Field(description="OpenFIGI exchange code, e.g. `US`. Case-insensitive.")] = None,
+        exch_code: Annotated[Optional[StrictStr], Field(description="Exchange code, e.g. `US`. Case-insensitive.")] = None,
         figi: Annotated[Optional[StrictStr], Field(description="FIGI of the listing. Case-insensitive.")] = None,
         mic: Annotated[Optional[StrictStr], Field(description="ISO 10383 market identifier code, e.g. `XNAS`. Case-insensitive.")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
@@ -264,7 +264,7 @@ class SecurityListingsApi:
 
         :param company: Company ID.
         :type company: float
-        :param exch_code: OpenFIGI exchange code, e.g. `US`. Case-insensitive.
+        :param exch_code: Exchange code, e.g. `US`. Case-insensitive.
         :type exch_code: str
         :param figi: FIGI of the listing. Case-insensitive.
         :type figi: str

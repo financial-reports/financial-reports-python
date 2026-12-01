@@ -53,7 +53,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     # Create an instance of the API class
     api_instance = financial_reports_generated_client.SecurityListingsApi(api_client)
     company = 3.4 # float | Company ID. (optional)
-    exch_code = 'exch_code_example' # str | OpenFIGI exchange code, e.g. `US`. Case-insensitive. (optional)
+    exch_code = 'exch_code_example' # str | Exchange code, e.g. `US`. Case-insensitive. (optional)
     figi = 'figi_example' # str | FIGI of the listing. Case-insensitive. (optional)
     mic = 'mic_example' # str | ISO 10383 market identifier code, e.g. `XNAS`. Case-insensitive. (optional)
     ordering = 'ordering_example' # str | Which field to use when ordering the results. (optional)
@@ -78,7 +78,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **company** | **float**| Company ID. | [optional] 
- **exch_code** | **str**| OpenFIGI exchange code, e.g. &#x60;US&#x60;. Case-insensitive. | [optional] 
+ **exch_code** | **str**| Exchange code, e.g. &#x60;US&#x60;. Case-insensitive. | [optional] 
  **figi** | **str**| FIGI of the listing. Case-insensitive. | [optional] 
  **mic** | **str**| ISO 10383 market identifier code, e.g. &#x60;XNAS&#x60;. Case-insensitive. | [optional] 
  **ordering** | **str**| Which field to use when ordering the results. | [optional] 
