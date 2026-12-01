@@ -49,7 +49,7 @@ class SectorKPIsApi:
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
-        oics: Annotated[Optional[StrictStr], Field(description="Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).")] = None,
+        oics: Annotated[Optional[StrictStr], Field(description="Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
@@ -83,7 +83,7 @@ class SectorKPIsApi:
         :type fiscal_year: int
         :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
         :type metrics: str
-        :param oics: Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).
+        :param oics: Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).
         :type oics: str
         :param ordering: Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.
         :type ordering: str
@@ -160,7 +160,7 @@ class SectorKPIsApi:
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
-        oics: Annotated[Optional[StrictStr], Field(description="Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).")] = None,
+        oics: Annotated[Optional[StrictStr], Field(description="Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
@@ -194,7 +194,7 @@ class SectorKPIsApi:
         :type fiscal_year: int
         :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
         :type metrics: str
-        :param oics: Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).
+        :param oics: Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).
         :type oics: str
         :param ordering: Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.
         :type ordering: str
@@ -271,7 +271,7 @@ class SectorKPIsApi:
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
-        oics: Annotated[Optional[StrictStr], Field(description="Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).")] = None,
+        oics: Annotated[Optional[StrictStr], Field(description="Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
@@ -305,7 +305,7 @@ class SectorKPIsApi:
         :type fiscal_year: int
         :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
         :type metrics: str
-        :param oics: Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).
+        :param oics: Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST).
         :type oics: str
         :param ordering: Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.
         :type ordering: str

@@ -65,7 +65,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     fiscal_period = 'fiscal_period_example' # str | Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). (optional)
     fiscal_year = 56 # int | Filter by exact fiscal year (e.g. 2025). (optional)
     metrics = 'metrics_example' # str | Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). (optional)
-    oics = 'oics_example' # str | Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST). (optional)
+    oics = 'oics_example' # str | Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST). (optional)
     ordering = 'ordering_example' # str | Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. (optional)
     page = 56 # int | A page number within the paginated result set. (optional)
     page_size = 56 # int | Number of results to return per page. (optional)
@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
  **fiscal_period** | **str**| Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). | [optional] 
  **fiscal_year** | **int**| Filter by exact fiscal year (e.g. 2025). | [optional] 
  **metrics** | **str**| Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). | [optional] 
- **oics** | **str**| Comma-separated OICS class or ancestor codes to filter issuers (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST). | [optional] 
+ **oics** | **str**| Comma-separated OICS class or ancestor codes to filter issuers across primary and secondary OICS labels (e.g. CE.EV.EVR.GRO,CL.SV.HSP.RST). | [optional] 
  **ordering** | **str**| Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. | [optional] 
  **page** | **int**| A page number within the paginated result set. | [optional] 
  **page_size** | **int**| Number of results to return per page. | [optional] 
