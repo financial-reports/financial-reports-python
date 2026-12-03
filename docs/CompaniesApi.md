@@ -864,7 +864,7 @@ Returns standardized Layer 1 OICS operational KPIs for one company (for example 
 
 **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.
 
-**Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_label, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.
+**Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.
 
 **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
 

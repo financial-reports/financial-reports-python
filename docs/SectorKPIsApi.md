@@ -18,7 +18,7 @@ Screen Companies by Sector KPIs
 ---
 Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.
 
-**Deduplication and precedence.** Each `(company, metric_id, period_label, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.
+**Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.
 
 **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
 
