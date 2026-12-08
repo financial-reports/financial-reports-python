@@ -2,9 +2,9 @@
 
 # FinancialFilings Python SDK
 
-[FinancialFilings API](https://financialfilings.com) 的官方 Python 客户端。
+[FinancialFilings API](https://financialfilings.com) 的 Python 客户端（原 FinancialReports.eu）。
 
-通过代码访问一个全面的数据库，涵盖上市公司公告、公司信息和行业分类。
+通过代码访问覆盖 69 个市场、95,150+ 家上市公司及 5,340 万+ 份监管公告、Markdown 正文、公司信息与行业分类的数据库。
 
 本文是英文 [README.md](README.md) 的中文版。两者如有出入，以英文版为准。
 
@@ -13,6 +13,8 @@
 ```bash
 pip install financial-reports-generated-client
 ```
+
+> **注意：** 请安装 `financial-reports-generated-client`，不要安装旧版 PyPI 包 `financial-reports` (`v0.1.0`)。
 
 ## 快速开始
 
