@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
+from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -31,9 +31,10 @@ class PaginatedFilingSearchResultListHistoryWindow(BaseModel):
     """ # noqa: E501
     limited: Optional[StrictBool] = None
     max_history_days: Optional[StrictInt] = None
+    data_from: Optional[date] = None
     cutoff: Optional[datetime] = None
     detail: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["limited", "max_history_days", "cutoff", "detail"]
+    __properties: ClassVar[List[str]] = ["limited", "max_history_days", "data_from", "cutoff", "detail"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +89,7 @@ class PaginatedFilingSearchResultListHistoryWindow(BaseModel):
         _obj = cls.model_validate({
             "limited": obj.get("limited"),
             "max_history_days": obj.get("max_history_days"),
+            "data_from": obj.get("data_from"),
             "cutoff": obj.get("cutoff"),
             "detail": obj.get("detail")
         })

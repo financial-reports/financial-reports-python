@@ -2,7 +2,7 @@ English | [简体中文](https://github.com/financial-reports/financial-reports-
 
 # FinancialFilings Python SDK
 
-Python client for the [FinancialFilings API](https://financialfilings.com) (formerly FinancialReports.eu).
+The official Python client for the [FinancialFilings API](https://financialfilings.com). 
 
 Access a comprehensive database of financial filings, company information, and industry classifications programmatically.
 
@@ -11,8 +11,6 @@ Access a comprehensive database of financial filings, company information, and i
 ```bash
 pip install financial-reports-generated-client
 ```
-
-> **Note:** Install `financial-reports-generated-client` above. Do not install the legacy `financial-reports` `v0.1.0` package on PyPI.
 
 ## Quick Start
 

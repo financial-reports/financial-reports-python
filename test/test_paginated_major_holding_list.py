@@ -75,6 +75,7 @@ class TestPaginatedMajorHoldingList(unittest.TestCase):
                 history_window = financial_reports_generated_client.models.paginated_filing_search_result_list_history_window.PaginatedFilingSearchResultList_history_window(
                     limited = True, 
                     max_history_days = 56, 
+                    data_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     cutoff = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     detail = '', )
             )

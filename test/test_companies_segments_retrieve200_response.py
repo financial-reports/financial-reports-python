@@ -67,6 +67,7 @@ class TestCompaniesSegmentsRetrieve200Response(unittest.TestCase):
                 history_window = financial_reports_generated_client.models.companies_financials_retrieve_200_response_history_window.companies_financials_retrieve_200_response_history_window(
                     limited = True, 
                     max_history_days = 56, 
+                    data_from = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     cutoff = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     detail = '', )
             )

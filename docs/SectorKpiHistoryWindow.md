@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **limited** | **bool** |  | [readonly] 
 **max_history_days** | **int** |  | [readonly] 
+**data_from** | **date** |  | [readonly] 
 **cutoff** | **datetime** |  | [readonly] 
 **detail** | **str** |  | [readonly] 
 
