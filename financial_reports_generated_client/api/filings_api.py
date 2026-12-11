@@ -997,7 +997,7 @@ class FilingsApi:
         ingestion_mode: Annotated[Optional[StrictStr], Field(description="Filter by ingestion mode. Whether the filing was added to the platform promptly after publication. `REALTIME`: added within the source's normal publication delay (5 to 48 hours after `release_datetime`, depending on the source). `BACKFILLED`: everything else, including historical imports and new filings that reached the platform late, for example after a source outage. Set once when the filing is added and not recalculated afterwards.")] = None,
         language: Annotated[Optional[StrictStr], Field(description="Filter by a single filing language ISO 639-1 code (e.g., en).")] = None,
         languages: Annotated[Optional[StrictStr], Field(description="Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).")] = None,
-        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI).")] = None,
+        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI). Case-insensitive.")] = None,
         listing_status: Annotated[Optional[StrictStr], Field(description="Filter by the issuing company's listing status, e.g. `LISTED` for listed firms only. This is the company's status **today**, not at the time of the filing. Exact, case-sensitive match; an unknown value returns `400`.")] = None,
         max_confidence: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Maximum classifier confidence for the assigned filing type (0.0-1.0).")] = None,
         min_confidence: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Minimum classifier confidence for the assigned filing type (0.0-1.0).")] = None,
@@ -1077,7 +1077,7 @@ class FilingsApi:
         :type language: str
         :param languages: Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).
         :type languages: str
-        :param lei: Filter by Company Legal Entity Identifier (LEI).
+        :param lei: Filter by Company Legal Entity Identifier (LEI). Case-insensitive.
         :type lei: str
         :param listing_status: Filter by the issuing company's listing status, e.g. `LISTED` for listed firms only. This is the company's status **today**, not at the time of the filing. Exact, case-sensitive match; an unknown value returns `400`.
         :type listing_status: str
@@ -1244,7 +1244,7 @@ class FilingsApi:
         ingestion_mode: Annotated[Optional[StrictStr], Field(description="Filter by ingestion mode. Whether the filing was added to the platform promptly after publication. `REALTIME`: added within the source's normal publication delay (5 to 48 hours after `release_datetime`, depending on the source). `BACKFILLED`: everything else, including historical imports and new filings that reached the platform late, for example after a source outage. Set once when the filing is added and not recalculated afterwards.")] = None,
         language: Annotated[Optional[StrictStr], Field(description="Filter by a single filing language ISO 639-1 code (e.g., en).")] = None,
         languages: Annotated[Optional[StrictStr], Field(description="Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).")] = None,
-        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI).")] = None,
+        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI). Case-insensitive.")] = None,
         listing_status: Annotated[Optional[StrictStr], Field(description="Filter by the issuing company's listing status, e.g. `LISTED` for listed firms only. This is the company's status **today**, not at the time of the filing. Exact, case-sensitive match; an unknown value returns `400`.")] = None,
         max_confidence: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Maximum classifier confidence for the assigned filing type (0.0-1.0).")] = None,
         min_confidence: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Minimum classifier confidence for the assigned filing type (0.0-1.0).")] = None,
@@ -1324,7 +1324,7 @@ class FilingsApi:
         :type language: str
         :param languages: Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).
         :type languages: str
-        :param lei: Filter by Company Legal Entity Identifier (LEI).
+        :param lei: Filter by Company Legal Entity Identifier (LEI). Case-insensitive.
         :type lei: str
         :param listing_status: Filter by the issuing company's listing status, e.g. `LISTED` for listed firms only. This is the company's status **today**, not at the time of the filing. Exact, case-sensitive match; an unknown value returns `400`.
         :type listing_status: str
@@ -1491,7 +1491,7 @@ class FilingsApi:
         ingestion_mode: Annotated[Optional[StrictStr], Field(description="Filter by ingestion mode. Whether the filing was added to the platform promptly after publication. `REALTIME`: added within the source's normal publication delay (5 to 48 hours after `release_datetime`, depending on the source). `BACKFILLED`: everything else, including historical imports and new filings that reached the platform late, for example after a source outage. Set once when the filing is added and not recalculated afterwards.")] = None,
         language: Annotated[Optional[StrictStr], Field(description="Filter by a single filing language ISO 639-1 code (e.g., en).")] = None,
         languages: Annotated[Optional[StrictStr], Field(description="Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).")] = None,
-        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI).")] = None,
+        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI). Case-insensitive.")] = None,
         listing_status: Annotated[Optional[StrictStr], Field(description="Filter by the issuing company's listing status, e.g. `LISTED` for listed firms only. This is the company's status **today**, not at the time of the filing. Exact, case-sensitive match; an unknown value returns `400`.")] = None,
         max_confidence: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Maximum classifier confidence for the assigned filing type (0.0-1.0).")] = None,
         min_confidence: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Minimum classifier confidence for the assigned filing type (0.0-1.0).")] = None,
@@ -1571,7 +1571,7 @@ class FilingsApi:
         :type language: str
         :param languages: Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).
         :type languages: str
-        :param lei: Filter by Company Legal Entity Identifier (LEI).
+        :param lei: Filter by Company Legal Entity Identifier (LEI). Case-insensitive.
         :type lei: str
         :param listing_status: Filter by the issuing company's listing status, e.g. `LISTED` for listed firms only. This is the company's status **today**, not at the time of the filing. Exact, case-sensitive match; an unknown value returns `400`.
         :type listing_status: str
@@ -3870,7 +3870,7 @@ class FilingsApi:
         include_predecessors: Annotated[Optional[StrictBool], Field(description="With `company` or `companies`, also return the filings of each company's predecessors (issuers it succeeded by reorganisation or redomicile), each up to the link's effective date. Default false. Requires `company` or `companies`.")] = None,
         language: Annotated[Optional[StrictStr], Field(description="Filter by a single filing language ISO 639-1 code (e.g., en).")] = None,
         languages: Annotated[Optional[StrictStr], Field(description="Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).")] = None,
-        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI).")] = None,
+        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI). Case-insensitive.")] = None,
         max_results: Annotated[Optional[StrictInt], Field(description="How many matches, best first, this search pages: a whole number from 1 to 1000 (default 1000), up to 10000 on Enterprise and pay-as-you-go plans. `count` and the pages stop there, and `search.max_results` echoes it. A larger value gets the same time to scan, so `search.scan_complete` is more likely to be false. Each page is billed the same whatever this is. A value above your plan's limit is lowered to it (`search.max_results_note` says so); below 1 or not a whole number: 400 `invalid_max_results`.")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="`relevance` (the default: best match first, then newest `release_datetime`, then `id`), or one of `id`, `release_datetime`, `added_to_platform`, `filing_type_confidence`, prefixed with '-' for descending order. Leading with `release_datetime` or `added_to_platform` returns the newest (or oldest) matches of all; any other ordering sorts the first `max_results` matches by relevance.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set. Page depth is capped: (page - 1) x page_size above 50,000 (500,000 inside an added_to_platform_from/added_to_platform_to window of 7 days or less) returns 400 `offset_too_large`, and a page past the last one returns 404 `page_out_of_range`. To walk further, use `cursor`, which has no offset limit.")] = None,
@@ -3923,7 +3923,7 @@ class FilingsApi:
         :type language: str
         :param languages: Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).
         :type languages: str
-        :param lei: Filter by Company Legal Entity Identifier (LEI).
+        :param lei: Filter by Company Legal Entity Identifier (LEI). Case-insensitive.
         :type lei: str
         :param max_results: How many matches, best first, this search pages: a whole number from 1 to 1000 (default 1000), up to 10000 on Enterprise and pay-as-you-go plans. `count` and the pages stop there, and `search.max_results` echoes it. A larger value gets the same time to scan, so `search.scan_complete` is more likely to be false. Each page is billed the same whatever this is. A value above your plan's limit is lowered to it (`search.max_results_note` says so); below 1 or not a whole number: 400 `invalid_max_results`.
         :type max_results: int
@@ -4034,7 +4034,7 @@ class FilingsApi:
         include_predecessors: Annotated[Optional[StrictBool], Field(description="With `company` or `companies`, also return the filings of each company's predecessors (issuers it succeeded by reorganisation or redomicile), each up to the link's effective date. Default false. Requires `company` or `companies`.")] = None,
         language: Annotated[Optional[StrictStr], Field(description="Filter by a single filing language ISO 639-1 code (e.g., en).")] = None,
         languages: Annotated[Optional[StrictStr], Field(description="Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).")] = None,
-        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI).")] = None,
+        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI). Case-insensitive.")] = None,
         max_results: Annotated[Optional[StrictInt], Field(description="How many matches, best first, this search pages: a whole number from 1 to 1000 (default 1000), up to 10000 on Enterprise and pay-as-you-go plans. `count` and the pages stop there, and `search.max_results` echoes it. A larger value gets the same time to scan, so `search.scan_complete` is more likely to be false. Each page is billed the same whatever this is. A value above your plan's limit is lowered to it (`search.max_results_note` says so); below 1 or not a whole number: 400 `invalid_max_results`.")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="`relevance` (the default: best match first, then newest `release_datetime`, then `id`), or one of `id`, `release_datetime`, `added_to_platform`, `filing_type_confidence`, prefixed with '-' for descending order. Leading with `release_datetime` or `added_to_platform` returns the newest (or oldest) matches of all; any other ordering sorts the first `max_results` matches by relevance.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set. Page depth is capped: (page - 1) x page_size above 50,000 (500,000 inside an added_to_platform_from/added_to_platform_to window of 7 days or less) returns 400 `offset_too_large`, and a page past the last one returns 404 `page_out_of_range`. To walk further, use `cursor`, which has no offset limit.")] = None,
@@ -4087,7 +4087,7 @@ class FilingsApi:
         :type language: str
         :param languages: Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).
         :type languages: str
-        :param lei: Filter by Company Legal Entity Identifier (LEI).
+        :param lei: Filter by Company Legal Entity Identifier (LEI). Case-insensitive.
         :type lei: str
         :param max_results: How many matches, best first, this search pages: a whole number from 1 to 1000 (default 1000), up to 10000 on Enterprise and pay-as-you-go plans. `count` and the pages stop there, and `search.max_results` echoes it. A larger value gets the same time to scan, so `search.scan_complete` is more likely to be false. Each page is billed the same whatever this is. A value above your plan's limit is lowered to it (`search.max_results_note` says so); below 1 or not a whole number: 400 `invalid_max_results`.
         :type max_results: int
@@ -4198,7 +4198,7 @@ class FilingsApi:
         include_predecessors: Annotated[Optional[StrictBool], Field(description="With `company` or `companies`, also return the filings of each company's predecessors (issuers it succeeded by reorganisation or redomicile), each up to the link's effective date. Default false. Requires `company` or `companies`.")] = None,
         language: Annotated[Optional[StrictStr], Field(description="Filter by a single filing language ISO 639-1 code (e.g., en).")] = None,
         languages: Annotated[Optional[StrictStr], Field(description="Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).")] = None,
-        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI).")] = None,
+        lei: Annotated[Optional[StrictStr], Field(description="Filter by Company Legal Entity Identifier (LEI). Case-insensitive.")] = None,
         max_results: Annotated[Optional[StrictInt], Field(description="How many matches, best first, this search pages: a whole number from 1 to 1000 (default 1000), up to 10000 on Enterprise and pay-as-you-go plans. `count` and the pages stop there, and `search.max_results` echoes it. A larger value gets the same time to scan, so `search.scan_complete` is more likely to be false. Each page is billed the same whatever this is. A value above your plan's limit is lowered to it (`search.max_results_note` says so); below 1 or not a whole number: 400 `invalid_max_results`.")] = None,
         ordering: Annotated[Optional[StrictStr], Field(description="`relevance` (the default: best match first, then newest `release_datetime`, then `id`), or one of `id`, `release_datetime`, `added_to_platform`, `filing_type_confidence`, prefixed with '-' for descending order. Leading with `release_datetime` or `added_to_platform` returns the newest (or oldest) matches of all; any other ordering sorts the first `max_results` matches by relevance.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set. Page depth is capped: (page - 1) x page_size above 50,000 (500,000 inside an added_to_platform_from/added_to_platform_to window of 7 days or less) returns 400 `offset_too_large`, and a page past the last one returns 404 `page_out_of_range`. To walk further, use `cursor`, which has no offset limit.")] = None,
@@ -4251,7 +4251,7 @@ class FilingsApi:
         :type language: str
         :param languages: Filter by filing language ISO 639-1 code(s). Comma-separated for multiple values (e.g., en,de).
         :type languages: str
-        :param lei: Filter by Company Legal Entity Identifier (LEI).
+        :param lei: Filter by Company Legal Entity Identifier (LEI). Case-insensitive.
         :type lei: str
         :param max_results: How many matches, best first, this search pages: a whole number from 1 to 1000 (default 1000), up to 10000 on Enterprise and pay-as-you-go plans. `count` and the pages stop there, and `search.max_results` echoes it. A larger value gets the same time to scan, so `search.scan_complete` is more likely to be false. Each page is billed the same whatever this is. A value above your plan's limit is lowered to it (`search.max_results_note` says so); below 1 or not a whole number: 400 `invalid_max_results`.
         :type max_results: int
