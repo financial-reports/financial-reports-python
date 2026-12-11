@@ -36,7 +36,7 @@ Name | Type | Description | Notes
 **release_datetime** | **datetime** | UTC publication timestamp used for point-in-time filtering. | [readonly] 
 **source_filing** | [**SectorKpiSourceFiling**](SectorKpiSourceFiling.md) | Source filing metadata and platform links. | [readonly] 
 **company_name** | **str** | Issuer legal name. | [readonly] 
-**country_code** | **str** | Issuer domicile ISO 3166-1 alpha-2 country code. | [readonly] 
+**country_code** | **str** | Home listing market ISO 3166-1 alpha-2 country code (country of primary listing). | [readonly] 
 **oics_code** | **str** | Issuer primary OICS class code under the active taxonomy. | [readonly] 
 
 ## Example

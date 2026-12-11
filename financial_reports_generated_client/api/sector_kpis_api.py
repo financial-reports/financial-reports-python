@@ -45,7 +45,7 @@ class SectorKPIsApi:
         self,
         vertical_id: Annotated[StrictStr, Field(description="Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")],
         as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
-        countries: Annotated[Optional[StrictStr], Field(description="Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
+        countries: Annotated[Optional[StrictStr], Field(description="Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
@@ -75,7 +75,7 @@ class SectorKPIsApi:
         :type vertical_id: str
         :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
         :type as_of: str
-        :param countries: Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
+        :param countries: Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
         :type countries: str
         :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
         :type fiscal_period: str
@@ -156,7 +156,7 @@ class SectorKPIsApi:
         self,
         vertical_id: Annotated[StrictStr, Field(description="Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")],
         as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
-        countries: Annotated[Optional[StrictStr], Field(description="Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
+        countries: Annotated[Optional[StrictStr], Field(description="Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
@@ -186,7 +186,7 @@ class SectorKPIsApi:
         :type vertical_id: str
         :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
         :type as_of: str
-        :param countries: Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
+        :param countries: Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
         :type countries: str
         :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
         :type fiscal_period: str
@@ -267,7 +267,7 @@ class SectorKPIsApi:
         self,
         vertical_id: Annotated[StrictStr, Field(description="Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")],
         as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
-        countries: Annotated[Optional[StrictStr], Field(description="Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
+        countries: Annotated[Optional[StrictStr], Field(description="Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
@@ -297,7 +297,7 @@ class SectorKPIsApi:
         :type vertical_id: str
         :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
         :type as_of: str
-        :param countries: Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
+        :param countries: Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
         :type countries: str
         :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
         :type fiscal_period: str

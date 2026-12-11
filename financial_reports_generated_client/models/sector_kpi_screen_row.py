@@ -61,7 +61,7 @@ class SectorKpiScreenRow(BaseModel):
     release_datetime: Optional[datetime] = Field(description="UTC publication timestamp used for point-in-time filtering.")
     source_filing: SectorKpiSourceFiling = Field(description="Source filing metadata and platform links.")
     company_name: StrictStr = Field(description="Issuer legal name.")
-    country_code: Optional[StrictStr] = Field(description="Issuer domicile ISO 3166-1 alpha-2 country code.")
+    country_code: Optional[StrictStr] = Field(description="Home listing market ISO 3166-1 alpha-2 country code (country of primary listing).")
     oics_code: Optional[StrictStr] = Field(description="Issuer primary OICS class code under the active taxonomy.")
     __properties: ClassVar[List[str]] = ["id", "vertical_id", "metric_id", "period_type", "period_start", "period_end", "period_label", "fiscal_year", "fiscal_period", "canonical_value", "canonical_unit", "raw_value", "raw_value_text", "raw_unit", "raw_scale", "currency", "qualifiers", "qualifiers_hash", "trust_tier", "invariant_status", "verbatim_quote", "page_number", "line_number", "sub_profile", "catalog_version", "company_id", "filing_id", "filing_type", "release_datetime", "source_filing", "company_name", "country_code", "oics_code"]
 

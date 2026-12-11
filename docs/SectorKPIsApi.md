@@ -61,7 +61,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     api_instance = financial_reports_generated_client.SectorKPIsApi(api_client)
     vertical_id = 'vertical_id_example' # str | Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
     as_of = 'as_of_example' # str | Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). (optional)
-    countries = 'countries_example' # str | Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). (optional)
+    countries = 'countries_example' # str | Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). (optional)
     fiscal_period = 'fiscal_period_example' # str | Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). (optional)
     fiscal_year = 56 # int | Filter by exact fiscal year (e.g. 2025). (optional)
     metrics = 'metrics_example' # str | Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). (optional)
@@ -89,7 +89,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **vertical_id** | **str**| Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). | 
  **as_of** | **str**| Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). | [optional] 
- **countries** | **str**| Comma-separated issuer domicile ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). | [optional] 
+ **countries** | **str**| Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). | [optional] 
  **fiscal_period** | **str**| Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). | [optional] 
  **fiscal_year** | **int**| Filter by exact fiscal year (e.g. 2025). | [optional] 
  **metrics** | **str**| Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). | [optional] 
