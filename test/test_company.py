@@ -167,7 +167,16 @@ class TestCompany(unittest.TestCase):
                         name = '', 
                         kind = null, 
                         effective_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), )
-                    ]
+                    ],
+                latest_going_concern = financial_reports_generated_client.models.company_going_concern.CompanyGoingConcern(
+                    doubt = True, 
+                    status = '', 
+                    source = '', 
+                    evidence_quote = '', 
+                    filing_id = 56, 
+                    filing_type = '', 
+                    release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
             )
         else:
             return Company(
@@ -303,6 +312,15 @@ class TestCompany(unittest.TestCase):
                         kind = null, 
                         effective_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), )
                     ],
+                latest_going_concern = financial_reports_generated_client.models.company_going_concern.CompanyGoingConcern(
+                    doubt = True, 
+                    status = '', 
+                    source = '', 
+                    evidence_quote = '', 
+                    filing_id = 56, 
+                    filing_type = '', 
+                    release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
+                    checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
         )
         """
 

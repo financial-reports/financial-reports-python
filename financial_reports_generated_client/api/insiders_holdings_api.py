@@ -51,7 +51,7 @@ class InsidersHoldingsApi:
         insider_ref: Annotated[Optional[StrictStr], Field(description="Source-native insider id, e.g. `CIK0001210412`.")] = None,
         lei: Annotated[Optional[StrictStr], Field(description="Issuer LEI.")] = None,
         nature: Annotated[Optional[StrictStr], Field(description="Nature(s), comma-separated (e.g. buy,sell).")] = None,
-        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
+        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `transaction_date`, `value`, `quantity`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         regime: Annotated[Optional[StrictStr], Field(description="Regime code(s), comma-separated (e.g. US_SEC16,US_RULE144).")] = None,
@@ -60,6 +60,7 @@ class InsidersHoldingsApi:
         row_kind: Annotated[Optional[StrictStr], Field(description="Row kind(s), comma-separated: transaction, holding, planned_sale.")] = None,
         transaction_date_from: Annotated[Optional[date], Field(description="Transaction on or after (YYYY-MM-DD).")] = None,
         transaction_date_to: Annotated[Optional[date], Field(description="Transaction on or before (YYYY-MM-DD).")] = None,
+        transaction_channel: Annotated[Optional[StrictStr], Field(description="Execution channel(s) for market purchases, comma-separated: open_market, offering, private_placement, off_market.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -75,7 +76,7 @@ class InsidersHoldingsApi:
     ) -> PaginatedInsiderTransactionList:
         """List Insider Transactions
 
-        **Cost:** 40 credits per request.  --- Insider dealings as rows you can query across filings: one row per line of an insider notice. US: every line of Forms 3, 4 and 5 (transactions and holdings, derivative or not) and the proposed sale of each Form 144.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), by `nature` (`buy`, `sell`, ...), `row_kind`, `regime`, `insider_ref`, the transaction date or the publication date. Example: all Carvana insider sales in 2026 are `?company=30038&nature=sell&transaction_date_from=2026-01-01`.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
+        **Cost:** 40 credits per request.  --- Insider dealings as rows you can query across filings: one row per line of an insider notice. US: every line of Forms 3, 4 and 5 (transactions and holdings, derivative or not) and the proposed sale of each Form 144.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `nature` (`buy`, `sell`, ...), `transaction_channel` (`open_market`, `offering`, `private_placement`, `off_market` on US Form 4/5 code P), `row_kind`, `regime`, `insider_ref`, transaction date or publication date. Order by `release_datetime` (default `-release_datetime`), `transaction_date`, `value`, `quantity`, or `id` (prefix `-` for descending; nulls sort last). Example: `?company=31145&nature=buy&transaction_channel=open_market&ordering=-value`.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
         :param company: Issuer company ID.
         :type company: float
@@ -91,7 +92,7 @@ class InsidersHoldingsApi:
         :type lei: str
         :param nature: Nature(s), comma-separated (e.g. buy,sell).
         :type nature: str
-        :param ordering: Which field to use when ordering the results.
+        :param ordering: Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `transaction_date`, `value`, `quantity`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.
         :type ordering: str
         :param page: A page number within the paginated result set.
         :type page: int
@@ -109,6 +110,8 @@ class InsidersHoldingsApi:
         :type transaction_date_from: date
         :param transaction_date_to: Transaction on or before (YYYY-MM-DD).
         :type transaction_date_to: date
+        :param transaction_channel: Execution channel(s) for market purchases, comma-separated: open_market, offering, private_placement, off_market.
+        :type transaction_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -148,6 +151,7 @@ class InsidersHoldingsApi:
             row_kind=row_kind,
             transaction_date_from=transaction_date_from,
             transaction_date_to=transaction_date_to,
+            transaction_channel=transaction_channel,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -156,6 +160,7 @@ class InsidersHoldingsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedInsiderTransactionList",
+            '400': "Dict[str, Optional[object]]",
             '403': "ErrorDetail",
             '429': "RateLimitError",
         }
@@ -180,7 +185,7 @@ class InsidersHoldingsApi:
         insider_ref: Annotated[Optional[StrictStr], Field(description="Source-native insider id, e.g. `CIK0001210412`.")] = None,
         lei: Annotated[Optional[StrictStr], Field(description="Issuer LEI.")] = None,
         nature: Annotated[Optional[StrictStr], Field(description="Nature(s), comma-separated (e.g. buy,sell).")] = None,
-        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
+        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `transaction_date`, `value`, `quantity`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         regime: Annotated[Optional[StrictStr], Field(description="Regime code(s), comma-separated (e.g. US_SEC16,US_RULE144).")] = None,
@@ -189,6 +194,7 @@ class InsidersHoldingsApi:
         row_kind: Annotated[Optional[StrictStr], Field(description="Row kind(s), comma-separated: transaction, holding, planned_sale.")] = None,
         transaction_date_from: Annotated[Optional[date], Field(description="Transaction on or after (YYYY-MM-DD).")] = None,
         transaction_date_to: Annotated[Optional[date], Field(description="Transaction on or before (YYYY-MM-DD).")] = None,
+        transaction_channel: Annotated[Optional[StrictStr], Field(description="Execution channel(s) for market purchases, comma-separated: open_market, offering, private_placement, off_market.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -204,7 +210,7 @@ class InsidersHoldingsApi:
     ) -> ApiResponse[PaginatedInsiderTransactionList]:
         """List Insider Transactions
 
-        **Cost:** 40 credits per request.  --- Insider dealings as rows you can query across filings: one row per line of an insider notice. US: every line of Forms 3, 4 and 5 (transactions and holdings, derivative or not) and the proposed sale of each Form 144.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), by `nature` (`buy`, `sell`, ...), `row_kind`, `regime`, `insider_ref`, the transaction date or the publication date. Example: all Carvana insider sales in 2026 are `?company=30038&nature=sell&transaction_date_from=2026-01-01`.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
+        **Cost:** 40 credits per request.  --- Insider dealings as rows you can query across filings: one row per line of an insider notice. US: every line of Forms 3, 4 and 5 (transactions and holdings, derivative or not) and the proposed sale of each Form 144.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `nature` (`buy`, `sell`, ...), `transaction_channel` (`open_market`, `offering`, `private_placement`, `off_market` on US Form 4/5 code P), `row_kind`, `regime`, `insider_ref`, transaction date or publication date. Order by `release_datetime` (default `-release_datetime`), `transaction_date`, `value`, `quantity`, or `id` (prefix `-` for descending; nulls sort last). Example: `?company=31145&nature=buy&transaction_channel=open_market&ordering=-value`.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
         :param company: Issuer company ID.
         :type company: float
@@ -220,7 +226,7 @@ class InsidersHoldingsApi:
         :type lei: str
         :param nature: Nature(s), comma-separated (e.g. buy,sell).
         :type nature: str
-        :param ordering: Which field to use when ordering the results.
+        :param ordering: Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `transaction_date`, `value`, `quantity`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.
         :type ordering: str
         :param page: A page number within the paginated result set.
         :type page: int
@@ -238,6 +244,8 @@ class InsidersHoldingsApi:
         :type transaction_date_from: date
         :param transaction_date_to: Transaction on or before (YYYY-MM-DD).
         :type transaction_date_to: date
+        :param transaction_channel: Execution channel(s) for market purchases, comma-separated: open_market, offering, private_placement, off_market.
+        :type transaction_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -277,6 +285,7 @@ class InsidersHoldingsApi:
             row_kind=row_kind,
             transaction_date_from=transaction_date_from,
             transaction_date_to=transaction_date_to,
+            transaction_channel=transaction_channel,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -285,6 +294,7 @@ class InsidersHoldingsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedInsiderTransactionList",
+            '400': "Dict[str, Optional[object]]",
             '403': "ErrorDetail",
             '429': "RateLimitError",
         }
@@ -309,7 +319,7 @@ class InsidersHoldingsApi:
         insider_ref: Annotated[Optional[StrictStr], Field(description="Source-native insider id, e.g. `CIK0001210412`.")] = None,
         lei: Annotated[Optional[StrictStr], Field(description="Issuer LEI.")] = None,
         nature: Annotated[Optional[StrictStr], Field(description="Nature(s), comma-separated (e.g. buy,sell).")] = None,
-        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
+        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `transaction_date`, `value`, `quantity`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         regime: Annotated[Optional[StrictStr], Field(description="Regime code(s), comma-separated (e.g. US_SEC16,US_RULE144).")] = None,
@@ -318,6 +328,7 @@ class InsidersHoldingsApi:
         row_kind: Annotated[Optional[StrictStr], Field(description="Row kind(s), comma-separated: transaction, holding, planned_sale.")] = None,
         transaction_date_from: Annotated[Optional[date], Field(description="Transaction on or after (YYYY-MM-DD).")] = None,
         transaction_date_to: Annotated[Optional[date], Field(description="Transaction on or before (YYYY-MM-DD).")] = None,
+        transaction_channel: Annotated[Optional[StrictStr], Field(description="Execution channel(s) for market purchases, comma-separated: open_market, offering, private_placement, off_market.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -333,7 +344,7 @@ class InsidersHoldingsApi:
     ) -> RESTResponseType:
         """List Insider Transactions
 
-        **Cost:** 40 credits per request.  --- Insider dealings as rows you can query across filings: one row per line of an insider notice. US: every line of Forms 3, 4 and 5 (transactions and holdings, derivative or not) and the proposed sale of each Form 144.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), by `nature` (`buy`, `sell`, ...), `row_kind`, `regime`, `insider_ref`, the transaction date or the publication date. Example: all Carvana insider sales in 2026 are `?company=30038&nature=sell&transaction_date_from=2026-01-01`.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
+        **Cost:** 40 credits per request.  --- Insider dealings as rows you can query across filings: one row per line of an insider notice. US: every line of Forms 3, 4 and 5 (transactions and holdings, derivative or not) and the proposed sale of each Form 144.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `nature` (`buy`, `sell`, ...), `transaction_channel` (`open_market`, `offering`, `private_placement`, `off_market` on US Form 4/5 code P), `row_kind`, `regime`, `insider_ref`, transaction date or publication date. Order by `release_datetime` (default `-release_datetime`), `transaction_date`, `value`, `quantity`, or `id` (prefix `-` for descending; nulls sort last). Example: `?company=31145&nature=buy&transaction_channel=open_market&ordering=-value`.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
         :param company: Issuer company ID.
         :type company: float
@@ -349,7 +360,7 @@ class InsidersHoldingsApi:
         :type lei: str
         :param nature: Nature(s), comma-separated (e.g. buy,sell).
         :type nature: str
-        :param ordering: Which field to use when ordering the results.
+        :param ordering: Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `transaction_date`, `value`, `quantity`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.
         :type ordering: str
         :param page: A page number within the paginated result set.
         :type page: int
@@ -367,6 +378,8 @@ class InsidersHoldingsApi:
         :type transaction_date_from: date
         :param transaction_date_to: Transaction on or before (YYYY-MM-DD).
         :type transaction_date_to: date
+        :param transaction_channel: Execution channel(s) for market purchases, comma-separated: open_market, offering, private_placement, off_market.
+        :type transaction_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -406,6 +419,7 @@ class InsidersHoldingsApi:
             row_kind=row_kind,
             transaction_date_from=transaction_date_from,
             transaction_date_to=transaction_date_to,
+            transaction_channel=transaction_channel,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -414,6 +428,7 @@ class InsidersHoldingsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedInsiderTransactionList",
+            '400': "Dict[str, Optional[object]]",
             '403': "ErrorDetail",
             '429': "RateLimitError",
         }
@@ -442,6 +457,7 @@ class InsidersHoldingsApi:
         row_kind,
         transaction_date_from,
         transaction_date_to,
+        transaction_channel,
         _request_auth,
         _content_type,
         _headers,
@@ -564,6 +580,10 @@ class InsidersHoldingsApi:
             else:
                 _query_params.append(('transaction_date_to', transaction_date_to))
             
+        if transaction_channel is not None:
+            
+            _query_params.append(('transaction_channel', transaction_channel))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -613,7 +633,7 @@ class InsidersHoldingsApi:
         filing: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Rows of one filing.")] = None,
         holder_ref: Annotated[Optional[StrictStr], Field(description="Source-native holder id, e.g. `CIK0001017608`.")] = None,
         lei: Annotated[Optional[StrictStr], Field(description="Issuer LEI.")] = None,
-        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
+        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `event_date`, `percent_of_class`, `aggregate_owned`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         regime: Annotated[Optional[StrictStr], Field(description="Regime code(s), comma-separated (e.g. US_SEC16,US_RULE144).")] = None,
@@ -634,7 +654,7 @@ class InsidersHoldingsApi:
     ) -> PaginatedMajorHoldingList:
         """List Major Holdings
 
-        **Cost:** 40 credits per request.  --- Major-shareholding notices as rows: one row per reporting person, with voting and dispositive power, the aggregate owned and the percent of the class. The persons on one notice often count the same shares (a fund and its manager, the members of a group), so do not add one notice's rows up. US: Schedule 13D and 13G and their amendments, in the structured form required since 18 December 2024.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
+        **Cost:** 40 credits per request.  --- Major-shareholding notices as rows: one row per reporting person, with voting and dispositive power, the aggregate owned and the percent of the class. The persons on one notice often count the same shares (a fund and its manager, the members of a group), so do not add one notice's rows up. US: Schedule 13D and 13G and their amendments, in the structured form required since 18 December 2024.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date. Order by `release_datetime` (default `-release_datetime`), `event_date`, `percent_of_class`, `aggregate_owned`, or `id` (prefix with `-` for descending; nulls sort last).  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
         :param company: Issuer company ID.
         :type company: float
@@ -652,7 +672,7 @@ class InsidersHoldingsApi:
         :type holder_ref: str
         :param lei: Issuer LEI.
         :type lei: str
-        :param ordering: Which field to use when ordering the results.
+        :param ordering: Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `event_date`, `percent_of_class`, `aggregate_owned`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.
         :type ordering: str
         :param page: A page number within the paginated result set.
         :type page: int
@@ -709,6 +729,7 @@ class InsidersHoldingsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMajorHoldingList",
+            '400': "Dict[str, object]",
             '403': "ErrorDetail",
             '429': "RateLimitError",
         }
@@ -734,7 +755,7 @@ class InsidersHoldingsApi:
         filing: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Rows of one filing.")] = None,
         holder_ref: Annotated[Optional[StrictStr], Field(description="Source-native holder id, e.g. `CIK0001017608`.")] = None,
         lei: Annotated[Optional[StrictStr], Field(description="Issuer LEI.")] = None,
-        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
+        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `event_date`, `percent_of_class`, `aggregate_owned`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         regime: Annotated[Optional[StrictStr], Field(description="Regime code(s), comma-separated (e.g. US_SEC16,US_RULE144).")] = None,
@@ -755,7 +776,7 @@ class InsidersHoldingsApi:
     ) -> ApiResponse[PaginatedMajorHoldingList]:
         """List Major Holdings
 
-        **Cost:** 40 credits per request.  --- Major-shareholding notices as rows: one row per reporting person, with voting and dispositive power, the aggregate owned and the percent of the class. The persons on one notice often count the same shares (a fund and its manager, the members of a group), so do not add one notice's rows up. US: Schedule 13D and 13G and their amendments, in the structured form required since 18 December 2024.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
+        **Cost:** 40 credits per request.  --- Major-shareholding notices as rows: one row per reporting person, with voting and dispositive power, the aggregate owned and the percent of the class. The persons on one notice often count the same shares (a fund and its manager, the members of a group), so do not add one notice's rows up. US: Schedule 13D and 13G and their amendments, in the structured form required since 18 December 2024.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date. Order by `release_datetime` (default `-release_datetime`), `event_date`, `percent_of_class`, `aggregate_owned`, or `id` (prefix with `-` for descending; nulls sort last).  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
         :param company: Issuer company ID.
         :type company: float
@@ -773,7 +794,7 @@ class InsidersHoldingsApi:
         :type holder_ref: str
         :param lei: Issuer LEI.
         :type lei: str
-        :param ordering: Which field to use when ordering the results.
+        :param ordering: Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `event_date`, `percent_of_class`, `aggregate_owned`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.
         :type ordering: str
         :param page: A page number within the paginated result set.
         :type page: int
@@ -830,6 +851,7 @@ class InsidersHoldingsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMajorHoldingList",
+            '400': "Dict[str, object]",
             '403': "ErrorDetail",
             '429': "RateLimitError",
         }
@@ -855,7 +877,7 @@ class InsidersHoldingsApi:
         filing: Annotated[Optional[Union[StrictFloat, StrictInt]], Field(description="Rows of one filing.")] = None,
         holder_ref: Annotated[Optional[StrictStr], Field(description="Source-native holder id, e.g. `CIK0001017608`.")] = None,
         lei: Annotated[Optional[StrictStr], Field(description="Issuer LEI.")] = None,
-        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
+        ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `event_date`, `percent_of_class`, `aggregate_owned`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         regime: Annotated[Optional[StrictStr], Field(description="Regime code(s), comma-separated (e.g. US_SEC16,US_RULE144).")] = None,
@@ -876,7 +898,7 @@ class InsidersHoldingsApi:
     ) -> RESTResponseType:
         """List Major Holdings
 
-        **Cost:** 40 credits per request.  --- Major-shareholding notices as rows: one row per reporting person, with voting and dispositive power, the aggregate owned and the percent of the class. The persons on one notice often count the same shares (a fund and its manager, the members of a group), so do not add one notice's rows up. US: Schedule 13D and 13G and their amendments, in the structured form required since 18 December 2024.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date.  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
+        **Cost:** 40 credits per request.  --- Major-shareholding notices as rows: one row per reporting person, with voting and dispositive power, the aggregate owned and the percent of the class. The persons on one notice often count the same shares (a fund and its manager, the members of a group), so do not add one notice's rows up. US: Schedule 13D and 13G and their amendments, in the structured form required since 18 December 2024.  Filter by issuer (`company`, `company_isin`, `lei`, `countries`), `regime`, `holder_ref`, the event date or the publication date. Order by `release_datetime` (default `-release_datetime`), `event_date`, `percent_of_class`, `aggregate_owned`, or `id` (prefix with `-` for descending; nulls sort last).  Each row names `filing_id` and `release_datetime`: GET /filings/{filing_id}/ is the notice it was read from. The issuer is the filing's company. An amendment's rows (`is_amendment`) sit next to the original's, not in place of them, so drop one of the two before adding up. Coverage: US filings only (Forms 3, 4 and 5 from mid-2003, Form 144 from 2023, and Schedules 13D and 13G in structured XML from 18 December 2024); non-US notices remain available as the original document and Markdown. Values are as reported; fields a market does not report are empty.
 
         :param company: Issuer company ID.
         :type company: float
@@ -894,7 +916,7 @@ class InsidersHoldingsApi:
         :type holder_ref: str
         :param lei: Issuer LEI.
         :type lei: str
-        :param ordering: Which field to use when ordering the results.
+        :param ordering: Which field to use when ordering the results (comma-separated). Allowed fields: `release_datetime`, `event_date`, `percent_of_class`, `aggregate_owned`, `id`. Prefix with `-` for descending order (default: `-release_datetime`); null values sort last and ties break by `id` in the same direction.
         :type ordering: str
         :param page: A page number within the paginated result set.
         :type page: int
@@ -951,6 +973,7 @@ class InsidersHoldingsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMajorHoldingList",
+            '400': "Dict[str, object]",
             '403': "ErrorDetail",
             '429': "RateLimitError",
         }

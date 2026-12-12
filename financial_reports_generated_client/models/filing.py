@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from financial_reports_generated_client.models.company_minimal import CompanyMinimal
@@ -66,7 +66,11 @@ class Filing(BaseModel):
     source_url: Optional[StrictStr] = Field(description="Original public link for this filing at the source authority. Null when unavailable, for anonymised sources, or when the account does not have source identities unlocked.")
     source_filing_type: Optional[StrictStr] = Field(description="The source authority's own classification label, verbatim. Null when the source publishes no label, it was not captured, or the source is anonymised. Not gated on source identities.")
     source_filing_id: Optional[StrictStr] = Field(description="The publisher's own identifier for this document, verbatim. Unique per source. On sources that publish one record per event and fan it out into one row per language and per attachment, the leading portion is a shared event stem, so rows of one disclosure sort together (see the cross-language grouping recipe in the API docs). Null on legacy rows ingested before the identifier was retained, and, for an account without source identities unlocked, on sources whose identifier is a web address or names the supplier.")
-    __properties: ClassVar[List[str]] = ["id", "company", "filing_type", "language", "filing_date", "title", "added_to_platform", "updated_date", "dissemination_datetime", "release_datetime", "source", "document", "proxy_url", "viewer_url", "file_extension", "file_size", "markdown_url", "processing_status", "filing_type_confidence", "filing_type_reasoning", "language_confidence", "language_verified_at", "fiscal_year", "fiscal_period", "period_ending_date", "ingestion_mode", "source_url", "source_filing_type", "source_filing_id"]
+    going_concern_doubt: Optional[StrictBool] = Field(description="True when the filing states an actual going-concern warning or doubt about the issuer (material uncertainty, substantial doubt, or non-going-concern basis). False when the filing was evaluated and contains no warning (either no going-concern terminology or only standard auditor/basis-of-preparation boilerplate). Null when the filing has not been evaluated (outside annual/interim scope, pending, or failed).")
+    going_concern_status: Optional[StrictStr] = Field(description="Structured going-concern classification: `none` (evaluated, no warning), `material_uncertainty` (IFRS/ISA 570 material uncertainty or local-GAAP equivalent), `substantial_doubt` (US GAAP ASC 205-40 substantial doubt), or `non_going_concern_basis` (liquidation or break-up basis). Null when not evaluated. New values may be added.")
+    going_concern_source: Optional[StrictStr] = Field(description="Who flagged the going-concern warning: `auditor`, `management`, or `both`. Null when `going_concern_status` is `none` or null. New values may be added.")
+    going_concern_evidence: Optional[StrictStr] = Field(description="Concise verbatim passage from the filing proving the going-concern warning (in the document's original language). Null when `going_concern_status` is `none` or null.")
+    __properties: ClassVar[List[str]] = ["id", "company", "filing_type", "language", "filing_date", "title", "added_to_platform", "updated_date", "dissemination_datetime", "release_datetime", "source", "document", "proxy_url", "viewer_url", "file_extension", "file_size", "markdown_url", "processing_status", "filing_type_confidence", "filing_type_reasoning", "language_confidence", "language_verified_at", "fiscal_year", "fiscal_period", "period_ending_date", "ingestion_mode", "source_url", "source_filing_type", "source_filing_id", "going_concern_doubt", "going_concern_status", "going_concern_source", "going_concern_evidence"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -120,6 +124,10 @@ class Filing(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -144,6 +152,10 @@ class Filing(BaseModel):
             "source_url",
             "source_filing_type",
             "source_filing_id",
+            "going_concern_doubt",
+            "going_concern_status",
+            "going_concern_source",
+            "going_concern_evidence",
         ])
 
         _dict = self.model_dump(
@@ -258,6 +270,26 @@ class Filing(BaseModel):
         if self.source_filing_id is None and "source_filing_id" in self.model_fields_set:
             _dict['source_filing_id'] = None
 
+        # set to None if going_concern_doubt (nullable) is None
+        # and model_fields_set contains the field
+        if self.going_concern_doubt is None and "going_concern_doubt" in self.model_fields_set:
+            _dict['going_concern_doubt'] = None
+
+        # set to None if going_concern_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.going_concern_status is None and "going_concern_status" in self.model_fields_set:
+            _dict['going_concern_status'] = None
+
+        # set to None if going_concern_source (nullable) is None
+        # and model_fields_set contains the field
+        if self.going_concern_source is None and "going_concern_source" in self.model_fields_set:
+            _dict['going_concern_source'] = None
+
+        # set to None if going_concern_evidence (nullable) is None
+        # and model_fields_set contains the field
+        if self.going_concern_evidence is None and "going_concern_evidence" in self.model_fields_set:
+            _dict['going_concern_evidence'] = None
+
         return _dict
 
     @classmethod
@@ -298,7 +330,11 @@ class Filing(BaseModel):
             "ingestion_mode": obj.get("ingestion_mode"),
             "source_url": obj.get("source_url"),
             "source_filing_type": obj.get("source_filing_type"),
-            "source_filing_id": obj.get("source_filing_id")
+            "source_filing_id": obj.get("source_filing_id"),
+            "going_concern_doubt": obj.get("going_concern_doubt"),
+            "going_concern_status": obj.get("going_concern_status"),
+            "going_concern_source": obj.get("going_concern_source"),
+            "going_concern_evidence": obj.get("going_concern_evidence")
         })
         return _obj
 

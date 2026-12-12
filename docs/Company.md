@@ -64,6 +64,7 @@ Name | Type | Description | Notes
 **merged_into** | [**CompanyMergedInto**](CompanyMergedInto.md) | The canonical company that replaced this one, or null when this record is live. Repoint stored references to this id. | [readonly] 
 **predecessors** | [**List[CompanySuccessionLink]**](CompanySuccessionLink.md) | Earlier issuers this company succeeded, e.g. the old parent before a holding-company reorganization. Each keeps the filings it issued, so the history before the change is under the predecessor&#39;s id. Empty when none is recorded. | [readonly] 
 **successors** | [**List[CompanySuccessionLink]**](CompanySuccessionLink.md) | Issuers that took over from this company, e.g. a new holding company that now carries the ticker. Filings after the change are under the successor&#39;s id. Empty when none is recorded. | [readonly] 
+**latest_going_concern** | [**CompanyGoingConcern**](CompanyGoingConcern.md) | Going-concern classification from the company&#39;s most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). Null when none of the company&#39;s visible reports has been evaluated yet, on a retired merge shell, or on a hidden non-issuer. Updated from filings and does not move &#x60;date_public&#x60;. | [readonly] 
 
 ## Example
 

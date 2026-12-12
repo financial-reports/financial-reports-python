@@ -66,7 +66,9 @@ class TestFilingSummary(unittest.TestCase):
                 ingestion_mode = 'REALTIME',
                 source_url = '',
                 source_filing_type = '',
-                source_filing_id = ''
+                source_filing_id = '',
+                going_concern_doubt = True,
+                going_concern_status = ''
             )
         else:
             return FilingSummary(
@@ -96,6 +98,8 @@ class TestFilingSummary(unittest.TestCase):
                 source_url = '',
                 source_filing_type = '',
                 source_filing_id = '',
+                going_concern_doubt = True,
+                going_concern_status = '',
         )
         """
 

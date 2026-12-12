@@ -1110,6 +1110,7 @@ class CompaniesApi:
         date_public_after: Annotated[Optional[date], Field(description="Companies last updated on or after this date (YYYY-MM-DD). Granularity is one day (a Europe/Berlin date). For a full sync, seed the catalogue once first and partition that pass (by `countries=`, say), because offset paging stops at 50,000 rows, well short of the full catalogue. The few companies with no `date_public` yet are never returned by a date filter. A company updated while you page is re-dated, so following `next` can miss it; `date_public_cursor` cannot. De-duplicate by `id` and overlap windows by a day.")] = None,
         date_public_before: Annotated[Optional[date], Field(description="Companies last updated on or before this date (YYYY-MM-DD). Granularity is one day (a Europe/Berlin date). For a full sync, seed the catalogue once first and partition that pass (by `countries=`, say), because offset paging stops at 50,000 rows, well short of the full catalogue. The few companies with no `date_public` yet are never returned by a date filter. A company updated while you page is re-dated, so following `next` can miss it; `date_public_cursor` cannot. De-duplicate by `id` and overlap windows by a day.")] = None,
         date_public_cursor: Annotated[Optional[StrictStr], Field(description="Resume a sync after the last company you received: `YYYY-MM-DD,<id>`, its `date_public` and `id`. Returns the companies after it in (`date_public`, `id`) order, up to and including yesterday, so today's changes arrive tomorrow. Requires `ordering=date_public`. Don't follow `next`: request page 1 again with the cursor set to the last company of each page, until a page comes back empty. Start with `<first date>,0`. A company updated mid-walk is re-dated to today and returned by a later walk, never skipped. Companies with no `date_public` are never returned.")] = None,
+        has_going_concern_doubt: Annotated[Optional[StrictBool], Field(description="Filter companies by the going-concern status of their most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). `true` returns companies whose latest evaluated report has an actual going-concern warning; `false` returns companies whose latest evaluated report is clean. Companies with no evaluated report are excluded by both values.")] = None,
         industry: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Group code.")] = None,
         industry_group: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Division code.")] = None,
         isin: Annotated[Optional[StrictStr], Field(description="Filter by Company ISIN. Case-insensitive.")] = None,
@@ -1156,6 +1157,8 @@ class CompaniesApi:
         :type date_public_before: date
         :param date_public_cursor: Resume a sync after the last company you received: `YYYY-MM-DD,<id>`, its `date_public` and `id`. Returns the companies after it in (`date_public`, `id`) order, up to and including yesterday, so today's changes arrive tomorrow. Requires `ordering=date_public`. Don't follow `next`: request page 1 again with the cursor set to the last company of each page, until a page comes back empty. Start with `<first date>,0`. A company updated mid-walk is re-dated to today and returned by a later walk, never skipped. Companies with no `date_public` are never returned.
         :type date_public_cursor: str
+        :param has_going_concern_doubt: Filter companies by the going-concern status of their most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). `true` returns companies whose latest evaluated report has an actual going-concern warning; `false` returns companies whose latest evaluated report is clean. Companies with no evaluated report are excluded by both values.
+        :type has_going_concern_doubt: bool
         :param industry: Filter by ISIC Group code.
         :type industry: str
         :param industry_group: Filter by ISIC Division code.
@@ -1222,6 +1225,7 @@ class CompaniesApi:
             date_public_after=date_public_after,
             date_public_before=date_public_before,
             date_public_cursor=date_public_cursor,
+            has_going_concern_doubt=has_going_concern_doubt,
             industry=industry,
             industry_group=industry_group,
             isin=isin,
@@ -1272,6 +1276,7 @@ class CompaniesApi:
         date_public_after: Annotated[Optional[date], Field(description="Companies last updated on or after this date (YYYY-MM-DD). Granularity is one day (a Europe/Berlin date). For a full sync, seed the catalogue once first and partition that pass (by `countries=`, say), because offset paging stops at 50,000 rows, well short of the full catalogue. The few companies with no `date_public` yet are never returned by a date filter. A company updated while you page is re-dated, so following `next` can miss it; `date_public_cursor` cannot. De-duplicate by `id` and overlap windows by a day.")] = None,
         date_public_before: Annotated[Optional[date], Field(description="Companies last updated on or before this date (YYYY-MM-DD). Granularity is one day (a Europe/Berlin date). For a full sync, seed the catalogue once first and partition that pass (by `countries=`, say), because offset paging stops at 50,000 rows, well short of the full catalogue. The few companies with no `date_public` yet are never returned by a date filter. A company updated while you page is re-dated, so following `next` can miss it; `date_public_cursor` cannot. De-duplicate by `id` and overlap windows by a day.")] = None,
         date_public_cursor: Annotated[Optional[StrictStr], Field(description="Resume a sync after the last company you received: `YYYY-MM-DD,<id>`, its `date_public` and `id`. Returns the companies after it in (`date_public`, `id`) order, up to and including yesterday, so today's changes arrive tomorrow. Requires `ordering=date_public`. Don't follow `next`: request page 1 again with the cursor set to the last company of each page, until a page comes back empty. Start with `<first date>,0`. A company updated mid-walk is re-dated to today and returned by a later walk, never skipped. Companies with no `date_public` are never returned.")] = None,
+        has_going_concern_doubt: Annotated[Optional[StrictBool], Field(description="Filter companies by the going-concern status of their most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). `true` returns companies whose latest evaluated report has an actual going-concern warning; `false` returns companies whose latest evaluated report is clean. Companies with no evaluated report are excluded by both values.")] = None,
         industry: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Group code.")] = None,
         industry_group: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Division code.")] = None,
         isin: Annotated[Optional[StrictStr], Field(description="Filter by Company ISIN. Case-insensitive.")] = None,
@@ -1318,6 +1323,8 @@ class CompaniesApi:
         :type date_public_before: date
         :param date_public_cursor: Resume a sync after the last company you received: `YYYY-MM-DD,<id>`, its `date_public` and `id`. Returns the companies after it in (`date_public`, `id`) order, up to and including yesterday, so today's changes arrive tomorrow. Requires `ordering=date_public`. Don't follow `next`: request page 1 again with the cursor set to the last company of each page, until a page comes back empty. Start with `<first date>,0`. A company updated mid-walk is re-dated to today and returned by a later walk, never skipped. Companies with no `date_public` are never returned.
         :type date_public_cursor: str
+        :param has_going_concern_doubt: Filter companies by the going-concern status of their most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). `true` returns companies whose latest evaluated report has an actual going-concern warning; `false` returns companies whose latest evaluated report is clean. Companies with no evaluated report are excluded by both values.
+        :type has_going_concern_doubt: bool
         :param industry: Filter by ISIC Group code.
         :type industry: str
         :param industry_group: Filter by ISIC Division code.
@@ -1384,6 +1391,7 @@ class CompaniesApi:
             date_public_after=date_public_after,
             date_public_before=date_public_before,
             date_public_cursor=date_public_cursor,
+            has_going_concern_doubt=has_going_concern_doubt,
             industry=industry,
             industry_group=industry_group,
             isin=isin,
@@ -1434,6 +1442,7 @@ class CompaniesApi:
         date_public_after: Annotated[Optional[date], Field(description="Companies last updated on or after this date (YYYY-MM-DD). Granularity is one day (a Europe/Berlin date). For a full sync, seed the catalogue once first and partition that pass (by `countries=`, say), because offset paging stops at 50,000 rows, well short of the full catalogue. The few companies with no `date_public` yet are never returned by a date filter. A company updated while you page is re-dated, so following `next` can miss it; `date_public_cursor` cannot. De-duplicate by `id` and overlap windows by a day.")] = None,
         date_public_before: Annotated[Optional[date], Field(description="Companies last updated on or before this date (YYYY-MM-DD). Granularity is one day (a Europe/Berlin date). For a full sync, seed the catalogue once first and partition that pass (by `countries=`, say), because offset paging stops at 50,000 rows, well short of the full catalogue. The few companies with no `date_public` yet are never returned by a date filter. A company updated while you page is re-dated, so following `next` can miss it; `date_public_cursor` cannot. De-duplicate by `id` and overlap windows by a day.")] = None,
         date_public_cursor: Annotated[Optional[StrictStr], Field(description="Resume a sync after the last company you received: `YYYY-MM-DD,<id>`, its `date_public` and `id`. Returns the companies after it in (`date_public`, `id`) order, up to and including yesterday, so today's changes arrive tomorrow. Requires `ordering=date_public`. Don't follow `next`: request page 1 again with the cursor set to the last company of each page, until a page comes back empty. Start with `<first date>,0`. A company updated mid-walk is re-dated to today and returned by a later walk, never skipped. Companies with no `date_public` are never returned.")] = None,
+        has_going_concern_doubt: Annotated[Optional[StrictBool], Field(description="Filter companies by the going-concern status of their most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). `true` returns companies whose latest evaluated report has an actual going-concern warning; `false` returns companies whose latest evaluated report is clean. Companies with no evaluated report are excluded by both values.")] = None,
         industry: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Group code.")] = None,
         industry_group: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Division code.")] = None,
         isin: Annotated[Optional[StrictStr], Field(description="Filter by Company ISIN. Case-insensitive.")] = None,
@@ -1480,6 +1489,8 @@ class CompaniesApi:
         :type date_public_before: date
         :param date_public_cursor: Resume a sync after the last company you received: `YYYY-MM-DD,<id>`, its `date_public` and `id`. Returns the companies after it in (`date_public`, `id`) order, up to and including yesterday, so today's changes arrive tomorrow. Requires `ordering=date_public`. Don't follow `next`: request page 1 again with the cursor set to the last company of each page, until a page comes back empty. Start with `<first date>,0`. A company updated mid-walk is re-dated to today and returned by a later walk, never skipped. Companies with no `date_public` are never returned.
         :type date_public_cursor: str
+        :param has_going_concern_doubt: Filter companies by the going-concern status of their most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). `true` returns companies whose latest evaluated report has an actual going-concern warning; `false` returns companies whose latest evaluated report is clean. Companies with no evaluated report are excluded by both values.
+        :type has_going_concern_doubt: bool
         :param industry: Filter by ISIC Group code.
         :type industry: str
         :param industry_group: Filter by ISIC Division code.
@@ -1546,6 +1557,7 @@ class CompaniesApi:
             date_public_after=date_public_after,
             date_public_before=date_public_before,
             date_public_cursor=date_public_cursor,
+            has_going_concern_doubt=has_going_concern_doubt,
             industry=industry,
             industry_group=industry_group,
             isin=isin,
@@ -1591,6 +1603,7 @@ class CompaniesApi:
         date_public_after,
         date_public_before,
         date_public_cursor,
+        has_going_concern_doubt,
         industry,
         industry_group,
         isin,
@@ -1669,6 +1682,10 @@ class CompaniesApi:
         if date_public_cursor is not None:
             
             _query_params.append(('date_public_cursor', date_public_cursor))
+            
+        if has_going_concern_doubt is not None:
+            
+            _query_params.append(('has_going_concern_doubt', has_going_concern_doubt))
             
         if industry is not None:
             

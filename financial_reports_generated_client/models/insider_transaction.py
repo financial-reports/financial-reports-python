@@ -54,6 +54,7 @@ class InsiderTransaction(BaseModel):
     nature: StrictStr = Field(description="The deal, normalised across markets; the source's own code is `nature_code_raw`. Empty on a holding and on a planned sale. Open list: new values are added as markets are added, so treat an unknown value as valid.")
     nature_code_raw: StrictStr
     nature_raw: StrictStr
+    transaction_channel: StrictStr = Field(description="Execution channel for market purchases (`open_market`, `offering`, `private_placement`, `off_market`); empty when not applicable (non-purchase transactions, holdings, planned sales). On US Forms 4 and 5 code P, classified from the line's cited footnotes and defaults to `open_market` when no offering, private-placement or off-market signal is present. Open list: new values are added as markets are added, so treat an unknown value as valid.")
     quantity: Optional[Annotated[str, Field(strict=True)]]
     quantity_unit_raw: StrictStr
     price: Optional[Annotated[str, Field(strict=True)]]
@@ -76,7 +77,7 @@ class InsiderTransaction(BaseModel):
     footnotes: Optional[Any] = Field(description="The footnotes this line cites: `[{id, text}]`.")
     extractor: StrictStr
     extractor_version: StrictInt
-    __properties: ClassVar[List[str]] = ["id", "filing_id", "release_datetime", "company_id", "company_name", "seq", "regime", "row_kind", "form_type_raw", "is_amendment", "insider_name", "insider_ref", "insider_roles", "insider_title_raw", "associated_with_name", "reporting_persons", "security_title", "instrument_type_raw", "isin", "is_derivative", "transaction_date", "nature", "nature_code_raw", "nature_raw", "quantity", "quantity_unit_raw", "price", "currency", "value", "acquired_disposed", "holdings_after", "voting_rights_after", "ownership", "ownership_nature_raw", "venue", "under_trading_plan", "linked_to_share_option_programme", "discretionary", "exercise_price", "exercisable_date", "expiration_date", "underlying_security", "underlying_quantity", "footnotes", "extractor", "extractor_version"]
+    __properties: ClassVar[List[str]] = ["id", "filing_id", "release_datetime", "company_id", "company_name", "seq", "regime", "row_kind", "form_type_raw", "is_amendment", "insider_name", "insider_ref", "insider_roles", "insider_title_raw", "associated_with_name", "reporting_persons", "security_title", "instrument_type_raw", "isin", "is_derivative", "transaction_date", "nature", "nature_code_raw", "nature_raw", "transaction_channel", "quantity", "quantity_unit_raw", "price", "currency", "value", "acquired_disposed", "holdings_after", "voting_rights_after", "ownership", "ownership_nature_raw", "venue", "under_trading_plan", "linked_to_share_option_programme", "discretionary", "exercise_price", "exercisable_date", "expiration_date", "underlying_security", "underlying_quantity", "footnotes", "extractor", "extractor_version"]
 
     @field_validator('quantity', mode="before")
     def quantity_validate_regular_expression(cls, value):
@@ -374,6 +375,7 @@ class InsiderTransaction(BaseModel):
             "nature": obj.get("nature"),
             "nature_code_raw": obj.get("nature_code_raw"),
             "nature_raw": obj.get("nature_raw"),
+            "transaction_channel": obj.get("transaction_channel"),
             "quantity": obj.get("quantity"),
             "quantity_unit_raw": obj.get("quantity_unit_raw"),
             "price": obj.get("price"),

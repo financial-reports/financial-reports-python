@@ -992,6 +992,8 @@ class FilingsApi:
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Fiscal period of the report (`FY` full year, `H1` first half, `9M` nine months, and so on). Exact match. Sources label the half-year report `H1` or `Q2` and the nine-month report `9M` or `Q3`, so to get either label use `fiscal_periods=H1,Q2` or `fiscal_periods=9M,Q3`. Set only on 10-K, 10-K-ESEF, IR and ER filings.")] = None,
         fiscal_periods: Annotated[Optional[StrictStr], Field(description="Comma-separated fiscal periods (e.g. `H1,Q2` for the half-year report, `9M,Q3` for the nine-month report). Case-insensitive. An unknown value returns `400` naming it.")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Fiscal year of the report (e.g. `2024`). Set only on annual reports, interim reports and earnings releases (10-K, 10-K-ESEF, IR, ER).")] = None,
+        going_concern_doubt: Annotated[Optional[StrictBool], Field(description="Filter evaluated annual and interim reports (10-K, 10-K-ESEF, IR, AR) by going-concern doubt. `true` returns filings with an actual going-concern warning (excluding standard auditor boilerplate); `false` returns evaluated filings with no warning. Unevaluated filings are excluded by both values.")] = None,
+        going_concern_status: Annotated[Optional[StrictStr], Field(description="Filter evaluated filings by going-concern classification: `none`, `material_uncertainty`, `substantial_doubt`, or `non_going_concern_basis`. Comma-separated values accepted (case-insensitive). An unknown value returns `400`.")] = None,
         include_companions: Annotated[Optional[StrictBool], Field(description="Include companion data files in type and category filters. Companions are small machine-readable XBRL/XML/JSON files stored beside a report for financial extraction, typed like that report. Most are not converted to markdown and show processing_status SKIPPED; the report beside them carries the text. Default false: type, types, category and categories return the reports only.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="With `company`, also return the filings of the company's predecessors: the issuers it succeeded by reorganisation or redomicile (its `predecessors` of kind reorganization or other on GET /companies/{id}/, followed back through the chain; merged-in targets and spin-off parents are not included), each up to and including the link's effective date (UTC). Each filing's `company` is still the issuer that filed it. Default false. Requires `company`; `lei` and `company_isin` do not follow predecessors.")] = None,
         ingestion_mode: Annotated[Optional[StrictStr], Field(description="Filter by ingestion mode. Whether the filing was added to the platform promptly after publication. `REALTIME`: added within the source's normal publication delay (5 to 48 hours after `release_datetime`, depending on the source). `BACKFILLED`: everything else, including historical imports and new filings that reached the platform late, for example after a source outage. Set once when the filing is added and not recalculated afterwards.")] = None,
@@ -1067,6 +1069,10 @@ class FilingsApi:
         :type fiscal_periods: str
         :param fiscal_year: Fiscal year of the report (e.g. `2024`). Set only on annual reports, interim reports and earnings releases (10-K, 10-K-ESEF, IR, ER).
         :type fiscal_year: int
+        :param going_concern_doubt: Filter evaluated annual and interim reports (10-K, 10-K-ESEF, IR, AR) by going-concern doubt. `true` returns filings with an actual going-concern warning (excluding standard auditor boilerplate); `false` returns evaluated filings with no warning. Unevaluated filings are excluded by both values.
+        :type going_concern_doubt: bool
+        :param going_concern_status: Filter evaluated filings by going-concern classification: `none`, `material_uncertainty`, `substantial_doubt`, or `non_going_concern_basis`. Comma-separated values accepted (case-insensitive). An unknown value returns `400`.
+        :type going_concern_status: str
         :param include_companions: Include companion data files in type and category filters. Companions are small machine-readable XBRL/XML/JSON files stored beside a report for financial extraction, typed like that report. Most are not converted to markdown and show processing_status SKIPPED; the report beside them carries the text. Default false: type, types, category and categories return the reports only.
         :type include_companions: bool
         :param include_predecessors: With `company`, also return the filings of the company's predecessors: the issuers it succeeded by reorganisation or redomicile (its `predecessors` of kind reorganization or other on GET /companies/{id}/, followed back through the chain; merged-in targets and spin-off parents are not included), each up to and including the link's effective date (UTC). Each filing's `company` is still the issuer that filed it. Default false. Requires `company`; `lei` and `company_isin` do not follow predecessors.
@@ -1167,6 +1173,8 @@ class FilingsApi:
             fiscal_period=fiscal_period,
             fiscal_periods=fiscal_periods,
             fiscal_year=fiscal_year,
+            going_concern_doubt=going_concern_doubt,
+            going_concern_status=going_concern_status,
             include_companions=include_companions,
             include_predecessors=include_predecessors,
             ingestion_mode=ingestion_mode,
@@ -1239,6 +1247,8 @@ class FilingsApi:
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Fiscal period of the report (`FY` full year, `H1` first half, `9M` nine months, and so on). Exact match. Sources label the half-year report `H1` or `Q2` and the nine-month report `9M` or `Q3`, so to get either label use `fiscal_periods=H1,Q2` or `fiscal_periods=9M,Q3`. Set only on 10-K, 10-K-ESEF, IR and ER filings.")] = None,
         fiscal_periods: Annotated[Optional[StrictStr], Field(description="Comma-separated fiscal periods (e.g. `H1,Q2` for the half-year report, `9M,Q3` for the nine-month report). Case-insensitive. An unknown value returns `400` naming it.")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Fiscal year of the report (e.g. `2024`). Set only on annual reports, interim reports and earnings releases (10-K, 10-K-ESEF, IR, ER).")] = None,
+        going_concern_doubt: Annotated[Optional[StrictBool], Field(description="Filter evaluated annual and interim reports (10-K, 10-K-ESEF, IR, AR) by going-concern doubt. `true` returns filings with an actual going-concern warning (excluding standard auditor boilerplate); `false` returns evaluated filings with no warning. Unevaluated filings are excluded by both values.")] = None,
+        going_concern_status: Annotated[Optional[StrictStr], Field(description="Filter evaluated filings by going-concern classification: `none`, `material_uncertainty`, `substantial_doubt`, or `non_going_concern_basis`. Comma-separated values accepted (case-insensitive). An unknown value returns `400`.")] = None,
         include_companions: Annotated[Optional[StrictBool], Field(description="Include companion data files in type and category filters. Companions are small machine-readable XBRL/XML/JSON files stored beside a report for financial extraction, typed like that report. Most are not converted to markdown and show processing_status SKIPPED; the report beside them carries the text. Default false: type, types, category and categories return the reports only.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="With `company`, also return the filings of the company's predecessors: the issuers it succeeded by reorganisation or redomicile (its `predecessors` of kind reorganization or other on GET /companies/{id}/, followed back through the chain; merged-in targets and spin-off parents are not included), each up to and including the link's effective date (UTC). Each filing's `company` is still the issuer that filed it. Default false. Requires `company`; `lei` and `company_isin` do not follow predecessors.")] = None,
         ingestion_mode: Annotated[Optional[StrictStr], Field(description="Filter by ingestion mode. Whether the filing was added to the platform promptly after publication. `REALTIME`: added within the source's normal publication delay (5 to 48 hours after `release_datetime`, depending on the source). `BACKFILLED`: everything else, including historical imports and new filings that reached the platform late, for example after a source outage. Set once when the filing is added and not recalculated afterwards.")] = None,
@@ -1314,6 +1324,10 @@ class FilingsApi:
         :type fiscal_periods: str
         :param fiscal_year: Fiscal year of the report (e.g. `2024`). Set only on annual reports, interim reports and earnings releases (10-K, 10-K-ESEF, IR, ER).
         :type fiscal_year: int
+        :param going_concern_doubt: Filter evaluated annual and interim reports (10-K, 10-K-ESEF, IR, AR) by going-concern doubt. `true` returns filings with an actual going-concern warning (excluding standard auditor boilerplate); `false` returns evaluated filings with no warning. Unevaluated filings are excluded by both values.
+        :type going_concern_doubt: bool
+        :param going_concern_status: Filter evaluated filings by going-concern classification: `none`, `material_uncertainty`, `substantial_doubt`, or `non_going_concern_basis`. Comma-separated values accepted (case-insensitive). An unknown value returns `400`.
+        :type going_concern_status: str
         :param include_companions: Include companion data files in type and category filters. Companions are small machine-readable XBRL/XML/JSON files stored beside a report for financial extraction, typed like that report. Most are not converted to markdown and show processing_status SKIPPED; the report beside them carries the text. Default false: type, types, category and categories return the reports only.
         :type include_companions: bool
         :param include_predecessors: With `company`, also return the filings of the company's predecessors: the issuers it succeeded by reorganisation or redomicile (its `predecessors` of kind reorganization or other on GET /companies/{id}/, followed back through the chain; merged-in targets and spin-off parents are not included), each up to and including the link's effective date (UTC). Each filing's `company` is still the issuer that filed it. Default false. Requires `company`; `lei` and `company_isin` do not follow predecessors.
@@ -1414,6 +1428,8 @@ class FilingsApi:
             fiscal_period=fiscal_period,
             fiscal_periods=fiscal_periods,
             fiscal_year=fiscal_year,
+            going_concern_doubt=going_concern_doubt,
+            going_concern_status=going_concern_status,
             include_companions=include_companions,
             include_predecessors=include_predecessors,
             ingestion_mode=ingestion_mode,
@@ -1486,6 +1502,8 @@ class FilingsApi:
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Fiscal period of the report (`FY` full year, `H1` first half, `9M` nine months, and so on). Exact match. Sources label the half-year report `H1` or `Q2` and the nine-month report `9M` or `Q3`, so to get either label use `fiscal_periods=H1,Q2` or `fiscal_periods=9M,Q3`. Set only on 10-K, 10-K-ESEF, IR and ER filings.")] = None,
         fiscal_periods: Annotated[Optional[StrictStr], Field(description="Comma-separated fiscal periods (e.g. `H1,Q2` for the half-year report, `9M,Q3` for the nine-month report). Case-insensitive. An unknown value returns `400` naming it.")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Fiscal year of the report (e.g. `2024`). Set only on annual reports, interim reports and earnings releases (10-K, 10-K-ESEF, IR, ER).")] = None,
+        going_concern_doubt: Annotated[Optional[StrictBool], Field(description="Filter evaluated annual and interim reports (10-K, 10-K-ESEF, IR, AR) by going-concern doubt. `true` returns filings with an actual going-concern warning (excluding standard auditor boilerplate); `false` returns evaluated filings with no warning. Unevaluated filings are excluded by both values.")] = None,
+        going_concern_status: Annotated[Optional[StrictStr], Field(description="Filter evaluated filings by going-concern classification: `none`, `material_uncertainty`, `substantial_doubt`, or `non_going_concern_basis`. Comma-separated values accepted (case-insensitive). An unknown value returns `400`.")] = None,
         include_companions: Annotated[Optional[StrictBool], Field(description="Include companion data files in type and category filters. Companions are small machine-readable XBRL/XML/JSON files stored beside a report for financial extraction, typed like that report. Most are not converted to markdown and show processing_status SKIPPED; the report beside them carries the text. Default false: type, types, category and categories return the reports only.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="With `company`, also return the filings of the company's predecessors: the issuers it succeeded by reorganisation or redomicile (its `predecessors` of kind reorganization or other on GET /companies/{id}/, followed back through the chain; merged-in targets and spin-off parents are not included), each up to and including the link's effective date (UTC). Each filing's `company` is still the issuer that filed it. Default false. Requires `company`; `lei` and `company_isin` do not follow predecessors.")] = None,
         ingestion_mode: Annotated[Optional[StrictStr], Field(description="Filter by ingestion mode. Whether the filing was added to the platform promptly after publication. `REALTIME`: added within the source's normal publication delay (5 to 48 hours after `release_datetime`, depending on the source). `BACKFILLED`: everything else, including historical imports and new filings that reached the platform late, for example after a source outage. Set once when the filing is added and not recalculated afterwards.")] = None,
@@ -1561,6 +1579,10 @@ class FilingsApi:
         :type fiscal_periods: str
         :param fiscal_year: Fiscal year of the report (e.g. `2024`). Set only on annual reports, interim reports and earnings releases (10-K, 10-K-ESEF, IR, ER).
         :type fiscal_year: int
+        :param going_concern_doubt: Filter evaluated annual and interim reports (10-K, 10-K-ESEF, IR, AR) by going-concern doubt. `true` returns filings with an actual going-concern warning (excluding standard auditor boilerplate); `false` returns evaluated filings with no warning. Unevaluated filings are excluded by both values.
+        :type going_concern_doubt: bool
+        :param going_concern_status: Filter evaluated filings by going-concern classification: `none`, `material_uncertainty`, `substantial_doubt`, or `non_going_concern_basis`. Comma-separated values accepted (case-insensitive). An unknown value returns `400`.
+        :type going_concern_status: str
         :param include_companions: Include companion data files in type and category filters. Companions are small machine-readable XBRL/XML/JSON files stored beside a report for financial extraction, typed like that report. Most are not converted to markdown and show processing_status SKIPPED; the report beside them carries the text. Default false: type, types, category and categories return the reports only.
         :type include_companions: bool
         :param include_predecessors: With `company`, also return the filings of the company's predecessors: the issuers it succeeded by reorganisation or redomicile (its `predecessors` of kind reorganization or other on GET /companies/{id}/, followed back through the chain; merged-in targets and spin-off parents are not included), each up to and including the link's effective date (UTC). Each filing's `company` is still the issuer that filed it. Default false. Requires `company`; `lei` and `company_isin` do not follow predecessors.
@@ -1661,6 +1683,8 @@ class FilingsApi:
             fiscal_period=fiscal_period,
             fiscal_periods=fiscal_periods,
             fiscal_year=fiscal_year,
+            going_concern_doubt=going_concern_doubt,
+            going_concern_status=going_concern_status,
             include_companions=include_companions,
             include_predecessors=include_predecessors,
             ingestion_mode=ingestion_mode,
@@ -1728,6 +1752,8 @@ class FilingsApi:
         fiscal_period,
         fiscal_periods,
         fiscal_year,
+        going_concern_doubt,
+        going_concern_status,
         include_companions,
         include_predecessors,
         ingestion_mode,
@@ -1851,6 +1877,14 @@ class FilingsApi:
         if fiscal_year is not None:
             
             _query_params.append(('fiscal_year', fiscal_year))
+            
+        if going_concern_doubt is not None:
+            
+            _query_params.append(('going_concern_doubt', going_concern_doubt))
+            
+        if going_concern_status is not None:
+            
+            _query_params.append(('going_concern_status', going_concern_status))
             
         if include_companions is not None:
             

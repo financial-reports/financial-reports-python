@@ -67,6 +67,8 @@ class TestFilingSearchResult(unittest.TestCase):
                 source_url = '',
                 source_filing_type = '',
                 source_filing_id = '',
+                going_concern_doubt = True,
+                going_concern_status = '',
                 match = financial_reports_generated_client.models.filing_search_match.FilingSearchMatch(
                     hits = [
                         financial_reports_generated_client.models.filing_search_hit.FilingSearchHit(
@@ -105,6 +107,8 @@ class TestFilingSearchResult(unittest.TestCase):
                 source_url = '',
                 source_filing_type = '',
                 source_filing_id = '',
+                going_concern_doubt = True,
+                going_concern_status = '',
                 match = financial_reports_generated_client.models.filing_search_match.FilingSearchMatch(
                     hits = [
                         financial_reports_generated_client.models.filing_search_hit.FilingSearchHit(

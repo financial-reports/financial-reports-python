@@ -21,6 +21,7 @@ import json
 from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from financial_reports_generated_client.models.company_going_concern import CompanyGoingConcern
 from financial_reports_generated_client.models.company_listing import CompanyListing
 from financial_reports_generated_client.models.company_merged_into import CompanyMergedInto
 from financial_reports_generated_client.models.company_oics import CompanyOics
@@ -101,7 +102,8 @@ class Company(BaseModel):
     merged_into: Optional[CompanyMergedInto] = Field(description="The canonical company that replaced this one, or null when this record is live. Repoint stored references to this id.")
     predecessors: List[CompanySuccessionLink] = Field(description="Earlier issuers this company succeeded, e.g. the old parent before a holding-company reorganization. Each keeps the filings it issued, so the history before the change is under the predecessor's id. Empty when none is recorded.")
     successors: List[CompanySuccessionLink] = Field(description="Issuers that took over from this company, e.g. a new holding company that now carries the ticker. Filings after the change are under the successor's id. Empty when none is recorded.")
-    __properties: ClassVar[List[str]] = ["id", "name", "tagline", "description", "description_last_updated", "isins", "isin_count", "primary_isin", "lei", "country_code", "address", "city", "zip_code", "sector", "industry_group", "industry", "sub_industry", "oics", "ir_link", "homepage_link", "logo", "date_public", "date_ipo", "main_stock_exchange", "is_listed", "listing_status", "delisting_date", "delisting_reason", "social_facebook", "social_instagram", "social_twitter", "social_linkedin", "social_youtube", "social_tiktok", "social_pinterest", "social_xing", "social_glassdoor", "year_founded", "corporate_video_id", "served_area", "headcount", "contact_email", "ticker", "local_company_id", "shares_outstanding", "designated_sponsor", "listed_stock_exchange", "stock_index", "listings", "legal_status", "legal_form", "jurisdiction", "legal_address", "legal_city", "legal_zip_code", "is_merged", "merged_into", "predecessors", "successors"]
+    latest_going_concern: Optional[CompanyGoingConcern] = Field(description="Going-concern classification from the company's most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). Null when none of the company's visible reports has been evaluated yet, on a retired merge shell, or on a hidden non-issuer. Updated from filings and does not move `date_public`.")
+    __properties: ClassVar[List[str]] = ["id", "name", "tagline", "description", "description_last_updated", "isins", "isin_count", "primary_isin", "lei", "country_code", "address", "city", "zip_code", "sector", "industry_group", "industry", "sub_industry", "oics", "ir_link", "homepage_link", "logo", "date_public", "date_ipo", "main_stock_exchange", "is_listed", "listing_status", "delisting_date", "delisting_reason", "social_facebook", "social_instagram", "social_twitter", "social_linkedin", "social_youtube", "social_tiktok", "social_pinterest", "social_xing", "social_glassdoor", "year_founded", "corporate_video_id", "served_area", "headcount", "contact_email", "ticker", "local_company_id", "shares_outstanding", "designated_sponsor", "listed_stock_exchange", "stock_index", "listings", "legal_status", "legal_form", "jurisdiction", "legal_address", "legal_city", "legal_zip_code", "is_merged", "merged_into", "predecessors", "successors", "latest_going_concern"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -133,6 +135,7 @@ class Company(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
@@ -253,6 +256,7 @@ class Company(BaseModel):
             "merged_into",
             "predecessors",
             "successors",
+            "latest_going_concern",
         ])
 
         _dict = self.model_dump(
@@ -320,6 +324,9 @@ class Company(BaseModel):
             for _item_successors in self.successors:
                 _items.append(_item_successors.to_dict() if _item_successors is not None else None)
             _dict['successors'] = _items
+        # override the default output from pydantic by calling `to_dict()` of latest_going_concern
+        if self.latest_going_concern:
+            _dict['latest_going_concern'] = self.latest_going_concern.to_dict()
         # set to None if description_last_updated (nullable) is None
         # and model_fields_set contains the field
         if self.description_last_updated is None and "description_last_updated" in self.model_fields_set:
@@ -495,6 +502,11 @@ class Company(BaseModel):
         if self.merged_into is None and "merged_into" in self.model_fields_set:
             _dict['merged_into'] = None
 
+        # set to None if latest_going_concern (nullable) is None
+        # and model_fields_set contains the field
+        if self.latest_going_concern is None and "latest_going_concern" in self.model_fields_set:
+            _dict['latest_going_concern'] = None
+
         return _dict
 
     @classmethod
@@ -565,7 +577,8 @@ class Company(BaseModel):
             "is_merged": obj.get("is_merged"),
             "merged_into": CompanyMergedInto.from_dict(obj["merged_into"]) if obj.get("merged_into") is not None else None,
             "predecessors": [CompanySuccessionLink.from_dict(_item) for _item in obj["predecessors"]] if obj.get("predecessors") is not None else None,
-            "successors": [CompanySuccessionLink.from_dict(_item) for _item in obj["successors"]] if obj.get("successors") is not None else None
+            "successors": [CompanySuccessionLink.from_dict(_item) for _item in obj["successors"]] if obj.get("successors") is not None else None,
+            "latest_going_concern": CompanyGoingConcern.from_dict(obj["latest_going_concern"]) if obj.get("latest_going_concern") is not None else None
         })
         return _obj
 

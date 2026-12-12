@@ -55,7 +55,9 @@ class TestPaginatedFilingSummaryList(unittest.TestCase):
                         ingestion_mode = null, 
                         source_url = '', 
                         source_filing_type = '', 
-                        source_filing_id = '', )
+                        source_filing_id = '', 
+                        going_concern_doubt = True, 
+                        going_concern_status = '', )
                     ],
                 count_is_estimate = True,
                 history_window = financial_reports_generated_client.models.paginated_filing_search_result_list_history_window.PaginatedFilingSearchResultList_history_window(
@@ -84,7 +86,9 @@ class TestPaginatedFilingSummaryList(unittest.TestCase):
                         ingestion_mode = null, 
                         source_url = '', 
                         source_filing_type = '', 
-                        source_filing_id = '', )
+                        source_filing_id = '', 
+                        going_concern_doubt = True, 
+                        going_concern_status = '', )
                     ],
         )
         """

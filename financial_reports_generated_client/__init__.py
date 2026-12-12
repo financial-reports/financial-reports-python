@@ -98,6 +98,7 @@ __all__ = [
     "CompaniesSplitsRetrieve200Response",
     "CompaniesSplitsRetrieve200ResponseSplitsInner",
     "Company",
+    "CompanyGoingConcern",
     "CompanyListing",
     "CompanyMerge",
     "CompanyMergedInto",
@@ -328,6 +329,7 @@ from financial_reports_generated_client.models.companies_series_retrieve200_resp
 from financial_reports_generated_client.models.companies_splits_retrieve200_response import CompaniesSplitsRetrieve200Response as CompaniesSplitsRetrieve200Response
 from financial_reports_generated_client.models.companies_splits_retrieve200_response_splits_inner import CompaniesSplitsRetrieve200ResponseSplitsInner as CompaniesSplitsRetrieve200ResponseSplitsInner
 from financial_reports_generated_client.models.company import Company as Company
+from financial_reports_generated_client.models.company_going_concern import CompanyGoingConcern as CompanyGoingConcern
 from financial_reports_generated_client.models.company_listing import CompanyListing as CompanyListing
 from financial_reports_generated_client.models.company_merge import CompanyMerge as CompanyMerge
 from financial_reports_generated_client.models.company_merged_into import CompanyMergedInto as CompanyMergedInto

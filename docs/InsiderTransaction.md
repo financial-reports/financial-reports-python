@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **nature** | **str** | The deal, normalised across markets; the source&#39;s own code is &#x60;nature_code_raw&#x60;. Empty on a holding and on a planned sale. Open list: new values are added as markets are added, so treat an unknown value as valid. | 
 **nature_code_raw** | **str** |  | [readonly] 
 **nature_raw** | **str** |  | [readonly] 
+**transaction_channel** | **str** | Execution channel for market purchases (&#x60;open_market&#x60;, &#x60;offering&#x60;, &#x60;private_placement&#x60;, &#x60;off_market&#x60;); empty when not applicable (non-purchase transactions, holdings, planned sales). On US Forms 4 and 5 code P, classified from the line&#39;s cited footnotes and defaults to &#x60;open_market&#x60; when no offering, private-placement or off-market signal is present. Open list: new values are added as markets are added, so treat an unknown value as valid. | 
 **quantity** | **decimal.Decimal** |  | [readonly] 
 **quantity_unit_raw** | **str** |  | [readonly] 
 **price** | **decimal.Decimal** |  | [readonly] 

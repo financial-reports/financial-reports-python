@@ -56,6 +56,8 @@ class TestPaginatedFilingSearchResultList(unittest.TestCase):
                         source_url = '', 
                         source_filing_type = '', 
                         source_filing_id = '', 
+                        going_concern_doubt = True, 
+                        going_concern_status = '', 
                         match = null, )
                     ],
                 count_is_estimate = True,
@@ -114,6 +116,8 @@ class TestPaginatedFilingSearchResultList(unittest.TestCase):
                         source_url = '', 
                         source_filing_type = '', 
                         source_filing_id = '', 
+                        going_concern_doubt = True, 
+                        going_concern_status = '', 
                         match = null, )
                     ],
         )

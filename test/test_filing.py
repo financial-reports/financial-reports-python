@@ -88,7 +88,11 @@ class TestFiling(unittest.TestCase):
                 ingestion_mode = 'REALTIME',
                 source_url = '',
                 source_filing_type = '',
-                source_filing_id = ''
+                source_filing_id = '',
+                going_concern_doubt = True,
+                going_concern_status = '',
+                going_concern_source = '',
+                going_concern_evidence = ''
             )
         else:
             return Filing(
@@ -139,6 +143,10 @@ class TestFiling(unittest.TestCase):
                 source_url = '',
                 source_filing_type = '',
                 source_filing_id = '',
+                going_concern_doubt = True,
+                going_concern_status = '',
+                going_concern_source = '',
+                going_concern_evidence = '',
         )
         """
 
