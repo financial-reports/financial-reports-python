@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** | Unique identifier for the company. | [readonly] 
+**id** | **int** | Permanent FinancialFilings company ID, stable across name, ticker, and ISIN changes. If a duplicate record is merged, GET /companies/{id}/ continues to return HTTP 200 with &#x60;is_merged: true&#x60; and &#x60;merged_into&#x60; pointing to the canonical company; use GET /companies/merges/ to reconcile merges. | [readonly] 
 **name** | **str** | Company name. | [readonly] 
 **tagline** | **str** | A short, one-liner describing the company&#39;s value proposition. | [readonly] 
 **isins** | **List[str]** | Primary ISIN(s) for the company. Use the company detail endpoint for the full list. | [readonly] 

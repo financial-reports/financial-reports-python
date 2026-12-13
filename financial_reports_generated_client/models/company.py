@@ -43,7 +43,7 @@ class Company(BaseModel):
     """
     Company
     """ # noqa: E501
-    id: StrictInt = Field(description="Unique identifier for the company.")
+    id: StrictInt = Field(description="Permanent FinancialFilings company ID, stable across name, ticker, and ISIN changes. If a duplicate record is merged, GET /companies/{id}/ continues to return HTTP 200 with `is_merged: true` and `merged_into` pointing to the canonical company; use GET /companies/merges/ to reconcile merges.")
     name: StrictStr = Field(description="Company name.")
     tagline: StrictStr = Field(description="A short, one-liner describing the company's value proposition.")
     description: StrictStr = Field(description="A detailed description or 'About Us' text for the company.")

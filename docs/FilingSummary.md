@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** | Unique identifier for the filing. | [readonly] 
 **title** | **str** | Optional title for the filing | [optional] 
-**release_datetime** | **datetime** | Time the document was published on the authority page | [optional] 
+**release_datetime** | **datetime** | Official publication timestamp in UTC (+00:00). Recommended date for event studies and timelines. A &#x60;00:00:00+00:00&#x60; time indicates a date-only source where no time of day was published. | [optional] 
 **document_url** | **str** | Direct link to our hosted copy of the original filing document or package (e.g. PDF/ZIP). Not signed and does not expire; anyone holding the link can download the file. Returns 404 if the filing is later removed or its document replaced. | [readonly] 
 **proxy_url** | **str** | The main document as one readable file. For a ZIP package, an API link (&#x60;/filings/{id}/document/&#x60;, needs your API key) that extracts and serves the main document; for every other format, the same link as the original document. | [readonly] 
 **viewer_url** | **str** | URL to view the filing in the interactive web platform. | [readonly] 

@@ -2634,7 +2634,7 @@ class CompaniesApi:
     ) -> Company:
         """Retrieve Company Details
 
-        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single company by its internal ID.
+        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single company by its permanent FinancialFilings ID. If a duplicate company record was merged, this endpoint still returns HTTP 200 with `is_merged: true` and `merged_into` pointing to the canonical company (see also `GET /companies/merges/`).
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
@@ -2705,7 +2705,7 @@ class CompaniesApi:
     ) -> ApiResponse[Company]:
         """Retrieve Company Details
 
-        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single company by its internal ID.
+        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single company by its permanent FinancialFilings ID. If a duplicate company record was merged, this endpoint still returns HTTP 200 with `is_merged: true` and `merged_into` pointing to the canonical company (see also `GET /companies/merges/`).
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
@@ -2776,7 +2776,7 @@ class CompaniesApi:
     ) -> RESTResponseType:
         """Retrieve Company Details
 
-        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single company by its internal ID.
+        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single company by its permanent FinancialFilings ID. If a duplicate company record was merged, this endpoint still returns HTTP 200 with `is_merged: true` and `merged_into` pointing to the canonical company (see also `GET /companies/merges/`).
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int

@@ -770,7 +770,7 @@ Retrieve Company Details
 **Cost:** 1 credit per request.
 
 ---
-Retrieve detailed information for a single company by its internal ID.
+Retrieve detailed information for a single company by its permanent FinancialFilings ID. If a duplicate company record was merged, this endpoint still returns HTTP 200 with `is_merged: true` and `merged_into` pointing to the canonical company (see also `GET /companies/merges/`).
 
 ### Example
 

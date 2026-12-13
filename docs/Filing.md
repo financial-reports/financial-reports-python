@@ -9,12 +9,12 @@ Name | Type | Description | Notes
 **company** | [**CompanyMinimal**](CompanyMinimal.md) | The company that filed it, in the company summary shape. Its &#x60;date_public&#x60; is when we last updated the company record, not when the company was listed. | [readonly] 
 **filing_type** | [**FilingType**](FilingType.md) | What kind of document it is, e.g. an annual report. | [readonly] 
 **language** | [**Language**](Language.md) | The document&#39;s language. | [readonly] 
-**filing_date** | **date** | The official date of the filing (soon to be deprecated). | 
+**filing_date** | **date** | Deprecated legacy date field kept for backwards compatibility. Its timezone convention varies by market and historical period, so it can differ from &#x60;release_datetime&#x60; (UTC) by +/-1 day. Use &#x60;release_datetime&#x60; for publication timing, &#x60;added_to_platform&#x60; for fixed snapshots, and &#x60;knowledge_datetime&#x60; in S3 bulk manifests (or &#x60;max(release_datetime, added_to_platform)&#x60;) for look-ahead-free backtests. | 
 **title** | **str** | Optional title for the filing | [optional] 
-**added_to_platform** | **datetime** | Date and time when the filing was added to our platform | [readonly] 
+**added_to_platform** | **datetime** | Timestamp in UTC (+00:00) when the filing was ingested by FinancialFilings. Use &#x60;added_to_platform_to&#x60; to fix a reproducible snapshot; for look-ahead-free backtests use &#x60;max(release_datetime, added_to_platform)&#x60; (published as &#x60;knowledge_datetime&#x60; in S3 bulk manifests). | [readonly] 
 **updated_date** | **datetime** | The date and time this filing record was last modified. | [readonly] 
-**dissemination_datetime** | **datetime** | Time the document was released to the public and sent to the authority | [optional] 
-**release_datetime** | **datetime** | Time the document was published on the authority page | [optional] 
+**dissemination_datetime** | **datetime** | Optional earlier market dissemination timestamp in UTC (+00:00) where distinct from &#x60;release_datetime&#x60;. Null when not separately reported. | [optional] 
+**release_datetime** | **datetime** | Official publication timestamp in UTC (+00:00). Recommended date for event studies and timelines. A &#x60;00:00:00+00:00&#x60; time indicates a date-only source where no time of day was published. | [optional] 
 **source** | [**Source**](Source.md) | The authority that published the filing, under a generic public label. Use its &#x60;id&#x60; to filter with &#x60;?source&#x3D;&#x60;. | [readonly] 
 **document** | **str** | Direct link to our hosted copy of the original filing document or package (e.g. PDF/ZIP). Not signed and does not expire; anyone holding the link can download the file. Returns 404 if the filing is later removed or its document replaced. | [readonly] 
 **proxy_url** | **str** | The main document as one readable file. For a ZIP package, an API link (&#x60;/filings/{id}/document/&#x60;, needs your API key) that extracts and serves the main document; for every other format, the same link as the original document. | [readonly] 
