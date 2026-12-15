@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **fiscal_period** | **str** |  | [optional] 
 **line_items** | **List[str]** |  | [optional] 
 **as_of** | **date** |  | [optional] 
+**vintage** | **str** | Present only when &#x60;vintage&#x60; was supplied: &#x60;latest&#x60; (default) or &#x60;first_reported&#x60;. | [optional] 
 **min_trust_tier** | **str** |  | [optional] 
 **min_trust_grade** | **str** |  | [optional] 
 **include_withheld_grades** | **bool** |  | [optional] 

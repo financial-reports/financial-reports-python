@@ -45,6 +45,7 @@ class TestCompaniesFinancialsRetrieve200ResponseFilters(unittest.TestCase):
                     ''
                     ],
                 as_of = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                vintage = 'latest',
                 min_trust_tier = 'xbrl',
                 min_trust_grade = 'platinum',
                 include_withheld_grades = True,

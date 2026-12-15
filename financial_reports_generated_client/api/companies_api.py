@@ -377,6 +377,7 @@ class CompaniesApi:
         min_trust_grade: Annotated[Optional[StrictStr], Field(description="Serve only line items of at least this `trust_grade`, best first: `platinum`, `gold`, `silver`, `bronze`. A tier's grade comes from its published accuracy (`/companies/financials/trust-tiers/`); `xbrl` is platinum by definition. A line item with no measured grade (including `derived` and `xbrl-derived`, not measured) is left out whenever this is set, and so is a value served null for another reason (it has no grade either). Cannot be combined with `include=preliminary`, `include=ratios` or `include=standalone_quarters`.")] = None,
         min_trust_tier: Annotated[Optional[StrictStr], Field(description="Select a minimum source-check tier: `xbrl`, `verified`, `accepted` or `review`. These source filters retain their existing membership. Use `min_trust_grade` to select by published accuracy. Cannot be combined with `include=preliminary`, `include=ratios` or `include=standalone_quarters`.")] = None,
         statement_type: Annotated[Optional[StrictStr], Field(description="Filter to a single statement type.")] = None,
+        vintage: Annotated[Optional[StrictStr], Field(description="Which filing vintage `periods` (and `ratios`, `standalone_quarters`, `split_adjusted`) resolves on (#12035). Default `latest`: latest winning statement per period (as of `as_of` when given). `first_reported`: each period resolves directly on the earliest eligible filing that first reported the period as its own (unfilled, no cross-filing merge, matching `include=first_reported` and bulk `is_first_reported = true`); comparative-only and fill-only periods are omitted. Use `include=vintages` (where `sources_masked` is false) for the full vintage history of every candidate filing.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -422,6 +423,8 @@ class CompaniesApi:
         :type min_trust_tier: str
         :param statement_type: Filter to a single statement type.
         :type statement_type: str
+        :param vintage: Which filing vintage `periods` (and `ratios`, `standalone_quarters`, `split_adjusted`) resolves on (#12035). Default `latest`: latest winning statement per period (as of `as_of` when given). `first_reported`: each period resolves directly on the earliest eligible filing that first reported the period as its own (unfilled, no cross-filing merge, matching `include=first_reported` and bulk `is_first_reported = true`); comparative-only and fill-only periods are omitted. Use `include=vintages` (where `sources_masked` is false) for the full vintage history of every candidate filing.
+        :type vintage: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -459,6 +462,7 @@ class CompaniesApi:
             min_trust_grade=min_trust_grade,
             min_trust_tier=min_trust_tier,
             statement_type=statement_type,
+            vintage=vintage,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -500,6 +504,7 @@ class CompaniesApi:
         min_trust_grade: Annotated[Optional[StrictStr], Field(description="Serve only line items of at least this `trust_grade`, best first: `platinum`, `gold`, `silver`, `bronze`. A tier's grade comes from its published accuracy (`/companies/financials/trust-tiers/`); `xbrl` is platinum by definition. A line item with no measured grade (including `derived` and `xbrl-derived`, not measured) is left out whenever this is set, and so is a value served null for another reason (it has no grade either). Cannot be combined with `include=preliminary`, `include=ratios` or `include=standalone_quarters`.")] = None,
         min_trust_tier: Annotated[Optional[StrictStr], Field(description="Select a minimum source-check tier: `xbrl`, `verified`, `accepted` or `review`. These source filters retain their existing membership. Use `min_trust_grade` to select by published accuracy. Cannot be combined with `include=preliminary`, `include=ratios` or `include=standalone_quarters`.")] = None,
         statement_type: Annotated[Optional[StrictStr], Field(description="Filter to a single statement type.")] = None,
+        vintage: Annotated[Optional[StrictStr], Field(description="Which filing vintage `periods` (and `ratios`, `standalone_quarters`, `split_adjusted`) resolves on (#12035). Default `latest`: latest winning statement per period (as of `as_of` when given). `first_reported`: each period resolves directly on the earliest eligible filing that first reported the period as its own (unfilled, no cross-filing merge, matching `include=first_reported` and bulk `is_first_reported = true`); comparative-only and fill-only periods are omitted. Use `include=vintages` (where `sources_masked` is false) for the full vintage history of every candidate filing.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -545,6 +550,8 @@ class CompaniesApi:
         :type min_trust_tier: str
         :param statement_type: Filter to a single statement type.
         :type statement_type: str
+        :param vintage: Which filing vintage `periods` (and `ratios`, `standalone_quarters`, `split_adjusted`) resolves on (#12035). Default `latest`: latest winning statement per period (as of `as_of` when given). `first_reported`: each period resolves directly on the earliest eligible filing that first reported the period as its own (unfilled, no cross-filing merge, matching `include=first_reported` and bulk `is_first_reported = true`); comparative-only and fill-only periods are omitted. Use `include=vintages` (where `sources_masked` is false) for the full vintage history of every candidate filing.
+        :type vintage: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -582,6 +589,7 @@ class CompaniesApi:
             min_trust_grade=min_trust_grade,
             min_trust_tier=min_trust_tier,
             statement_type=statement_type,
+            vintage=vintage,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -623,6 +631,7 @@ class CompaniesApi:
         min_trust_grade: Annotated[Optional[StrictStr], Field(description="Serve only line items of at least this `trust_grade`, best first: `platinum`, `gold`, `silver`, `bronze`. A tier's grade comes from its published accuracy (`/companies/financials/trust-tiers/`); `xbrl` is platinum by definition. A line item with no measured grade (including `derived` and `xbrl-derived`, not measured) is left out whenever this is set, and so is a value served null for another reason (it has no grade either). Cannot be combined with `include=preliminary`, `include=ratios` or `include=standalone_quarters`.")] = None,
         min_trust_tier: Annotated[Optional[StrictStr], Field(description="Select a minimum source-check tier: `xbrl`, `verified`, `accepted` or `review`. These source filters retain their existing membership. Use `min_trust_grade` to select by published accuracy. Cannot be combined with `include=preliminary`, `include=ratios` or `include=standalone_quarters`.")] = None,
         statement_type: Annotated[Optional[StrictStr], Field(description="Filter to a single statement type.")] = None,
+        vintage: Annotated[Optional[StrictStr], Field(description="Which filing vintage `periods` (and `ratios`, `standalone_quarters`, `split_adjusted`) resolves on (#12035). Default `latest`: latest winning statement per period (as of `as_of` when given). `first_reported`: each period resolves directly on the earliest eligible filing that first reported the period as its own (unfilled, no cross-filing merge, matching `include=first_reported` and bulk `is_first_reported = true`); comparative-only and fill-only periods are omitted. Use `include=vintages` (where `sources_masked` is false) for the full vintage history of every candidate filing.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -668,6 +677,8 @@ class CompaniesApi:
         :type min_trust_tier: str
         :param statement_type: Filter to a single statement type.
         :type statement_type: str
+        :param vintage: Which filing vintage `periods` (and `ratios`, `standalone_quarters`, `split_adjusted`) resolves on (#12035). Default `latest`: latest winning statement per period (as of `as_of` when given). `first_reported`: each period resolves directly on the earliest eligible filing that first reported the period as its own (unfilled, no cross-filing merge, matching `include=first_reported` and bulk `is_first_reported = true`); comparative-only and fill-only periods are omitted. Use `include=vintages` (where `sources_masked` is false) for the full vintage history of every candidate filing.
+        :type vintage: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -705,6 +716,7 @@ class CompaniesApi:
             min_trust_grade=min_trust_grade,
             min_trust_tier=min_trust_tier,
             statement_type=statement_type,
+            vintage=vintage,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -741,6 +753,7 @@ class CompaniesApi:
         min_trust_grade,
         min_trust_tier,
         statement_type,
+        vintage,
         _request_auth,
         _content_type,
         _headers,
@@ -816,6 +829,10 @@ class CompaniesApi:
         if statement_type is not None:
             
             _query_params.append(('statement_type', statement_type))
+            
+        if vintage is not None:
+            
+            _query_params.append(('vintage', vintage))
             
         # process the header parameters
         # process the form parameters
