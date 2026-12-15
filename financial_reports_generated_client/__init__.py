@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.4.231"
+__version__ = "1.4.232"
 
 # Define package exports
 __all__ = [
@@ -31,6 +31,7 @@ __all__ = [
     "ISINsApi",
     "InsidersHoldingsApi",
     "LanguagesApi",
+    "ProxyVotesApi",
     "SectorKPIsApi",
     "SecurityListingsApi",
     "SourcesApi",
@@ -185,6 +186,7 @@ __all__ = [
     "PaginatedLanguageList",
     "PaginatedLineItemDefinitionList",
     "PaginatedMajorHoldingList",
+    "PaginatedProxyVoteList",
     "PaginatedRemovedFilingList",
     "PaginatedSavedSearchList",
     "PaginatedSectorKpiScreenRowList",
@@ -195,6 +197,7 @@ __all__ = [
     "PatchedSavedSearch",
     "PatchedWebhook",
     "ProcessingStatusEnum",
+    "ProxyVote",
     "RateLimitError",
     "ReasonEnum",
     "RemovedFiling",
@@ -262,6 +265,7 @@ from financial_reports_generated_client.api.isic_classifications_api import ISIC
 from financial_reports_generated_client.api.isins_api import ISINsApi as ISINsApi
 from financial_reports_generated_client.api.insiders_holdings_api import InsidersHoldingsApi as InsidersHoldingsApi
 from financial_reports_generated_client.api.languages_api import LanguagesApi as LanguagesApi
+from financial_reports_generated_client.api.proxy_votes_api import ProxyVotesApi as ProxyVotesApi
 from financial_reports_generated_client.api.sector_kpis_api import SectorKPIsApi as SectorKPIsApi
 from financial_reports_generated_client.api.security_listings_api import SecurityListingsApi as SecurityListingsApi
 from financial_reports_generated_client.api.sources_api import SourcesApi as SourcesApi
@@ -420,6 +424,7 @@ from financial_reports_generated_client.models.paginated_insider_transaction_lis
 from financial_reports_generated_client.models.paginated_language_list import PaginatedLanguageList as PaginatedLanguageList
 from financial_reports_generated_client.models.paginated_line_item_definition_list import PaginatedLineItemDefinitionList as PaginatedLineItemDefinitionList
 from financial_reports_generated_client.models.paginated_major_holding_list import PaginatedMajorHoldingList as PaginatedMajorHoldingList
+from financial_reports_generated_client.models.paginated_proxy_vote_list import PaginatedProxyVoteList as PaginatedProxyVoteList
 from financial_reports_generated_client.models.paginated_removed_filing_list import PaginatedRemovedFilingList as PaginatedRemovedFilingList
 from financial_reports_generated_client.models.paginated_saved_search_list import PaginatedSavedSearchList as PaginatedSavedSearchList
 from financial_reports_generated_client.models.paginated_sector_kpi_screen_row_list import PaginatedSectorKpiScreenRowList as PaginatedSectorKpiScreenRowList
@@ -430,6 +435,7 @@ from financial_reports_generated_client.models.paginated_webhook_list import Pag
 from financial_reports_generated_client.models.patched_saved_search import PatchedSavedSearch as PatchedSavedSearch
 from financial_reports_generated_client.models.patched_webhook import PatchedWebhook as PatchedWebhook
 from financial_reports_generated_client.models.processing_status_enum import ProcessingStatusEnum as ProcessingStatusEnum
+from financial_reports_generated_client.models.proxy_vote import ProxyVote as ProxyVote
 from financial_reports_generated_client.models.rate_limit_error import RateLimitError as RateLimitError
 from financial_reports_generated_client.models.reason_enum import ReasonEnum as ReasonEnum
 from financial_reports_generated_client.models.removed_filing import RemovedFiling as RemovedFiling
