@@ -50,7 +50,10 @@ class TestCompaniesFinancialsRetrieve200ResponseRatiosInnerRatiosInner(unittest.
                     },
                 source_filing_ids = [
                     56
-                    ]
+                    ],
+                original_value = '',
+                original_currency = '',
+                fx_null_reason = ''
             )
         else:
             return CompaniesFinancialsRetrieve200ResponseRatiosInnerRatiosInner(

@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **basis** | **str** |  | 
 **source_filing_ids** | **List[int]** |  | 
 **split_adjusted** | [**CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted**](CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted.md) |  | [optional] 
+**original_value** | **decimal.Decimal** |  | [optional] 
+**original_currency** | **str** |  | [optional] 
+**fx_null_reason** | **str** |  | [optional] 
 
 ## Example
 

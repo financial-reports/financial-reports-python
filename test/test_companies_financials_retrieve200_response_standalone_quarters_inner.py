@@ -41,6 +41,15 @@ class TestCompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(unittest
                 fiscal_period = 'Q1',
                 period_start_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 period_end_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_fx.companies_financials_retrieve_200_response_periods_inner_fx(
+                    target_currency = '', 
+                    source_currency = '', 
+                    bs_rate = '', 
+                    bs_rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    flow_rate = '', 
+                    flow_window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    flow_window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    fx_source = '', ),
                 line_items = [
                     financial_reports_generated_client.models.companies_financials_retrieve_200_response_standalone_quarters_inner_line_items_inner.companies_financials_retrieve_200_response_standalone_quarters_inner_line_items_inner(
                         code = '', 
@@ -60,7 +69,10 @@ class TestCompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(unittest
                             split_event_ids = [
                                 56
                                 ], 
-                            null_reason = '', ), )
+                            null_reason = '', ), 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', )
                     ],
                 balance_sheet = [
                     financial_reports_generated_client.models.companies_financials_retrieve_200_response_standalone_quarters_inner_balance_sheet_inner.companies_financials_retrieve_200_response_standalone_quarters_inner_balance_sheet_inner(
@@ -79,7 +91,10 @@ class TestCompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(unittest
                             split_event_ids = [
                                 56
                                 ], 
-                            null_reason = '', ), )
+                            null_reason = '', ), 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', )
                     ]
             )
         else:
@@ -108,7 +123,10 @@ class TestCompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(unittest
                             split_event_ids = [
                                 56
                                 ], 
-                            null_reason = '', ), )
+                            null_reason = '', ), 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', )
                     ],
         )
         """

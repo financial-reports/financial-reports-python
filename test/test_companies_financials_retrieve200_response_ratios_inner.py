@@ -55,7 +55,10 @@ class TestCompaniesFinancialsRetrieve200ResponseRatiosInner(unittest.TestCase):
                             }, 
                         source_filing_ids = [
                             56
-                            ], )
+                            ], 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', )
                     ]
             )
         else:
@@ -79,7 +82,10 @@ class TestCompaniesFinancialsRetrieve200ResponseRatiosInner(unittest.TestCase):
                             }, 
                         source_filing_ids = [
                             56
-                            ], )
+                            ], 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', )
                     ],
         )
         """

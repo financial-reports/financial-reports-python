@@ -26,6 +26,7 @@ from financial_reports_generated_client.models.companies_financials_retrieve200_
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner import CompaniesFinancialsRetrieve200ResponsePeriodsInner
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_preliminary_results_inner import CompaniesFinancialsRetrieve200ResponsePreliminaryResultsInner
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_ratios_inner import CompaniesFinancialsRetrieve200ResponseRatiosInner
+from financial_reports_generated_client.models.companies_financials_retrieve200_response_reporting_currency import CompaniesFinancialsRetrieve200ResponseReportingCurrency
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_standalone_quarters_inner import CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,6 +39,7 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
     company_id: StrictInt
     template: Optional[StrictStr] = Field(default=None, description="The company's KPI template. Banks and insurers also get their template's own line items, and are not served the industrial-only ones; see `templates` on /api/line-item-definitions/ for which items are meaningful for it.")
     currency: Optional[CompaniesFinancialsRetrieve200ResponseCurrency] = None
+    reporting_currency: Optional[CompaniesFinancialsRetrieve200ResponseReportingCurrency] = None
     sources_masked: StrictBool = Field(description="True when your account does not have source identities unlocked. Then `sources` is omitted from every statement.")
     filters: CompaniesFinancialsRetrieve200ResponseFilters
     period_count: StrictInt
@@ -48,7 +50,7 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
     preliminary_results: Optional[List[CompaniesFinancialsRetrieve200ResponsePreliminaryResultsInner]] = Field(default=None, description="Present only with `include=preliminary`. The company's own preliminary results figures, published before the report for the period and expected to differ from it (today: Korean 잠정실적 notices). Never merged into `periods`. One entry per notice and period, corrections included, so the history is point in time: `is_latest` marks the newest notice for its period and basis among those returned.")
     standalone_quarters: Optional[List[CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner]] = Field(default=None, description="Present only with `include=standalone_quarters`. One three-month period per fiscal quarter (a six-month `H2` for a company that reports half years only), income statement and cash flow, newest first. `reported` values are the company's own three-month figures; `derived` values are differences of its reported year-to-date figures (`formula`, e.g. `H1 - Q1`, and the `source_filing_ids` they rest on); `derived_approx` is EPS as the difference of year-to-date EPS, given only when the weighted share count moved less than 2%. A value that cannot be derived safely is `null` with a `null_reason`. `periods` stays exactly as reported.")
     ratios: Optional[List[CompaniesFinancialsRetrieve200ResponseRatiosInner]] = Field(default=None, description="Present only with `include=ratios`. One entry per served fiscal year (`FY`), newest first, each with the same ratios in a fixed order, computed from the values `periods` serves for that year (fiscal-year-end balances, never averaged; no ratios on share prices). Each ratio lists the served `inputs` it was built from and their `source_filing_ids`. A ratio that cannot be built is `null` with a `null_reason`. Fractions are decimals (0.12 = 12%); `currency` is set only for amounts (net debt, per share, per employee).")
-    __properties: ClassVar[List[str]] = ["company_id", "template", "currency", "sources_masked", "filters", "period_count", "trust_grade_withheld", "periods", "notice", "history_window", "preliminary_results", "standalone_quarters", "ratios"]
+    __properties: ClassVar[List[str]] = ["company_id", "template", "currency", "reporting_currency", "sources_masked", "filters", "period_count", "trust_grade_withheld", "periods", "notice", "history_window", "preliminary_results", "standalone_quarters", "ratios"]
 
     @field_validator('template')
     def template_validate_enum(cls, value):
@@ -102,6 +104,9 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of currency
         if self.currency:
             _dict['currency'] = self.currency.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of reporting_currency
+        if self.reporting_currency:
+            _dict['reporting_currency'] = self.reporting_currency.to_dict()
         # override the default output from pydantic by calling `to_dict()` of filters
         if self.filters:
             _dict['filters'] = self.filters.to_dict()
@@ -137,6 +142,11 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
         if self.currency is None and "currency" in self.model_fields_set:
             _dict['currency'] = None
 
+        # set to None if reporting_currency (nullable) is None
+        # and model_fields_set contains the field
+        if self.reporting_currency is None and "reporting_currency" in self.model_fields_set:
+            _dict['reporting_currency'] = None
+
         return _dict
 
     @classmethod
@@ -152,6 +162,7 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
             "company_id": obj.get("company_id"),
             "template": obj.get("template"),
             "currency": CompaniesFinancialsRetrieve200ResponseCurrency.from_dict(obj["currency"]) if obj.get("currency") is not None else None,
+            "reporting_currency": CompaniesFinancialsRetrieve200ResponseReportingCurrency.from_dict(obj["reporting_currency"]) if obj.get("reporting_currency") is not None else None,
             "sources_masked": obj.get("sources_masked"),
             "filters": CompaniesFinancialsRetrieve200ResponseFilters.from_dict(obj["filters"]) if obj.get("filters") is not None else None,
             "period_count": obj.get("period_count"),

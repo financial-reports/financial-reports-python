@@ -37,7 +37,10 @@ class CompaniesFinancialsRetrieve200ResponseRatiosInnerRatiosInner(BaseModel):
     formula: StrictStr
     inputs: Dict[str, StrictStr]
     source_filing_ids: List[StrictInt]
-    __properties: ClassVar[List[str]] = ["code", "name", "value", "currency", "null_reason", "missing_inputs", "formula", "inputs", "source_filing_ids"]
+    original_value: Optional[StrictStr] = None
+    original_currency: Optional[StrictStr] = None
+    fx_null_reason: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["code", "name", "value", "currency", "null_reason", "missing_inputs", "formula", "inputs", "source_filing_ids", "original_value", "original_currency", "fx_null_reason"]
 
     @field_validator('code')
     def code_validate_enum(cls, value):
@@ -110,6 +113,21 @@ class CompaniesFinancialsRetrieve200ResponseRatiosInnerRatiosInner(BaseModel):
         if self.null_reason is None and "null_reason" in self.model_fields_set:
             _dict['null_reason'] = None
 
+        # set to None if original_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_value is None and "original_value" in self.model_fields_set:
+            _dict['original_value'] = None
+
+        # set to None if original_currency (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_currency is None and "original_currency" in self.model_fields_set:
+            _dict['original_currency'] = None
+
+        # set to None if fx_null_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.fx_null_reason is None and "fx_null_reason" in self.model_fields_set:
+            _dict['fx_null_reason'] = None
+
         return _dict
 
     @classmethod
@@ -130,7 +148,10 @@ class CompaniesFinancialsRetrieve200ResponseRatiosInnerRatiosInner(BaseModel):
             "missing_inputs": obj.get("missing_inputs"),
             "formula": obj.get("formula"),
             "inputs": obj.get("inputs"),
-            "source_filing_ids": obj.get("source_filing_ids")
+            "source_filing_ids": obj.get("source_filing_ids"),
+            "original_value": obj.get("original_value"),
+            "original_currency": obj.get("original_currency"),
+            "fx_null_reason": obj.get("fx_null_reason")
         })
         return _obj
 

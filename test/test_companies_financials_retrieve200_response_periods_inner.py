@@ -40,6 +40,15 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInner(unittest.TestCase):
                 fiscal_period = '',
                 period_start_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
                 period_end_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_fx.companies_financials_retrieve_200_response_periods_inner_fx(
+                    target_currency = '', 
+                    source_currency = '', 
+                    bs_rate = '', 
+                    bs_rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    flow_rate = '', 
+                    flow_window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    flow_window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    fx_source = '', ),
                 statements = [
                     financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner.companies_financials_retrieve_200_response_periods_inner_statements_inner(
                         statement_type = 'IS', 
@@ -48,6 +57,21 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInner(unittest.TestCase):
                             code = '', 
                             name = '', 
                             symbol = '', ), 
+                        original_currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency(
+                            code = '', 
+                            name = '', 
+                            symbol = '', ), 
+                        fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_fx.companies_financials_retrieve_200_response_periods_inner_statements_inner_fx(
+                            source_currency = '', 
+                            target_currency = '', 
+                            method = '', 
+                            rate = '', 
+                            rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            observed_days = 56, 
+                            source = '', 
+                            null_reason = '', ), 
                         currency_mismatch = True, 
                         accounting_standard = 'IFRS', 
                         accounting_standard_basis = 'xbrl_taxonomy', 
@@ -105,6 +129,8 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInner(unittest.TestCase):
                                         56
                                         ], 
                                     null_reason = '', ), 
+                                original_value = '', 
+                                fx_null_reason = '', 
                                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                                 available_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                             ], 

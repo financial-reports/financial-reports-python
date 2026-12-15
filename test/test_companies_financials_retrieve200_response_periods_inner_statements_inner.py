@@ -42,6 +42,21 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(unit
                     code = '', 
                     name = '', 
                     symbol = '', ),
+                original_currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency(
+                    code = '', 
+                    name = '', 
+                    symbol = '', ),
+                fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_fx.companies_financials_retrieve_200_response_periods_inner_statements_inner_fx(
+                    source_currency = '', 
+                    target_currency = '', 
+                    method = '', 
+                    rate = '', 
+                    rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    observed_days = 56, 
+                    source = '', 
+                    null_reason = '', ),
                 currency_mismatch = True,
                 accounting_standard = 'IFRS',
                 accounting_standard_basis = 'xbrl_taxonomy',
@@ -99,6 +114,9 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(unit
                                 56
                                 ], 
                             null_reason = '', ), 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         available_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],
@@ -213,6 +231,9 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(unit
                                 56
                                 ], 
                             null_reason = '', ), 
+                        original_value = '', 
+                        original_currency = '', 
+                        fx_null_reason = '', 
                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                         available_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                     ],

@@ -21,6 +21,7 @@ import json
 from datetime import date
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_fx import CompaniesFinancialsRetrieve200ResponsePeriodsInnerFx
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,8 +35,9 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInner(BaseModel):
     fiscal_period: Optional[StrictStr] = None
     period_start_date: Optional[date] = None
     period_end_date: Optional[date] = None
+    fx: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerFx] = None
     statements: Optional[List[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner]] = None
-    __properties: ClassVar[List[str]] = ["fiscal_year", "fiscal_period", "period_start_date", "period_end_date", "statements"]
+    __properties: ClassVar[List[str]] = ["fiscal_year", "fiscal_period", "period_start_date", "period_end_date", "fx", "statements"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +78,9 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of fx
+        if self.fx:
+            _dict['fx'] = self.fx.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in statements (list)
         _items = []
         if self.statements:
@@ -118,6 +123,7 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInner(BaseModel):
             "fiscal_period": obj.get("fiscal_period"),
             "period_start_date": obj.get("period_start_date"),
             "period_end_date": obj.get("period_end_date"),
+            "fx": CompaniesFinancialsRetrieve200ResponsePeriodsInnerFx.from_dict(obj["fx"]) if obj.get("fx") is not None else None,
             "statements": [CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner.from_dict(_item) for _item in obj["statements"]] if obj.get("statements") is not None else None
         })
         return _obj

@@ -14,6 +14,9 @@ Name | Type | Description | Notes
 **formula** | **str** |  | 
 **inputs** | **Dict[str, str]** |  | 
 **source_filing_ids** | **List[int]** |  | 
+**original_value** | **decimal.Decimal** |  | [optional] 
+**original_currency** | **str** |  | [optional] 
+**fx_null_reason** | **str** |  | [optional] 
 
 ## Example
 

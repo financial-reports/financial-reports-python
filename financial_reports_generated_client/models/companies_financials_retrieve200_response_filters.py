@@ -37,12 +37,13 @@ class CompaniesFinancialsRetrieve200ResponseFilters(BaseModel):
     line_items: Optional[List[StrictStr]] = None
     as_of: Optional[date] = None
     vintage: Optional[StrictStr] = Field(default=None, description="Present only when `vintage` was supplied: `latest` (default) or `first_reported`.")
+    currency: Optional[StrictStr] = None
     min_trust_tier: Optional[StrictStr] = None
     min_trust_grade: Optional[StrictStr] = None
     include_withheld_grades: Optional[StrictBool] = None
     as_known_at: Optional[datetime] = Field(default=None, description="The instant values were reconstructed at, in UTC: a bare date is echoed as the end of that day, a future time as now.")
     include: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["statement_type", "fiscal_year", "fiscal_year_from", "fiscal_year_to", "fiscal_period", "line_items", "as_of", "vintage", "min_trust_tier", "min_trust_grade", "include_withheld_grades", "as_known_at", "include"]
+    __properties: ClassVar[List[str]] = ["statement_type", "fiscal_year", "fiscal_year_from", "fiscal_year_to", "fiscal_period", "line_items", "as_of", "vintage", "currency", "min_trust_tier", "min_trust_grade", "include_withheld_grades", "as_known_at", "include"]
 
     @field_validator('vintage')
     def vintage_validate_enum(cls, value):
@@ -168,6 +169,7 @@ class CompaniesFinancialsRetrieve200ResponseFilters(BaseModel):
             "line_items": obj.get("line_items"),
             "as_of": obj.get("as_of"),
             "vintage": obj.get("vintage"),
+            "currency": obj.get("currency"),
             "min_trust_tier": obj.get("min_trust_tier"),
             "min_trust_grade": obj.get("min_trust_grade"),
             "include_withheld_grades": obj.get("include_withheld_grades"),

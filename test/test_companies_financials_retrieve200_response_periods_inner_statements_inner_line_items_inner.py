@@ -82,6 +82,9 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineI
                         56
                         ], 
                     null_reason = '', ),
+                original_value = '',
+                original_currency = '',
+                fx_null_reason = '',
                 updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 available_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')
             )

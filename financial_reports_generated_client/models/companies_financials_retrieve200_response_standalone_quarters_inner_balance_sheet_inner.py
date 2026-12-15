@@ -37,7 +37,10 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetI
     basis: StrictStr
     source_filing_ids: List[StrictInt]
     split_adjusted: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted] = None
-    __properties: ClassVar[List[str]] = ["code", "name", "statement_type", "value", "currency", "basis", "source_filing_ids", "split_adjusted"]
+    original_value: Optional[StrictStr] = None
+    original_currency: Optional[StrictStr] = None
+    fx_null_reason: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["code", "name", "statement_type", "value", "currency", "basis", "source_filing_ids", "split_adjusted", "original_value", "original_currency", "fx_null_reason"]
 
     @field_validator('statement_type')
     def statement_type_validate_enum(cls, value):
@@ -110,6 +113,21 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetI
         if self.split_adjusted is None and "split_adjusted" in self.model_fields_set:
             _dict['split_adjusted'] = None
 
+        # set to None if original_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_value is None and "original_value" in self.model_fields_set:
+            _dict['original_value'] = None
+
+        # set to None if original_currency (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_currency is None and "original_currency" in self.model_fields_set:
+            _dict['original_currency'] = None
+
+        # set to None if fx_null_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.fx_null_reason is None and "fx_null_reason" in self.model_fields_set:
+            _dict['fx_null_reason'] = None
+
         return _dict
 
     @classmethod
@@ -129,7 +147,10 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetI
             "currency": obj.get("currency"),
             "basis": obj.get("basis"),
             "source_filing_ids": obj.get("source_filing_ids"),
-            "split_adjusted": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted.from_dict(obj["split_adjusted"]) if obj.get("split_adjusted") is not None else None
+            "split_adjusted": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted.from_dict(obj["split_adjusted"]) if obj.get("split_adjusted") is not None else None,
+            "original_value": obj.get("original_value"),
+            "original_currency": obj.get("original_currency"),
+            "fx_null_reason": obj.get("fx_null_reason")
         })
         return _obj
 

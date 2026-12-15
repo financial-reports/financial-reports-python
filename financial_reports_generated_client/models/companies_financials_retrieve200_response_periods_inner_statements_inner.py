@@ -23,7 +23,9 @@ from typing import Any, ClassVar, Dict, List, Optional
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_currency import CompaniesFinancialsRetrieve200ResponseCurrency
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_extraction import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerExtraction
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_first_reported import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFirstReported
+from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_fx import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFx
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_line_items_inner import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInner
+from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_original_currency import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerOriginalCurrency
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_source_filing import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourceFiling
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_sources_inner import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourcesInner
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_statements_inner_vintages_inner import CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerVintagesInner
@@ -38,6 +40,8 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
     statement_type: StrictStr
     statement_type_display: StrictStr
     currency: Optional[CompaniesFinancialsRetrieve200ResponseCurrency]
+    original_currency: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerOriginalCurrency] = None
+    fx: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFx] = None
     currency_mismatch: StrictBool = Field(description="True when this statement's currency differs from the company's modal reporting currency: the code held by more than 60% of the statements we serve for that company. When no code clears 60% (a genuinely dual-currency issuer, or one mid-transition) there is no modal currency and this is `false` on every statement, including the off-currency ones. A data-quality signal, not provenance, so it is returned even when `sources_masked` is true. It compares a statement against its company's history; it does not mean the statement itself mixes currencies.")
     accounting_standard: Optional[StrictStr] = Field(default=None, description="The accounting standard the statement was prepared under. National standards that are IFRS word for word (K-IFRS, TIFRS, HKFRS, SFRS(I), AASB, ...) are `IFRS`; ones with carve-outs or only converged (Ind AS, CAS, SAK, JMIS, any national GAAP) are `LOCAL_GAAP`. `UNKNOWN` when neither the filing nor its market says; null on statements not yet classified. See `accounting_standard_basis` for how it is known.")
     accounting_standard_basis: Optional[StrictStr] = Field(default=None, description="How `accounting_standard` is known. `xbrl_taxonomy`: read from the filing's own XBRL (a declared standard, or the standard taxonomy its facts are tagged in). `document_stated`: read from the filing's rendered document text when it explicitly declares its accounting standard. `market_default`: not read from the filing; the standard listed companies in its home market must use for consolidated accounts, so an issuer with an exemption may differ. `filer_stated` is reserved. Null when the standard is `UNKNOWN` or not yet classified.")
@@ -50,7 +54,7 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
     sources: Optional[List[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourcesInner]] = Field(default=None, description="Every filing that reported this (period, statement_type), including the candidates selection rejected and any filing whose values filled in the selected statement. Omitted when `sources_masked` is true. The selected filing is always available as `source_filing`.")
     first_reported: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFirstReported] = None
     vintages: Optional[List[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerVintagesInner]] = Field(default=None, description="Present only with `include=vintages`, and omitted when `sources_masked` is true. Every filing's own figures for this period and statement, oldest first: the original report, later reports of the same period (an earnings release, then the annual report; a re-filed report) and stored prior-year columns of later reports (`is_comparative`; annual periods only). For filings read from the filer's XBRL we store the filing's own period, so a later restatement there is mostly not listed. Per-share figures are as reported: `include=split_adjusted` adjusts `periods` only.")
-    __properties: ClassVar[List[str]] = ["statement_type", "statement_type_display", "currency", "currency_mismatch", "accounting_standard", "accounting_standard_basis", "consolidation_basis", "extraction", "line_items", "withdrawn_reason", "is_comparative", "source_filing", "sources", "first_reported", "vintages"]
+    __properties: ClassVar[List[str]] = ["statement_type", "statement_type_display", "currency", "original_currency", "fx", "currency_mismatch", "accounting_standard", "accounting_standard_basis", "consolidation_basis", "extraction", "line_items", "withdrawn_reason", "is_comparative", "source_filing", "sources", "first_reported", "vintages"]
 
     @field_validator('statement_type')
     def statement_type_validate_enum(cls, value):
@@ -141,6 +145,12 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
         # override the default output from pydantic by calling `to_dict()` of currency
         if self.currency:
             _dict['currency'] = self.currency.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of original_currency
+        if self.original_currency:
+            _dict['original_currency'] = self.original_currency.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of fx
+        if self.fx:
+            _dict['fx'] = self.fx.to_dict()
         # override the default output from pydantic by calling `to_dict()` of extraction
         if self.extraction:
             _dict['extraction'] = self.extraction.to_dict()
@@ -172,6 +182,11 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
         # and model_fields_set contains the field
         if self.currency is None and "currency" in self.model_fields_set:
             _dict['currency'] = None
+
+        # set to None if original_currency (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_currency is None and "original_currency" in self.model_fields_set:
+            _dict['original_currency'] = None
 
         # set to None if accounting_standard (nullable) is None
         # and model_fields_set contains the field
@@ -213,6 +228,8 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
             "statement_type": obj.get("statement_type"),
             "statement_type_display": obj.get("statement_type_display"),
             "currency": CompaniesFinancialsRetrieve200ResponseCurrency.from_dict(obj["currency"]) if obj.get("currency") is not None else None,
+            "original_currency": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerOriginalCurrency.from_dict(obj["original_currency"]) if obj.get("original_currency") is not None else None,
+            "fx": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFx.from_dict(obj["fx"]) if obj.get("fx") is not None else None,
             "currency_mismatch": obj.get("currency_mismatch"),
             "accounting_standard": obj.get("accounting_standard"),
             "accounting_standard_basis": obj.get("accounting_standard_basis"),

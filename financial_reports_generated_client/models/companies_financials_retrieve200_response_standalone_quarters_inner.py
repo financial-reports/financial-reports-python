@@ -21,6 +21,7 @@ import json
 from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner_fx import CompaniesFinancialsRetrieve200ResponsePeriodsInnerFx
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_standalone_quarters_inner_balance_sheet_inner import CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetInner
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_standalone_quarters_inner_line_items_inner import CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerLineItemsInner
 from typing import Optional, Set
@@ -36,9 +37,10 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(BaseModel):
     fiscal_period: StrictStr
     period_start_date: Optional[date]
     period_end_date: Optional[date]
+    fx: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerFx] = None
     line_items: List[CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerLineItemsInner]
     balance_sheet: Optional[List[CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetInner]] = Field(default=None, description="The balance sheet `periods` serves at this period's `period_end_date`, as reported (a balance sheet is never derived). `periods` serves one balance sheet per date, under the longest period ending on it, so a US quarterly report's is there under `H1` or `9M`; here it is on `Q2` or `Q3`. Empty when no balance sheet is served at that date.")
-    __properties: ClassVar[List[str]] = ["status", "fiscal_year", "fiscal_period", "period_start_date", "period_end_date", "line_items", "balance_sheet"]
+    __properties: ClassVar[List[str]] = ["status", "fiscal_year", "fiscal_period", "period_start_date", "period_end_date", "fx", "line_items", "balance_sheet"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -93,6 +95,9 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of fx
+        if self.fx:
+            _dict['fx'] = self.fx.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in line_items (list)
         _items = []
         if self.line_items:
@@ -132,6 +137,7 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner(BaseModel):
             "fiscal_period": obj.get("fiscal_period"),
             "period_start_date": obj.get("period_start_date"),
             "period_end_date": obj.get("period_end_date"),
+            "fx": CompaniesFinancialsRetrieve200ResponsePeriodsInnerFx.from_dict(obj["fx"]) if obj.get("fx") is not None else None,
             "line_items": [CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerLineItemsInner.from_dict(_item) for _item in obj["line_items"]] if obj.get("line_items") is not None else None,
             "balance_sheet": [CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetInner.from_dict(_item) for _item in obj["balance_sheet"]] if obj.get("balance_sheet") is not None else None
         })

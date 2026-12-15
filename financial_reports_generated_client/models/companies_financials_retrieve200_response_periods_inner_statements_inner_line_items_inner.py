@@ -54,9 +54,12 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItems
     withdrawn_reason: Optional[StrictStr] = Field(default=None, description="Present only with `as_known_at`, and only on a statement (and on its values) that was served for this company at that time and is not served for it today because it was withdrawn: `reattributed`: the statement now belongs to another company record, where it may be served; `purged`: reserved, its filing was removed altogether (not served yet; the filing's type, release time and links would be null unless recorded). Absent everywhere else.")
     as_reported: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerAsReported] = None
     split_adjusted: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted] = None
+    original_value: Optional[StrictStr] = Field(default=None, description="Present only with `?currency=USD|EUR`: the pre-conversion value in `original_currency`.")
+    original_currency: Optional[StrictStr] = Field(default=None, description="Present only with `?currency=USD|EUR`: the original currency code before conversion.")
+    fx_null_reason: Optional[StrictStr] = Field(default=None, description="Present only with `?currency=USD|EUR` when FX translation failed closed (`value` is null).")
     updated_at: datetime = Field(description="When this value was last written. Equal to the extraction time for an untouched value; moves when a later correction pass rewrites the value in place (a re-extraction replaces the whole statement and sets a new one). Compare it with the value from your previous poll to detect a changed figure without diffing. It does not move when a whole statement is withdrawn or when a different filing starts supplying the period; watch `source_filing` for that.")
     available_at: Optional[datetime] = Field(description="When the filing this value was read from was released. Usually the statement's own `source_filing.release_datetime`. Later where the value was filled in from another filing because the selected statement lacks it (named in `extraction.notes`): for example a prior-year figure taken from the next annual report. For a point-in-time series, drop values whose `available_at` is after your cutoff, or pass `as_of`, which never serves a value from a filing released after it.")
-    __properties: ClassVar[List[str]] = ["code", "name", "statement_type", "depth", "parent_code", "sort_order", "value", "raw_value", "scale", "currency", "confidence", "source_page", "confirmed", "confirmed_precision", "trust_tier", "trust_tier_accuracy", "trust_grade", "withheld_reason", "revisions", "withdrawn_reason", "as_reported", "split_adjusted", "updated_at", "available_at"]
+    __properties: ClassVar[List[str]] = ["code", "name", "statement_type", "depth", "parent_code", "sort_order", "value", "raw_value", "scale", "currency", "confidence", "source_page", "confirmed", "confirmed_precision", "trust_tier", "trust_tier_accuracy", "trust_grade", "withheld_reason", "revisions", "withdrawn_reason", "as_reported", "split_adjusted", "original_value", "original_currency", "fx_null_reason", "updated_at", "available_at"]
 
     @field_validator('statement_type')
     def statement_type_validate_enum(cls, value):
@@ -221,6 +224,21 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItems
         if self.split_adjusted is None and "split_adjusted" in self.model_fields_set:
             _dict['split_adjusted'] = None
 
+        # set to None if original_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_value is None and "original_value" in self.model_fields_set:
+            _dict['original_value'] = None
+
+        # set to None if original_currency (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_currency is None and "original_currency" in self.model_fields_set:
+            _dict['original_currency'] = None
+
+        # set to None if fx_null_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.fx_null_reason is None and "fx_null_reason" in self.model_fields_set:
+            _dict['fx_null_reason'] = None
+
         # set to None if available_at (nullable) is None
         # and model_fields_set contains the field
         if self.available_at is None and "available_at" in self.model_fields_set:
@@ -260,6 +278,9 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItems
             "withdrawn_reason": obj.get("withdrawn_reason"),
             "as_reported": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerAsReported.from_dict(obj["as_reported"]) if obj.get("as_reported") is not None else None,
             "split_adjusted": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted.from_dict(obj["split_adjusted"]) if obj.get("split_adjusted") is not None else None,
+            "original_value": obj.get("original_value"),
+            "original_currency": obj.get("original_currency"),
+            "fx_null_reason": obj.get("fx_null_reason"),
             "updated_at": obj.get("updated_at"),
             "available_at": obj.get("available_at")
         })

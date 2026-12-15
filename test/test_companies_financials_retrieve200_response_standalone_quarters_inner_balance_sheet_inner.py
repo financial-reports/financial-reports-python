@@ -51,7 +51,10 @@ class TestCompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSh
                     split_event_ids = [
                         56
                         ], 
-                    null_reason = '', )
+                    null_reason = '', ),
+                original_value = '',
+                original_currency = '',
+                fx_null_reason = ''
             )
         else:
             return CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerBalanceSheetInner(

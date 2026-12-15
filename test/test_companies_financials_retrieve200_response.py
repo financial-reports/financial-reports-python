@@ -42,6 +42,10 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                     code = '', 
                     name = '', 
                     symbol = '', ),
+                reporting_currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_reporting_currency.companies_financials_retrieve_200_response_reporting_currency(
+                    code = '', 
+                    name = '', 
+                    symbol = '', ),
                 sources_masked = True,
                 filters = financial_reports_generated_client.models.companies_financials_retrieve_200_response_filters.companies_financials_retrieve_200_response_filters(
                     statement_type = '', 
@@ -54,6 +58,7 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                         ], 
                     as_of = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     vintage = 'latest', 
+                    currency = '', 
                     min_trust_tier = 'xbrl', 
                     min_trust_grade = 'platinum', 
                     include_withheld_grades = True, 
@@ -69,11 +74,24 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                         fiscal_period = '', 
                         period_start_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                         period_end_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_fx.companies_financials_retrieve_200_response_periods_inner_fx(
+                            target_currency = '', 
+                            source_currency = '', 
+                            bs_rate = '', 
+                            bs_rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            flow_rate = '', 
+                            flow_window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            flow_window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            fx_source = '', ), 
                         statements = [
                             financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner.companies_financials_retrieve_200_response_periods_inner_statements_inner(
                                 statement_type = 'IS', 
                                 statement_type_display = '', 
                                 currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_currency.companies_financials_retrieve_200_response_currency(
+                                    code = '', 
+                                    name = '', 
+                                    symbol = '', ), 
+                                original_currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency(
                                     code = '', 
                                     name = '', 
                                     symbol = '', ), 
@@ -134,6 +152,8 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                                 56
                                                 ], 
                                             null_reason = '', ), 
+                                        original_value = '', 
+                                        fx_null_reason = '', 
                                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                                         available_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                                     ], 
@@ -224,6 +244,15 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                         fiscal_period = 'Q1', 
                         period_start_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                         period_end_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_fx.companies_financials_retrieve_200_response_periods_inner_fx(
+                            target_currency = '', 
+                            source_currency = '', 
+                            bs_rate = '', 
+                            bs_rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            flow_rate = '', 
+                            flow_window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            flow_window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            fx_source = '', ), 
                         line_items = [
                             financial_reports_generated_client.models.companies_financials_retrieve_200_response_standalone_quarters_inner_line_items_inner.companies_financials_retrieve_200_response_standalone_quarters_inner_line_items_inner(
                                 code = '', 
@@ -243,7 +272,10 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                     split_event_ids = [
                                         56
                                         ], 
-                                    null_reason = '', ), )
+                                    null_reason = '', ), 
+                                original_value = '', 
+                                original_currency = '', 
+                                fx_null_reason = '', )
                             ], 
                         balance_sheet = [
                             financial_reports_generated_client.models.companies_financials_retrieve_200_response_standalone_quarters_inner_balance_sheet_inner.companies_financials_retrieve_200_response_standalone_quarters_inner_balance_sheet_inner(
@@ -255,7 +287,10 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                 basis = 'reported', 
                                 source_filing_ids = [
                                     56
-                                    ], )
+                                    ], 
+                                original_value = '', 
+                                original_currency = '', 
+                                fx_null_reason = '', )
                             ], )
                     ],
                 ratios = [
@@ -279,7 +314,10 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                     }, 
                                 source_filing_ids = [
                                     56
-                                    ], )
+                                    ], 
+                                original_value = '', 
+                                original_currency = '', 
+                                fx_null_reason = '', )
                             ], )
                     ]
             )
@@ -298,6 +336,7 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                         ], 
                     as_of = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                     vintage = 'latest', 
+                    currency = '', 
                     min_trust_tier = 'xbrl', 
                     min_trust_grade = 'platinum', 
                     include_withheld_grades = True, 
@@ -313,11 +352,24 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                         fiscal_period = '', 
                         period_start_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
                         period_end_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        fx = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_fx.companies_financials_retrieve_200_response_periods_inner_fx(
+                            target_currency = '', 
+                            source_currency = '', 
+                            bs_rate = '', 
+                            bs_rate_date = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            flow_rate = '', 
+                            flow_window_start = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            flow_window_end = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                            fx_source = '', ), 
                         statements = [
                             financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner.companies_financials_retrieve_200_response_periods_inner_statements_inner(
                                 statement_type = 'IS', 
                                 statement_type_display = '', 
                                 currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_currency.companies_financials_retrieve_200_response_currency(
+                                    code = '', 
+                                    name = '', 
+                                    symbol = '', ), 
+                                original_currency = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency.companies_financials_retrieve_200_response_periods_inner_statements_inner_original_currency(
                                     code = '', 
                                     name = '', 
                                     symbol = '', ), 
@@ -378,6 +430,8 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                                 56
                                                 ], 
                                             null_reason = '', ), 
+                                        original_value = '', 
+                                        fx_null_reason = '', 
                                         updated_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                                         available_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
                                     ], 
