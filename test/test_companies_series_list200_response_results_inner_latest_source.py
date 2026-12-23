@@ -37,6 +37,8 @@ class TestCompaniesSeriesList200ResponseResultsInnerLatestSource(unittest.TestCa
         if include_optional:
             return CompaniesSeriesList200ResponseResultsInnerLatestSource(
                 filing_id = 56,
+                facts_filing_id = 56,
+                resolved_via_companion = True,
                 ref = ''
             )
         else:

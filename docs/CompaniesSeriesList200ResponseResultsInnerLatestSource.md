@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **filing_id** | **int** |  | 
+**facts_filing_id** | **int** | Present when the facts were resolved from a structured companion filing: that companion&#39;s filing ID. | [optional] 
+**resolved_via_companion** | **bool** | Present and true when the facts were resolved from a structured companion filing rather than directly from the requested filing. | [optional] 
 **ref** | **str** | Where in the document the value is. | [optional] 
 
 ## Example

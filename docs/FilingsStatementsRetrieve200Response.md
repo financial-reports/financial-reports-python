@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **filing_id** | **int** |  | 
+**facts_filing_id** | **int** | Present when the statements were resolved from a structured companion filing: that companion&#39;s filing ID. | [optional] 
+**resolved_via_companion** | **bool** | Present and true when the statements were resolved from a structured companion filing rather than directly from the requested filing. | [optional] 
 **method** | **str** | Where the value was read: &#x60;xbrl&#x60; and &#x60;structured&#x60; are the company&#39;s own tagged or structured statements; &#x60;llm&#x60; was read from the report&#39;s text and tables. | 
 **statements** | [**List[FilingsStatementsRetrieve200ResponseStatementsInner]**](FilingsStatementsRetrieve200ResponseStatementsInner.md) |  | 
 **scope** | **str** | Whose statements were served: the &#x60;scope&#x60; asked for, else the group&#39;s (&#x60;consolidated&#x60;) where the filing has any, else the company&#39;s own (&#x60;separate&#x60;, a company without subsidiaries); null when the filing has neither. | 

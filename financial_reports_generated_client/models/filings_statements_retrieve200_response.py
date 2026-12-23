@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from financial_reports_generated_client.models.filings_statements_retrieve200_response_statements_inner import FilingsStatementsRetrieve200ResponseStatementsInner
 from typing import Optional, Set
@@ -30,11 +30,13 @@ class FilingsStatementsRetrieve200Response(BaseModel):
     FilingsStatementsRetrieve200Response
     """ # noqa: E501
     filing_id: StrictInt
+    facts_filing_id: Optional[StrictInt] = Field(default=None, description="Present when the statements were resolved from a structured companion filing: that companion's filing ID.")
+    resolved_via_companion: Optional[StrictBool] = Field(default=None, description="Present and true when the statements were resolved from a structured companion filing rather than directly from the requested filing.")
     method: StrictStr = Field(description="Where the value was read: `xbrl` and `structured` are the company's own tagged or structured statements; `llm` was read from the report's text and tables.")
     statements: List[FilingsStatementsRetrieve200ResponseStatementsInner]
     scope: Optional[StrictStr] = Field(description="Whose statements were served: the `scope` asked for, else the group's (`consolidated`) where the filing has any, else the company's own (`separate`, a company without subsidiaries); null when the filing has neither.")
     scopes_available: List[StrictStr] = Field(description="The entities the filing's statements are printed for, notes and other tables included: ask for another with `scope` (and `statement` for a note).")
-    __properties: ClassVar[List[str]] = ["filing_id", "method", "statements", "scope", "scopes_available"]
+    __properties: ClassVar[List[str]] = ["filing_id", "facts_filing_id", "resolved_via_companion", "method", "statements", "scope", "scopes_available"]
 
     @field_validator('scopes_available')
     def scopes_available_validate_enum(cls, value):
@@ -107,6 +109,8 @@ class FilingsStatementsRetrieve200Response(BaseModel):
 
         _obj = cls.model_validate({
             "filing_id": obj.get("filing_id"),
+            "facts_filing_id": obj.get("facts_filing_id"),
+            "resolved_via_companion": obj.get("resolved_via_companion"),
             "method": obj.get("method"),
             "statements": [FilingsStatementsRetrieve200ResponseStatementsInner.from_dict(_item) for _item in obj["statements"]] if obj.get("statements") is not None else None,
             "scope": obj.get("scope"),

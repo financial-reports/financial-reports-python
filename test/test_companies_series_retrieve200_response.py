@@ -77,6 +77,8 @@ class TestCompaniesSeriesRetrieve200Response(unittest.TestCase):
                         decimals = 56, 
                         source = financial_reports_generated_client.models.companies_series_list_200_response_results_inner_latest_source.companies_series_list_200_response_results_inner_latest_source(
                             filing_id = 56, 
+                            facts_filing_id = 56, 
+                            resolved_via_companion = True, 
                             ref = '', ), 
                         as_printed = financial_reports_generated_client.models.companies_series_list_200_response_results_inner_latest_as_printed.companies_series_list_200_response_results_inner_latest_as_printed(
                             value = '', 
@@ -116,6 +118,8 @@ class TestCompaniesSeriesRetrieve200Response(unittest.TestCase):
                         decimals = 56, 
                         source = financial_reports_generated_client.models.companies_series_list_200_response_results_inner_latest_source.companies_series_list_200_response_results_inner_latest_source(
                             filing_id = 56, 
+                            facts_filing_id = 56, 
+                            resolved_via_companion = True, 
                             ref = '', ), 
                         as_printed = financial_reports_generated_client.models.companies_series_list_200_response_results_inner_latest_as_printed.companies_series_list_200_response_results_inner_latest_as_printed(
                             value = '', 

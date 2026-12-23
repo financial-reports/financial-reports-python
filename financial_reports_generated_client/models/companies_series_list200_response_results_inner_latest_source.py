@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +29,10 @@ class CompaniesSeriesList200ResponseResultsInnerLatestSource(BaseModel):
     CompaniesSeriesList200ResponseResultsInnerLatestSource
     """ # noqa: E501
     filing_id: StrictInt
+    facts_filing_id: Optional[StrictInt] = Field(default=None, description="Present when the facts were resolved from a structured companion filing: that companion's filing ID.")
+    resolved_via_companion: Optional[StrictBool] = Field(default=None, description="Present and true when the facts were resolved from a structured companion filing rather than directly from the requested filing.")
     ref: Optional[StrictStr] = Field(default=None, description="Where in the document the value is.")
-    __properties: ClassVar[List[str]] = ["filing_id", "ref"]
+    __properties: ClassVar[List[str]] = ["filing_id", "facts_filing_id", "resolved_via_companion", "ref"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +86,8 @@ class CompaniesSeriesList200ResponseResultsInnerLatestSource(BaseModel):
 
         _obj = cls.model_validate({
             "filing_id": obj.get("filing_id"),
+            "facts_filing_id": obj.get("facts_filing_id"),
+            "resolved_via_companion": obj.get("resolved_via_companion"),
             "ref": obj.get("ref")
         })
         return _obj

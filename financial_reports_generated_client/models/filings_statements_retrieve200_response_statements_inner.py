@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from financial_reports_generated_client.models.companies_series_list200_response_results_inner_latest_period import CompaniesSeriesList200ResponseResultsInnerLatestPeriod
 from financial_reports_generated_client.models.filings_statements_retrieve200_response_statements_inner_foot_failures_inner import FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner
@@ -35,11 +35,12 @@ class FilingsStatementsRetrieve200ResponseStatementsInner(BaseModel):
     scope: StrictStr = Field(description="Whose statement this is (see `scope` above). `mixed` only with `scope=all`, for a table printing both: each row then has `scopes`, aligned with `values`.")
     title: Optional[StrictStr] = None
     role: Optional[StrictStr] = None
+    facts_filing_id: Optional[StrictInt] = Field(default=None, description="Present on a combined multi-scope response when this table was resolved from a different companion filing than the top-level `facts_filing_id`.")
     doc_lang: Optional[StrictStr] = Field(default=None, description="Present where known: the report's language (a language code such as `de`), the language of `label_doc_lang`.")
     foot_failures: Optional[List[FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner]] = Field(default=None, description="Present when one or more calculation-linkbase totals fail to foot beyond rounding tolerance in a column.")
     periods: List[CompaniesSeriesList200ResponseResultsInnerLatestPeriod]
     rows: List[FilingsStatementsRetrieve200ResponseStatementsInnerRowsInner]
-    __properties: ClassVar[List[str]] = ["statement", "scope", "title", "role", "doc_lang", "foot_failures", "periods", "rows"]
+    __properties: ClassVar[List[str]] = ["statement", "scope", "title", "role", "facts_filing_id", "doc_lang", "foot_failures", "periods", "rows"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -124,6 +125,7 @@ class FilingsStatementsRetrieve200ResponseStatementsInner(BaseModel):
             "scope": obj.get("scope"),
             "title": obj.get("title"),
             "role": obj.get("role"),
+            "facts_filing_id": obj.get("facts_filing_id"),
             "doc_lang": obj.get("doc_lang"),
             "foot_failures": [FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner.from_dict(_item) for _item in obj["foot_failures"]] if obj.get("foot_failures") is not None else None,
             "periods": [CompaniesSeriesList200ResponseResultsInnerLatestPeriod.from_dict(_item) for _item in obj["periods"]] if obj.get("periods") is not None else None,

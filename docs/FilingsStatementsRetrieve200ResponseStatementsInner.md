@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **scope** | **str** | Whose statement this is (see &#x60;scope&#x60; above). &#x60;mixed&#x60; only with &#x60;scope&#x3D;all&#x60;, for a table printing both: each row then has &#x60;scopes&#x60;, aligned with &#x60;values&#x60;. | 
 **title** | **str** |  | [optional] 
 **role** | **str** |  | [optional] 
+**facts_filing_id** | **int** | Present on a combined multi-scope response when this table was resolved from a different companion filing than the top-level &#x60;facts_filing_id&#x60;. | [optional] 
 **doc_lang** | **str** | Present where known: the report&#39;s language (a language code such as &#x60;de&#x60;), the language of &#x60;label_doc_lang&#x60;. | [optional] 
 **foot_failures** | [**List[FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner]**](FilingsStatementsRetrieve200ResponseStatementsInnerFootFailuresInner.md) | Present when one or more calculation-linkbase totals fail to foot beyond rounding tolerance in a column. | [optional] 
 **periods** | [**List[CompaniesSeriesList200ResponseResultsInnerLatestPeriod]**](CompaniesSeriesList200ResponseResultsInnerLatestPeriod.md) |  | 

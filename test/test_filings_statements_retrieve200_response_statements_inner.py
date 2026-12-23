@@ -40,6 +40,7 @@ class TestFilingsStatementsRetrieve200ResponseStatementsInner(unittest.TestCase)
                 scope = '',
                 title = '',
                 role = '',
+                facts_filing_id = 56,
                 doc_lang = '',
                 foot_failures = [
                     financial_reports_generated_client.models.filings_statements_retrieve_200_response_statements_inner_foot_failures_inner.filings_statements_retrieve_200_response_statements_inner_foot_failures_inner(
