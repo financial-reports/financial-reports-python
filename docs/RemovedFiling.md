@@ -1,6 +1,6 @@
 # RemovedFiling
 
-One filing you could see that is no longer available to you (#10443).
+One filing you could see that is no longer available to you.
 
 ## Properties
 
