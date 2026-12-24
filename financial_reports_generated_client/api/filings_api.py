@@ -1041,7 +1041,7 @@ class FilingsApi:
     ) -> PaginatedFilingSummaryList:
         """List Filings
 
-        **Cost:** 1 credit per request.  --- List filings. All the filters below can be combined.
+        **Cost:** 1 credit per request.  --- List filings. All the filters below can be combined.  Each row includes `has_markdown` and `markdown_url` showing whether converted Markdown text is ready at `GET /filings/{id}/markdown/`. For Call Transcript (`CT`) filings with an audio or video `file_extension` (e.g. `MP3`, `MPEG`, `M4A`, `MP4`), `has_markdown: true` means a written transcript is ready at `GET /filings/{id}/markdown/`.
 
         :param added_to_platform_from: Filter by date added to platform (inclusive start date, YYYY-MM-DDTHH:MM:SSZ format).
         :type added_to_platform_from: datetime
@@ -1296,7 +1296,7 @@ class FilingsApi:
     ) -> ApiResponse[PaginatedFilingSummaryList]:
         """List Filings
 
-        **Cost:** 1 credit per request.  --- List filings. All the filters below can be combined.
+        **Cost:** 1 credit per request.  --- List filings. All the filters below can be combined.  Each row includes `has_markdown` and `markdown_url` showing whether converted Markdown text is ready at `GET /filings/{id}/markdown/`. For Call Transcript (`CT`) filings with an audio or video `file_extension` (e.g. `MP3`, `MPEG`, `M4A`, `MP4`), `has_markdown: true` means a written transcript is ready at `GET /filings/{id}/markdown/`.
 
         :param added_to_platform_from: Filter by date added to platform (inclusive start date, YYYY-MM-DDTHH:MM:SSZ format).
         :type added_to_platform_from: datetime
@@ -1551,7 +1551,7 @@ class FilingsApi:
     ) -> RESTResponseType:
         """List Filings
 
-        **Cost:** 1 credit per request.  --- List filings. All the filters below can be combined.
+        **Cost:** 1 credit per request.  --- List filings. All the filters below can be combined.  Each row includes `has_markdown` and `markdown_url` showing whether converted Markdown text is ready at `GET /filings/{id}/markdown/`. For Call Transcript (`CT`) filings with an audio or video `file_extension` (e.g. `MP3`, `MPEG`, `M4A`, `MP4`), `has_markdown: true` means a written transcript is ready at `GET /filings/{id}/markdown/`.
 
         :param added_to_platform_from: Filter by date added to platform (inclusive start date, YYYY-MM-DDTHH:MM:SSZ format).
         :type added_to_platform_from: datetime
@@ -3634,7 +3634,7 @@ class FilingsApi:
     ) -> Filing:
         """Retrieve Filing Details
 
-        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single filing by its ID.
+        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single filing by its ID. `has_markdown` and `markdown_url` indicate whether converted Markdown text is ready at `GET /filings/{id}/markdown/`, including written transcripts for audio or video Call Transcript (`CT`) recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`).
 
         :param id: A unique integer value identifying this filing. (required)
         :type id: int
@@ -3705,7 +3705,7 @@ class FilingsApi:
     ) -> ApiResponse[Filing]:
         """Retrieve Filing Details
 
-        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single filing by its ID.
+        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single filing by its ID. `has_markdown` and `markdown_url` indicate whether converted Markdown text is ready at `GET /filings/{id}/markdown/`, including written transcripts for audio or video Call Transcript (`CT`) recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`).
 
         :param id: A unique integer value identifying this filing. (required)
         :type id: int
@@ -3776,7 +3776,7 @@ class FilingsApi:
     ) -> RESTResponseType:
         """Retrieve Filing Details
 
-        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single filing by its ID.
+        **Cost:** 1 credit per request.  --- Retrieve detailed information for a single filing by its ID. `has_markdown` and `markdown_url` indicate whether converted Markdown text is ready at `GET /filings/{id}/markdown/`, including written transcripts for audio or video Call Transcript (`CT`) recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`).
 
         :param id: A unique integer value identifying this filing. (required)
         :type id: int

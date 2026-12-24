@@ -53,7 +53,8 @@ class Filing(BaseModel):
     viewer_url: Optional[StrictStr] = Field(description="URL to view the filing in the interactive web platform.")
     file_extension: Optional[Annotated[str, Field(strict=True, max_length=10)]] = Field(default=None, description="File extension (e.g., PDF, HTML).")
     file_size: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=0)]] = Field(default=None, description="File size in bytes.")
-    markdown_url: Optional[StrictStr] = Field(description="API link to the filing's full text as Markdown. Null until a Markdown version is available (see `processing_status`).")
+    has_markdown: StrictBool = Field(description="True when converted Markdown text is ready to retrieve via `GET /filings/{id}/markdown/`, including written transcripts for audio or video call recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`). False when no Markdown text is ready or on recordings-only plans.")
+    markdown_url: Optional[StrictStr] = Field(description="API link to the filing's full text as Markdown (`GET /filings/{id}/markdown/`), including written transcripts for audio or video call recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`). Null when no Markdown text is ready or on recordings-only plans (see `has_markdown` and `processing_status`).")
     processing_status: Optional[ProcessingStatusEnum] = Field(default=None, description="The lifecycle status of the raw document to markdown conversion.  * `PENDING` - Pending * `QUEUED` - Queued * `PROCESSING` - Processing * `COMPLETED` - Completed * `FAILED` - Failed * `SKIPPED` - Skipped")
     filing_type_confidence: Optional[Union[StrictFloat, StrictInt]] = Field(description="Confidence score (0.0 to 1.0) assigned by the automated classification system for the filing type.")
     filing_type_reasoning: Optional[StrictStr] = Field(description="Always null. Kept so that existing clients keep parsing the response.")
@@ -70,7 +71,7 @@ class Filing(BaseModel):
     going_concern_status: Optional[StrictStr] = Field(description="Structured going-concern classification: `none` (evaluated, no warning), `material_uncertainty` (IFRS/ISA 570 material uncertainty or local-GAAP equivalent), `substantial_doubt` (US GAAP ASC 205-40 substantial doubt), or `non_going_concern_basis` (liquidation or break-up basis). Null when not evaluated. New values may be added.")
     going_concern_source: Optional[StrictStr] = Field(description="Who flagged the going-concern warning: `auditor`, `management`, or `both`. Null when `going_concern_status` is `none` or null. New values may be added.")
     going_concern_evidence: Optional[StrictStr] = Field(description="Concise verbatim passage from the filing proving the going-concern warning (in the document's original language). Null when `going_concern_status` is `none` or null.")
-    __properties: ClassVar[List[str]] = ["id", "company", "filing_type", "language", "filing_date", "title", "added_to_platform", "updated_date", "dissemination_datetime", "release_datetime", "source", "document", "proxy_url", "viewer_url", "file_extension", "file_size", "markdown_url", "processing_status", "filing_type_confidence", "filing_type_reasoning", "language_confidence", "language_verified_at", "fiscal_year", "fiscal_period", "period_ending_date", "ingestion_mode", "source_url", "source_filing_type", "source_filing_id", "going_concern_doubt", "going_concern_status", "going_concern_source", "going_concern_evidence"]
+    __properties: ClassVar[List[str]] = ["id", "company", "filing_type", "language", "filing_date", "title", "added_to_platform", "updated_date", "dissemination_datetime", "release_datetime", "source", "document", "proxy_url", "viewer_url", "file_extension", "file_size", "has_markdown", "markdown_url", "processing_status", "filing_type_confidence", "filing_type_reasoning", "language_confidence", "language_verified_at", "fiscal_year", "fiscal_period", "period_ending_date", "ingestion_mode", "source_url", "source_filing_type", "source_filing_id", "going_concern_doubt", "going_concern_status", "going_concern_source", "going_concern_evidence"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -128,6 +129,7 @@ class Filing(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -140,6 +142,7 @@ class Filing(BaseModel):
             "document",
             "proxy_url",
             "viewer_url",
+            "has_markdown",
             "markdown_url",
             "filing_type_confidence",
             "filing_type_reasoning",
@@ -318,6 +321,7 @@ class Filing(BaseModel):
             "viewer_url": obj.get("viewer_url"),
             "file_extension": obj.get("file_extension"),
             "file_size": obj.get("file_size"),
+            "has_markdown": obj.get("has_markdown"),
             "markdown_url": obj.get("markdown_url"),
             "processing_status": obj.get("processing_status"),
             "filing_type_confidence": obj.get("filing_type_confidence"),

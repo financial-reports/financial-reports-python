@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **oics_code** | **str** | The company&#39;s primary OICS class code (OICS v0.4; codes can still change before v1.0), e.g. &#x60;TC.SC.SEM.CHP&#x60;. Null when the company has no class under the current OICS version, including entity types that carry none (funds, shells, financing vehicles). The full label is the &#x60;oics&#x60; object on the full company representation. | [readonly] 
 **country_code** | **str** | ISO 3166-1 alpha-2 country code of the company&#39;s home listing market, which can differ from where it is incorporated or headquartered. | [readonly] 
 **date_public** | **date** | Date this company record was last updated on the FinancialFilings platform. This is not the IPO or listing date: that is &#x60;date_ipo&#x60; on &#x60;GET /companies/{id}/&#x60;. With &#x60;id&#x60;, it is the &#x60;date_public_cursor&#x60; of an incremental company sync. | [readonly] 
+**is_sec_manager** | **bool** | True when this record is a non-issuer SEC institutional filer (Form 13F investment manager or Form N-PX registered fund) surfaced via explicit search, CIK, company detail, or filing lookup rather than a directory corporate issuer. These records hold SEC institutional filings (13F-HR, 13F-NT, N-PX) and no standardized financial statements. Public operating companies that also file Form 13F return false. | [readonly] 
 
 ## Example
 

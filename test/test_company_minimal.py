@@ -46,7 +46,8 @@ class TestCompanyMinimal(unittest.TestCase):
                 sub_industry_code = '',
                 oics_code = '',
                 country_code = '',
-                date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date()
+                date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                is_sec_manager = True
             )
         else:
             return CompanyMinimal(
@@ -61,6 +62,7 @@ class TestCompanyMinimal(unittest.TestCase):
                 oics_code = '',
                 country_code = '',
                 date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(),
+                is_sec_manager = True,
         )
         """
 

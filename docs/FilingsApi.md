@@ -337,6 +337,8 @@ List Filings
 ---
 List filings. All the filters below can be combined.
 
+Each row includes `has_markdown` and `markdown_url` showing whether converted Markdown text is ready at `GET /filings/{id}/markdown/`. For Call Transcript (`CT`) filings with an audio or video `file_extension` (e.g. `MP3`, `MPEG`, `M4A`, `MP4`), `has_markdown: true` means a written transcript is ready at `GET /filings/{id}/markdown/`.
+
 ### Example
 
 * Bearer (JWT) Authentication (CognitoJWT):
@@ -1008,7 +1010,7 @@ Retrieve Filing Details
 **Cost:** 1 credit per request.
 
 ---
-Retrieve detailed information for a single filing by its ID.
+Retrieve detailed information for a single filing by its ID. `has_markdown` and `markdown_url` indicate whether converted Markdown text is ready at `GET /filings/{id}/markdown/`, including written transcripts for audio or video Call Transcript (`CT`) recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`).
 
 ### Example
 

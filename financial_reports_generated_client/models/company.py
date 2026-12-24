@@ -103,7 +103,8 @@ class Company(BaseModel):
     predecessors: List[CompanySuccessionLink] = Field(description="Earlier issuers this company succeeded, e.g. the old parent before a holding-company reorganization. Each keeps the filings it issued, so the history before the change is under the predecessor's id. Empty when none is recorded.")
     successors: List[CompanySuccessionLink] = Field(description="Issuers that took over from this company, e.g. a new holding company that now carries the ticker. Filings after the change are under the successor's id. Empty when none is recorded.")
     latest_going_concern: Optional[CompanyGoingConcern] = Field(description="Going-concern classification from the company's most recent evaluated annual or interim report visible to your plan (10-K, 10-K-ESEF, IR, AR). Null when none of the company's visible reports has been evaluated yet, on a retired merge shell, or on a hidden non-issuer. Updated from filings and does not move `date_public`.")
-    __properties: ClassVar[List[str]] = ["id", "name", "tagline", "description", "description_last_updated", "isins", "isin_count", "primary_isin", "lei", "country_code", "address", "city", "zip_code", "sector", "industry_group", "industry", "sub_industry", "oics", "ir_link", "homepage_link", "logo", "date_public", "date_ipo", "main_stock_exchange", "is_listed", "listing_status", "delisting_date", "delisting_reason", "social_facebook", "social_instagram", "social_twitter", "social_linkedin", "social_youtube", "social_tiktok", "social_pinterest", "social_xing", "social_glassdoor", "year_founded", "corporate_video_id", "served_area", "headcount", "contact_email", "ticker", "local_company_id", "shares_outstanding", "designated_sponsor", "listed_stock_exchange", "stock_index", "listings", "legal_status", "legal_form", "jurisdiction", "legal_address", "legal_city", "legal_zip_code", "is_merged", "merged_into", "predecessors", "successors", "latest_going_concern"]
+    is_sec_manager: StrictBool = Field(description="True when this record is a non-issuer SEC institutional filer (Form 13F investment manager or Form N-PX registered fund) surfaced via explicit search, CIK, company detail, or filing lookup rather than a directory corporate issuer. These records hold SEC institutional filings (13F-HR, 13F-NT, N-PX) and no standardized financial statements. Public operating companies that also file Form 13F return false.")
+    __properties: ClassVar[List[str]] = ["id", "name", "tagline", "description", "description_last_updated", "isins", "isin_count", "primary_isin", "lei", "country_code", "address", "city", "zip_code", "sector", "industry_group", "industry", "sub_industry", "oics", "ir_link", "homepage_link", "logo", "date_public", "date_ipo", "main_stock_exchange", "is_listed", "listing_status", "delisting_date", "delisting_reason", "social_facebook", "social_instagram", "social_twitter", "social_linkedin", "social_youtube", "social_tiktok", "social_pinterest", "social_xing", "social_glassdoor", "year_founded", "corporate_video_id", "served_area", "headcount", "contact_email", "ticker", "local_company_id", "shares_outstanding", "designated_sponsor", "listed_stock_exchange", "stock_index", "listings", "legal_status", "legal_form", "jurisdiction", "legal_address", "legal_city", "legal_zip_code", "is_merged", "merged_into", "predecessors", "successors", "latest_going_concern", "is_sec_manager"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -135,6 +136,7 @@ class Company(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
@@ -257,6 +259,7 @@ class Company(BaseModel):
             "predecessors",
             "successors",
             "latest_going_concern",
+            "is_sec_manager",
         ])
 
         _dict = self.model_dump(
@@ -578,7 +581,8 @@ class Company(BaseModel):
             "merged_into": CompanyMergedInto.from_dict(obj["merged_into"]) if obj.get("merged_into") is not None else None,
             "predecessors": [CompanySuccessionLink.from_dict(_item) for _item in obj["predecessors"]] if obj.get("predecessors") is not None else None,
             "successors": [CompanySuccessionLink.from_dict(_item) for _item in obj["successors"]] if obj.get("successors") is not None else None,
-            "latest_going_concern": CompanyGoingConcern.from_dict(obj["latest_going_concern"]) if obj.get("latest_going_concern") is not None else None
+            "latest_going_concern": CompanyGoingConcern.from_dict(obj["latest_going_concern"]) if obj.get("latest_going_concern") is not None else None,
+            "is_sec_manager": obj.get("is_sec_manager")
         })
         return _obj
 

@@ -176,7 +176,8 @@ class TestCompany(unittest.TestCase):
                     filing_id = 56, 
                     filing_type = '', 
                     release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
-                    checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), )
+                    checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
+                is_sec_manager = True
             )
         else:
             return Company(
@@ -321,6 +322,7 @@ class TestCompany(unittest.TestCase):
                     filing_type = '', 
                     release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     checked_at = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), ),
+                is_sec_manager = True,
         )
         """
 

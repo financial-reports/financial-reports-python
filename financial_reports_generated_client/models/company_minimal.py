@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,7 +38,8 @@ class CompanyMinimal(BaseModel):
     oics_code: Optional[StrictStr] = Field(description="The company's primary OICS class code (OICS v0.4; codes can still change before v1.0), e.g. `TC.SC.SEM.CHP`. Null when the company has no class under the current OICS version, including entity types that carry none (funds, shells, financing vehicles). The full label is the `oics` object on the full company representation.")
     country_code: StrictStr = Field(description="ISO 3166-1 alpha-2 country code of the company's home listing market, which can differ from where it is incorporated or headquartered.")
     date_public: Optional[date] = Field(description="Date this company record was last updated on the FinancialFilings platform. This is not the IPO or listing date: that is `date_ipo` on `GET /companies/{id}/`. With `id`, it is the `date_public_cursor` of an incremental company sync.")
-    __properties: ClassVar[List[str]] = ["id", "name", "tagline", "isins", "lei", "sub_industry_code", "oics_code", "country_code", "date_public"]
+    is_sec_manager: StrictBool = Field(description="True when this record is a non-issuer SEC institutional filer (Form 13F investment manager or Form N-PX registered fund) surfaced via explicit search, CIK, company detail, or filing lookup rather than a directory corporate issuer. These records hold SEC institutional filings (13F-HR, 13F-NT, N-PX) and no standardized financial statements. Public operating companies that also file Form 13F return false.")
+    __properties: ClassVar[List[str]] = ["id", "name", "tagline", "isins", "lei", "sub_industry_code", "oics_code", "country_code", "date_public", "is_sec_manager"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +80,7 @@ class CompanyMinimal(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -90,6 +92,7 @@ class CompanyMinimal(BaseModel):
             "oics_code",
             "country_code",
             "date_public",
+            "is_sec_manager",
         ])
 
         _dict = self.model_dump(
@@ -132,7 +135,8 @@ class CompanyMinimal(BaseModel):
             "sub_industry_code": obj.get("sub_industry_code"),
             "oics_code": obj.get("oics_code"),
             "country_code": obj.get("country_code"),
-            "date_public": obj.get("date_public")
+            "date_public": obj.get("date_public"),
+            "is_sec_manager": obj.get("is_sec_manager")
         })
         return _obj
 

@@ -40,6 +40,8 @@ class FilingSummary(BaseModel):
     document_url: Optional[StrictStr] = Field(description="Direct link to our hosted copy of the original filing document or package (e.g. PDF/ZIP). Not signed and does not expire; anyone holding the link can download the file. Returns 404 if the filing is later removed or its document replaced.")
     proxy_url: Optional[StrictStr] = Field(description="The main document as one readable file. For a ZIP package, an API link (`/filings/{id}/document/`, needs your API key) that extracts and serves the main document; for every other format, the same link as the original document.")
     viewer_url: Optional[StrictStr] = Field(description="URL to view the filing in the interactive web platform.")
+    has_markdown: StrictBool = Field(description="True when converted Markdown text is ready to retrieve via `GET /filings/{id}/markdown/`, including written transcripts for audio or video call recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`). False when no Markdown text is ready or on recordings-only plans.")
+    markdown_url: Optional[StrictStr] = Field(description="API link to the filing's full text as Markdown (`GET /filings/{id}/markdown/`), including written transcripts for audio or video call recordings (e.g. `MP3`, `MPEG`, `M4A`, `MP4`). Null when no Markdown text is ready or on recordings-only plans (see `has_markdown` and `processing_status`).")
     company: CompanyMinimal = Field(description="The company that filed it, in the company summary shape. Its `date_public` is when we last updated the company record, not when the company was listed.")
     filing_type: FilingType = Field(description="What kind of document it is, e.g. an annual report.")
     processing_status: Optional[ProcessingStatusEnum] = Field(default=None, description="The lifecycle status of the raw document to markdown conversion.  * `PENDING` - Pending * `QUEUED` - Queued * `PROCESSING` - Processing * `COMPLETED` - Completed * `FAILED` - Failed * `SKIPPED` - Skipped")
@@ -51,7 +53,7 @@ class FilingSummary(BaseModel):
     source_filing_id: Optional[StrictStr] = Field(description="The publisher's own identifier for this document, verbatim. Unique per source. On sources that publish one record per event and fan it out into one row per language and per attachment, the leading portion is a shared event stem, so rows of one disclosure sort together (see the cross-language grouping recipe in the API docs). Null on legacy rows ingested before the identifier was retained, on anonymised sources and for internal identifiers for all accounts, and, for an account without source identities unlocked, on sources whose identifier is a web address or names the supplier.")
     going_concern_doubt: Optional[StrictBool] = Field(description="True when the filing states an actual going-concern warning or doubt about the issuer (material uncertainty, substantial doubt, or non-going-concern basis). False when the filing was evaluated and contains no warning (either no going-concern terminology or only standard auditor/basis-of-preparation boilerplate). Null when the filing has not been evaluated (outside annual/interim scope, pending, or failed).")
     going_concern_status: Optional[StrictStr] = Field(description="Structured going-concern classification: `none` (evaluated, no warning), `material_uncertainty` (IFRS/ISA 570 material uncertainty or local-GAAP equivalent), `substantial_doubt` (US GAAP ASC 205-40 substantial doubt), or `non_going_concern_basis` (liquidation or break-up basis). Null when not evaluated. New values may be added.")
-    __properties: ClassVar[List[str]] = ["id", "title", "release_datetime", "document_url", "proxy_url", "viewer_url", "company", "filing_type", "processing_status", "file_extension", "file_size", "ingestion_mode", "source_url", "source_filing_type", "source_filing_id", "going_concern_doubt", "going_concern_status"]
+    __properties: ClassVar[List[str]] = ["id", "title", "release_datetime", "document_url", "proxy_url", "viewer_url", "has_markdown", "markdown_url", "company", "filing_type", "processing_status", "file_extension", "file_size", "ingestion_mode", "source_url", "source_filing_type", "source_filing_id", "going_concern_doubt", "going_concern_status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,12 +97,16 @@ class FilingSummary(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "document_url",
             "proxy_url",
             "viewer_url",
+            "has_markdown",
+            "markdown_url",
             "company",
             "filing_type",
             "ingestion_mode",
@@ -141,6 +147,11 @@ class FilingSummary(BaseModel):
         # and model_fields_set contains the field
         if self.viewer_url is None and "viewer_url" in self.model_fields_set:
             _dict['viewer_url'] = None
+
+        # set to None if markdown_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.markdown_url is None and "markdown_url" in self.model_fields_set:
+            _dict['markdown_url'] = None
 
         # set to None if file_extension (nullable) is None
         # and model_fields_set contains the field
@@ -195,6 +206,8 @@ class FilingSummary(BaseModel):
             "document_url": obj.get("document_url"),
             "proxy_url": obj.get("proxy_url"),
             "viewer_url": obj.get("viewer_url"),
+            "has_markdown": obj.get("has_markdown"),
+            "markdown_url": obj.get("markdown_url"),
             "company": CompanyMinimal.from_dict(obj["company"]) if obj.get("company") is not None else None,
             "filing_type": FilingType.from_dict(obj["filing_type"]) if obj.get("filing_type") is not None else None,
             "processing_status": obj.get("processing_status"),

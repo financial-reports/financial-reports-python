@@ -42,6 +42,8 @@ class TestFilingSummary(unittest.TestCase):
                 document_url = '',
                 proxy_url = '',
                 viewer_url = '',
+                has_markdown = True,
+                markdown_url = '',
                 company = financial_reports_generated_client.models.company_minimal.CompanyMinimal(
                     id = 56, 
                     name = '', 
@@ -53,7 +55,8 @@ class TestFilingSummary(unittest.TestCase):
                     sub_industry_code = '', 
                     oics_code = '', 
                     country_code = '', 
-                    date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), ),
+                    date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    is_sec_manager = True, ),
                 filing_type = financial_reports_generated_client.models.filing_type.FilingType(
                     id = 56, 
                     code = '', 
@@ -76,6 +79,8 @@ class TestFilingSummary(unittest.TestCase):
                 document_url = '',
                 proxy_url = '',
                 viewer_url = '',
+                has_markdown = True,
+                markdown_url = '',
                 company = financial_reports_generated_client.models.company_minimal.CompanyMinimal(
                     id = 56, 
                     name = '', 
@@ -87,7 +92,8 @@ class TestFilingSummary(unittest.TestCase):
                     sub_industry_code = '', 
                     oics_code = '', 
                     country_code = '', 
-                    date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), ),
+                    date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                    is_sec_manager = True, ),
                 filing_type = financial_reports_generated_client.models.filing_type.FilingType(
                     id = 56, 
                     code = '', 

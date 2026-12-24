@@ -1159,11 +1159,12 @@ class CompaniesApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Sort field: `id`, `name`, `date_ipo`, `year_founded`, `country_iso__name`, `date_public` or `relevance` (prefix `-` for descending, e.g. `-name`). `relevance` only works with `search` or `ticker`.  `date_public` is the date the record last changed (Europe/Berlin). `-date_public` lists companies without one first; add `date_public_after` to leave those out. `date_ipo` lists unknown IPO dates last, `-date_ipo` lists them first.  With `search` or `ticker` and no `ordering`, results rank by relevance: exact ticker, exact name, name prefix, then fuzzy match, ties broken by filing volume.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (pass `include_sec_managers=false` to restrict to directory issuers only; fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).")] = None,
         sector: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Section code.")] = None,
         sub_industry: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Class code.")] = None,
         ticker: Annotated[Optional[StrictStr], Field(description="Filter by stock Ticker symbol. Case-insensitive and separator-insensitive (`BRK.B`, `BRK-B` and `BRK B` are equivalent). Matches the company's primary ticker and its venue listings, so a secondary share class such as `GOOG` resolves to its issuer. A ticker held by several companies on different exchanges returns all of them (`count` above 1). To pin the exchange, append its ISO country code: `WDI.DE`, `1316.HK`. ISO codes, not Yahoo suffixes: `.PA`, `.SG`, `.L` and other Yahoo exchange codes are not read as a market.")] = None,
         view: Annotated[Optional[StrictStr], Field(description="Controls the level of detail. Omit for a default 'summary' view, or use 'full' to include all details for each company.")] = None,
+        include_sec_managers: Annotated[Optional[StrictBool], Field(description="Controls whether non-issuer SEC Form 13F and Form N-PX institutional filer records are included in `search` and `cik` lookups. Defaults to true when `search` or `cik` is set; pass `false` to restrict results to directory corporate issuers only. Unfiltered listings always exclude hidden non-issuer filers.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1221,7 +1222,7 @@ class CompaniesApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param search: Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).
+        :param search: Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (pass `include_sec_managers=false` to restrict to directory issuers only; fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).
         :type search: str
         :param sector: Filter by ISIC Section code.
         :type sector: str
@@ -1231,6 +1232,8 @@ class CompaniesApi:
         :type ticker: str
         :param view: Controls the level of detail. Omit for a default 'summary' view, or use 'full' to include all details for each company.
         :type view: str
+        :param include_sec_managers: Controls whether non-issuer SEC Form 13F and Form N-PX institutional filer records are included in `search` and `cik` lookups. Defaults to true when `search` or `cik` is set; pass `false` to restrict results to directory corporate issuers only. Unfiltered listings always exclude hidden non-issuer filers.
+        :type include_sec_managers: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1279,6 +1282,7 @@ class CompaniesApi:
             sub_industry=sub_industry,
             ticker=ticker,
             view=view,
+            include_sec_managers=include_sec_managers,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1325,11 +1329,12 @@ class CompaniesApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Sort field: `id`, `name`, `date_ipo`, `year_founded`, `country_iso__name`, `date_public` or `relevance` (prefix `-` for descending, e.g. `-name`). `relevance` only works with `search` or `ticker`.  `date_public` is the date the record last changed (Europe/Berlin). `-date_public` lists companies without one first; add `date_public_after` to leave those out. `date_ipo` lists unknown IPO dates last, `-date_ipo` lists them first.  With `search` or `ticker` and no `ordering`, results rank by relevance: exact ticker, exact name, name prefix, then fuzzy match, ties broken by filing volume.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (pass `include_sec_managers=false` to restrict to directory issuers only; fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).")] = None,
         sector: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Section code.")] = None,
         sub_industry: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Class code.")] = None,
         ticker: Annotated[Optional[StrictStr], Field(description="Filter by stock Ticker symbol. Case-insensitive and separator-insensitive (`BRK.B`, `BRK-B` and `BRK B` are equivalent). Matches the company's primary ticker and its venue listings, so a secondary share class such as `GOOG` resolves to its issuer. A ticker held by several companies on different exchanges returns all of them (`count` above 1). To pin the exchange, append its ISO country code: `WDI.DE`, `1316.HK`. ISO codes, not Yahoo suffixes: `.PA`, `.SG`, `.L` and other Yahoo exchange codes are not read as a market.")] = None,
         view: Annotated[Optional[StrictStr], Field(description="Controls the level of detail. Omit for a default 'summary' view, or use 'full' to include all details for each company.")] = None,
+        include_sec_managers: Annotated[Optional[StrictBool], Field(description="Controls whether non-issuer SEC Form 13F and Form N-PX institutional filer records are included in `search` and `cik` lookups. Defaults to true when `search` or `cik` is set; pass `false` to restrict results to directory corporate issuers only. Unfiltered listings always exclude hidden non-issuer filers.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1387,7 +1392,7 @@ class CompaniesApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param search: Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).
+        :param search: Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (pass `include_sec_managers=false` to restrict to directory issuers only; fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).
         :type search: str
         :param sector: Filter by ISIC Section code.
         :type sector: str
@@ -1397,6 +1402,8 @@ class CompaniesApi:
         :type ticker: str
         :param view: Controls the level of detail. Omit for a default 'summary' view, or use 'full' to include all details for each company.
         :type view: str
+        :param include_sec_managers: Controls whether non-issuer SEC Form 13F and Form N-PX institutional filer records are included in `search` and `cik` lookups. Defaults to true when `search` or `cik` is set; pass `false` to restrict results to directory corporate issuers only. Unfiltered listings always exclude hidden non-issuer filers.
+        :type include_sec_managers: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1445,6 +1452,7 @@ class CompaniesApi:
             sub_industry=sub_industry,
             ticker=ticker,
             view=view,
+            include_sec_managers=include_sec_managers,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1491,11 +1499,12 @@ class CompaniesApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Sort field: `id`, `name`, `date_ipo`, `year_founded`, `country_iso__name`, `date_public` or `relevance` (prefix `-` for descending, e.g. `-name`). `relevance` only works with `search` or `ticker`.  `date_public` is the date the record last changed (Europe/Berlin). `-date_public` lists companies without one first; add `date_public_after` to leave those out. `date_ipo` lists unknown IPO dates last, `-date_ipo` lists them first.  With `search` or `ticker` and no `ordering`, results rank by relevance: exact ticker, exact name, name prefix, then fuzzy match, ties broken by filing volume.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).")] = None,
+        search: Annotated[Optional[StrictStr], Field(description="Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (pass `include_sec_managers=false` to restrict to directory issuers only; fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).")] = None,
         sector: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Section code.")] = None,
         sub_industry: Annotated[Optional[StrictStr], Field(description="Filter by ISIC Class code.")] = None,
         ticker: Annotated[Optional[StrictStr], Field(description="Filter by stock Ticker symbol. Case-insensitive and separator-insensitive (`BRK.B`, `BRK-B` and `BRK B` are equivalent). Matches the company's primary ticker and its venue listings, so a secondary share class such as `GOOG` resolves to its issuer. A ticker held by several companies on different exchanges returns all of them (`count` above 1). To pin the exchange, append its ISO country code: `WDI.DE`, `1316.HK`. ISO codes, not Yahoo suffixes: `.PA`, `.SG`, `.L` and other Yahoo exchange codes are not read as a market.")] = None,
         view: Annotated[Optional[StrictStr], Field(description="Controls the level of detail. Omit for a default 'summary' view, or use 'full' to include all details for each company.")] = None,
+        include_sec_managers: Annotated[Optional[StrictBool], Field(description="Controls whether non-issuer SEC Form 13F and Form N-PX institutional filer records are included in `search` and `cik` lookups. Defaults to true when `search` or `cik` is set; pass `false` to restrict results to directory corporate issuers only. Unfiltered listings always exclude hidden non-issuer filers.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1553,7 +1562,7 @@ class CompaniesApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param search: Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).
+        :param search: Search across company name (including former names) and ticker symbol, or match LEI or ISIN by prefix (e.g. `SE00128`). Case-insensitive, and accent-insensitive on names (`Hermes` matches the accented spelling). Results rank by relevance unless an explicit `ordering` is supplied.  Whitespace-separated terms are AND-combined across searched fields; trailing legal forms such as `AB`, `AG`, `N.V.` or `plc` are ignored (`EQT AB` finds `EQT`). Also matches Form 13F and Form N-PX institutional filers, listed after every other match (pass `include_sec_managers=false` to restrict to directory issuers only; fetch their filings via `/filings/?company=<id>`, or all N-PX filings via `/filings/?source_filing_type=N-PX`).
         :type search: str
         :param sector: Filter by ISIC Section code.
         :type sector: str
@@ -1563,6 +1572,8 @@ class CompaniesApi:
         :type ticker: str
         :param view: Controls the level of detail. Omit for a default 'summary' view, or use 'full' to include all details for each company.
         :type view: str
+        :param include_sec_managers: Controls whether non-issuer SEC Form 13F and Form N-PX institutional filer records are included in `search` and `cik` lookups. Defaults to true when `search` or `cik` is set; pass `false` to restrict results to directory corporate issuers only. Unfiltered listings always exclude hidden non-issuer filers.
+        :type include_sec_managers: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1611,6 +1622,7 @@ class CompaniesApi:
             sub_industry=sub_industry,
             ticker=ticker,
             view=view,
+            include_sec_managers=include_sec_managers,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1657,6 +1669,7 @@ class CompaniesApi:
         sub_industry,
         ticker,
         view,
+        include_sec_managers,
         _request_auth,
         _content_type,
         _headers,
@@ -1796,6 +1809,10 @@ class CompaniesApi:
         if view is not None:
             
             _query_params.append(('view', view))
+            
+        if include_sec_managers is not None:
+            
+            _query_params.append(('include_sec_managers', include_sec_managers))
             
         # process the header parameters
         # process the form parameters

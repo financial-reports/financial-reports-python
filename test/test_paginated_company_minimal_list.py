@@ -51,7 +51,8 @@ class TestPaginatedCompanyMinimalList(unittest.TestCase):
                         sub_industry_code = '', 
                         oics_code = '', 
                         country_code = '', 
-                        date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), )
+                        date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        is_sec_manager = True, )
                     ],
                 count_is_estimate = True
             )
@@ -70,7 +71,8 @@ class TestPaginatedCompanyMinimalList(unittest.TestCase):
                         sub_industry_code = '', 
                         oics_code = '', 
                         country_code = '', 
-                        date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), )
+                        date_public = datetime.datetime.strptime('1975-12-30', '%Y-%m-%d').date(), 
+                        is_sec_manager = True, )
                     ],
         )
         """
