@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_currency import CompaniesFinancialsRetrieve200ResponseCurrency
+from financial_reports_generated_client.models.companies_financials_retrieve200_response_data_quality import CompaniesFinancialsRetrieve200ResponseDataQuality
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_filters import CompaniesFinancialsRetrieve200ResponseFilters
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_history_window import CompaniesFinancialsRetrieve200ResponseHistoryWindow
 from financial_reports_generated_client.models.companies_financials_retrieve200_response_periods_inner import CompaniesFinancialsRetrieve200ResponsePeriodsInner
@@ -44,13 +45,14 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
     filters: CompaniesFinancialsRetrieve200ResponseFilters
     period_count: StrictInt
     trust_grade_withheld: StrictInt = Field(description="Line items of grade `withheld` left out of `periods` (0 with `include_withheld_grades=true`). Withheld values still count as readings when other values are checked against each other.")
+    data_quality: Optional[CompaniesFinancialsRetrieve200ResponseDataQuality] = None
     periods: List[CompaniesFinancialsRetrieve200ResponsePeriodsInner]
     notice: Optional[StrictStr] = None
     history_window: Optional[CompaniesFinancialsRetrieve200ResponseHistoryWindow] = None
     preliminary_results: Optional[List[CompaniesFinancialsRetrieve200ResponsePreliminaryResultsInner]] = Field(default=None, description="Present only with `include=preliminary`. The company's own preliminary results figures, published before the report for the period and expected to differ from it (today: Korean 잠정실적 notices). Never merged into `periods`. One entry per notice and period, corrections included, so the history is point in time: `is_latest` marks the newest notice for its period and basis among those returned.")
     standalone_quarters: Optional[List[CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInner]] = Field(default=None, description="Present only with `include=standalone_quarters`. One three-month period per fiscal quarter (a six-month `H2` for a company that reports half years only), income statement and cash flow, newest first. `reported` values are the company's own three-month figures; `derived` values are differences of its reported year-to-date figures (`formula`, e.g. `H1 - Q1`, and the `source_filing_ids` they rest on); `derived_approx` is EPS as the difference of year-to-date EPS, given only when the weighted share count moved less than 2%. A value that cannot be derived safely is `null` with a `null_reason`. `periods` stays exactly as reported.")
     ratios: Optional[List[CompaniesFinancialsRetrieve200ResponseRatiosInner]] = Field(default=None, description="Present only with `include=ratios`. One entry per served fiscal year (`FY`), newest first, each with the same ratios in a fixed order, computed from the values `periods` serves for that year (fiscal-year-end balances, never averaged; no ratios on share prices). Each ratio lists the served `inputs` it was built from and their `source_filing_ids`. A ratio that cannot be built is `null` with a `null_reason`. Fractions are decimals (0.12 = 12%); `currency` is set only for amounts (net debt, per share, per employee).")
-    __properties: ClassVar[List[str]] = ["company_id", "template", "currency", "reporting_currency", "sources_masked", "filters", "period_count", "trust_grade_withheld", "periods", "notice", "history_window", "preliminary_results", "standalone_quarters", "ratios"]
+    __properties: ClassVar[List[str]] = ["company_id", "template", "currency", "reporting_currency", "sources_masked", "filters", "period_count", "trust_grade_withheld", "data_quality", "periods", "notice", "history_window", "preliminary_results", "standalone_quarters", "ratios"]
 
     @field_validator('template')
     def template_validate_enum(cls, value):
@@ -110,6 +112,9 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of filters
         if self.filters:
             _dict['filters'] = self.filters.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of data_quality
+        if self.data_quality:
+            _dict['data_quality'] = self.data_quality.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in periods (list)
         _items = []
         if self.periods:
@@ -167,6 +172,7 @@ class CompaniesFinancialsRetrieve200Response(BaseModel):
             "filters": CompaniesFinancialsRetrieve200ResponseFilters.from_dict(obj["filters"]) if obj.get("filters") is not None else None,
             "period_count": obj.get("period_count"),
             "trust_grade_withheld": obj.get("trust_grade_withheld"),
+            "data_quality": CompaniesFinancialsRetrieve200ResponseDataQuality.from_dict(obj["data_quality"]) if obj.get("data_quality") is not None else None,
             "periods": [CompaniesFinancialsRetrieve200ResponsePeriodsInner.from_dict(_item) for _item in obj["periods"]] if obj.get("periods") is not None else None,
             "notice": obj.get("notice"),
             "history_window": CompaniesFinancialsRetrieve200ResponseHistoryWindow.from_dict(obj["history_window"]) if obj.get("history_window") is not None else None,

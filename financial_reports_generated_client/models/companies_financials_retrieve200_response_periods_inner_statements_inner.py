@@ -50,11 +50,12 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
     line_items: List[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInner]
     withdrawn_reason: Optional[StrictStr] = Field(default=None, description="Present only with `as_known_at`, and only on a statement (and on its values) that was served for this company at that time and is not served for it today because it was withdrawn: `reattributed`: the statement now belongs to another company record, where it may be served; `purged`: reserved, its filing was removed altogether (not served yet; the filing's type, release time and links would be null unless recorded). Absent everywhere else.")
     is_comparative: StrictBool = Field(description="True when this period was read from the comparative (prior-year) column of a later report, because no report presented it as its own period. A data-quality signal, not provenance, so it is returned even when `sources_masked` is true.")
+    lowest_trust_grade: Optional[StrictStr] = Field(default=None, description="Lowest `trust_grade` among non-null line items served on this statement (worst first: `withheld`, `bronze`, `silver`, `gold`, `platinum`; items whose `value` is `null` solely due to `fx_null_reason` with a non-null `original_value` still count under their reading's grade), or `null` when no line item carries a grade. A data-quality signal, not provenance, so it is returned even when `sources_masked` is true.")
     source_filing: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourceFiling] = None
     sources: Optional[List[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourcesInner]] = Field(default=None, description="Every filing that reported this (period, statement_type), including the candidates selection rejected and any filing whose values filled in the selected statement. Omitted when `sources_masked` is true. The selected filing is always available as `source_filing`.")
     first_reported: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFirstReported] = None
     vintages: Optional[List[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerVintagesInner]] = Field(default=None, description="Present only with `include=vintages` on enterprise plans (even when `sources_masked` is true) and unmasked accounts; omitted on self-serve plans. Every filing's own figures for this period and statement, oldest first: the original report, later reports of the same period (an earnings release, then the annual report; a re-filed report) and stored prior-year columns of later reports (`is_comparative`; annual periods only). For filings read from the filer's XBRL we store the filing's own period, so a later restatement there is mostly not listed. Per-share figures are as reported: `include=split_adjusted` adjusts `periods` only.")
-    __properties: ClassVar[List[str]] = ["statement_type", "statement_type_display", "currency", "original_currency", "fx", "currency_mismatch", "accounting_standard", "accounting_standard_basis", "consolidation_basis", "extraction", "line_items", "withdrawn_reason", "is_comparative", "source_filing", "sources", "first_reported", "vintages"]
+    __properties: ClassVar[List[str]] = ["statement_type", "statement_type_display", "currency", "original_currency", "fx", "currency_mismatch", "accounting_standard", "accounting_standard_basis", "consolidation_basis", "extraction", "line_items", "withdrawn_reason", "is_comparative", "lowest_trust_grade", "source_filing", "sources", "first_reported", "vintages"]
 
     @field_validator('statement_type')
     def statement_type_validate_enum(cls, value):
@@ -203,6 +204,11 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
         if self.consolidation_basis is None and "consolidation_basis" in self.model_fields_set:
             _dict['consolidation_basis'] = None
 
+        # set to None if lowest_trust_grade (nullable) is None
+        # and model_fields_set contains the field
+        if self.lowest_trust_grade is None and "lowest_trust_grade" in self.model_fields_set:
+            _dict['lowest_trust_grade'] = None
+
         # set to None if source_filing (nullable) is None
         # and model_fields_set contains the field
         if self.source_filing is None and "source_filing" in self.model_fields_set:
@@ -238,6 +244,7 @@ class CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInner(BaseMode
             "line_items": [CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInner.from_dict(_item) for _item in obj["line_items"]] if obj.get("line_items") is not None else None,
             "withdrawn_reason": obj.get("withdrawn_reason"),
             "is_comparative": obj.get("is_comparative"),
+            "lowest_trust_grade": obj.get("lowest_trust_grade"),
             "source_filing": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourceFiling.from_dict(obj["source_filing"]) if obj.get("source_filing") is not None else None,
             "sources": [CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerSourcesInner.from_dict(_item) for _item in obj["sources"]] if obj.get("sources") is not None else None,
             "first_reported": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerFirstReported.from_dict(obj["first_reported"]) if obj.get("first_reported") is not None else None,

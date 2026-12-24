@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **filters** | [**CompaniesFinancialsRetrieve200ResponseFilters**](CompaniesFinancialsRetrieve200ResponseFilters.md) |  | 
 **period_count** | **int** |  | 
 **trust_grade_withheld** | **int** | Line items of grade &#x60;withheld&#x60; left out of &#x60;periods&#x60; (0 with &#x60;include_withheld_grades&#x3D;true&#x60;). Withheld values still count as readings when other values are checked against each other. | 
+**data_quality** | [**CompaniesFinancialsRetrieve200ResponseDataQuality**](CompaniesFinancialsRetrieve200ResponseDataQuality.md) |  | [optional] 
 **periods** | [**List[CompaniesFinancialsRetrieve200ResponsePeriodsInner]**](CompaniesFinancialsRetrieve200ResponsePeriodsInner.md) |  | 
 **notice** | **str** |  | [optional] 
 **history_window** | [**CompaniesFinancialsRetrieve200ResponseHistoryWindow**](CompaniesFinancialsRetrieve200ResponseHistoryWindow.md) |  | [optional] 

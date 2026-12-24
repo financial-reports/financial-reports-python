@@ -68,6 +68,17 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                         ], ),
                 period_count = 56,
                 trust_grade_withheld = 56,
+                data_quality = financial_reports_generated_client.models.companies_financials_retrieve_200_response_data_quality.companies_financials_retrieve_200_response_data_quality(
+                    grade_counts = financial_reports_generated_client.models.companies_financials_retrieve_200_response_data_quality_grade_counts.companies_financials_retrieve_200_response_data_quality_grade_counts(
+                        platinum = 56, 
+                        gold = 56, 
+                        silver = 56, 
+                        bronze = 56, 
+                        withheld = 56, 
+                        ungraded = 56, ), 
+                    lowest_grade = '', 
+                    contains_non_xbrl_estimates = True, 
+                    warning = '', ),
                 periods = [
                     financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner.companies_financials_retrieve_200_response_periods_inner(
                         fiscal_year = 56, 
@@ -159,6 +170,7 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                     ], 
                                 withdrawn_reason = 'reattributed', 
                                 is_comparative = True, 
+                                lowest_trust_grade = '', 
                                 source_filing = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_source_filing.companies_financials_retrieve_200_response_periods_inner_statements_inner_source_filing(
                                     id = 56, 
                                     filing_type = '', 
@@ -437,6 +449,7 @@ class TestCompaniesFinancialsRetrieve200Response(unittest.TestCase):
                                     ], 
                                 withdrawn_reason = 'reattributed', 
                                 is_comparative = True, 
+                                lowest_trust_grade = '', 
                                 source_filing = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_source_filing.companies_financials_retrieve_200_response_periods_inner_statements_inner_source_filing(
                                     id = 56, 
                                     filing_type = '', 

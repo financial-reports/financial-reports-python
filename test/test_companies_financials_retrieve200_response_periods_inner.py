@@ -136,6 +136,7 @@ class TestCompaniesFinancialsRetrieve200ResponsePeriodsInner(unittest.TestCase):
                             ], 
                         withdrawn_reason = 'reattributed', 
                         is_comparative = True, 
+                        lowest_trust_grade = '', 
                         source_filing = financial_reports_generated_client.models.companies_financials_retrieve_200_response_periods_inner_statements_inner_source_filing.companies_financials_retrieve_200_response_periods_inner_statements_inner_source_filing(
                             id = 56, 
                             filing_type = '', 
