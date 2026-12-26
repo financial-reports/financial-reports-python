@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **formula** | **str** |  | [optional] 
 **source_filing_ids** | **List[int]** |  | 
 **null_reason** | **str** |  | 
+**basis_detail** | **str** | Only for a proven consolidation scope mismatch. | [optional] 
 **split_adjusted** | [**CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted**](CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted.md) |  | [optional] 
 **original_value** | **decimal.Decimal** |  | [optional] 
 **original_currency** | **str** |  | [optional] 

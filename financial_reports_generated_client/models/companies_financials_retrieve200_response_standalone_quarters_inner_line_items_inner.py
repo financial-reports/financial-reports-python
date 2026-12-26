@@ -38,11 +38,12 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerLineItemsInne
     formula: Optional[StrictStr] = None
     source_filing_ids: List[StrictInt]
     null_reason: Optional[StrictStr]
+    basis_detail: Optional[StrictStr] = Field(default=None, description="Only for a proven consolidation scope mismatch.")
     split_adjusted: Optional[CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted] = None
     original_value: Optional[StrictStr] = None
     original_currency: Optional[StrictStr] = None
     fx_null_reason: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["code", "name", "statement_type", "value", "currency", "basis", "formula", "source_filing_ids", "null_reason", "split_adjusted", "original_value", "original_currency", "fx_null_reason"]
+    __properties: ClassVar[List[str]] = ["code", "name", "statement_type", "value", "currency", "basis", "formula", "source_filing_ids", "null_reason", "basis_detail", "split_adjusted", "original_value", "original_currency", "fx_null_reason"]
 
     @field_validator('statement_type')
     def statement_type_validate_enum(cls, value):
@@ -184,6 +185,7 @@ class CompaniesFinancialsRetrieve200ResponseStandaloneQuartersInnerLineItemsInne
             "formula": obj.get("formula"),
             "source_filing_ids": obj.get("source_filing_ids"),
             "null_reason": obj.get("null_reason"),
+            "basis_detail": obj.get("basis_detail"),
             "split_adjusted": CompaniesFinancialsRetrieve200ResponsePeriodsInnerStatementsInnerLineItemsInnerSplitAdjusted.from_dict(obj["split_adjusted"]) if obj.get("split_adjusted") is not None else None,
             "original_value": obj.get("original_value"),
             "original_currency": obj.get("original_currency"),
