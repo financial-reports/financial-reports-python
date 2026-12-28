@@ -19,8 +19,9 @@ import re  # noqa: F401
 import json
 
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from financial_reports_generated_client.models.companies_segments_retrieve200_response_segments_inner_values_inner_source_filing import CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInnerSourceFiling
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,7 +40,36 @@ class CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner(BaseModel):
     concept: StrictStr = Field(description="The XBRL concept the filer tagged the figure with.")
     member: StrictStr = Field(description="The XBRL axis member the filer tagged the figure with.")
     source_filing: CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInnerSourceFiling
-    __properties: ClassVar[List[str]] = ["metric", "period", "period_start", "period_end", "value", "currency", "concept", "member", "source_filing"]
+    metric_namespace: Optional[StrictStr] = None
+    temporal_basis: Optional[StrictStr] = None
+    accounting_perimeter: Optional[StrictStr] = None
+    revision_status: Optional[StrictStr] = None
+    canonical_metric_id: Optional[StrictStr] = None
+    canonical_unit: Optional[StrictStr] = None
+    as_reported_label: Optional[StrictStr] = None
+    entity_label: Optional[StrictStr] = None
+    entity_key: Optional[StrictStr] = None
+    entity_level: Optional[StrictStr] = None
+    entity_path: Optional[Dict[str, Optional[StrictStr]]] = None
+    geo_scope: Optional[StrictStr] = None
+    geo_label: Optional[StrictStr] = None
+    basis_attributes: Optional[Dict[str, StrictStr]] = None
+    basis_qualifiers: Optional[Dict[str, StrictStr]] = None
+    locator: Optional[Dict[str, Any]] = None
+    locator_uid: Optional[StrictStr] = None
+    page_number: Optional[Annotated[int, Field(strict=True, ge=1)]] = None
+    source_document_path: Optional[StrictStr] = None
+    source_channel: Optional[StrictStr] = None
+    entity_label_source: Optional[StrictStr] = None
+    geo_label_source: Optional[StrictStr] = None
+    metric_label_source: Optional[StrictStr] = None
+    raw_value_text: Optional[StrictStr] = None
+    comparability_tier: Optional[StrictStr] = None
+    prior_filing_id: Optional[StrictInt] = None
+    original_filing_id: Optional[StrictInt] = None
+    prior_canonical_value: Optional[StrictStr] = None
+    original_canonical_value: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["metric", "period", "period_start", "period_end", "value", "currency", "concept", "member", "source_filing", "metric_namespace", "temporal_basis", "accounting_perimeter", "revision_status", "canonical_metric_id", "canonical_unit", "as_reported_label", "entity_label", "entity_key", "entity_level", "entity_path", "geo_scope", "geo_label", "basis_attributes", "basis_qualifiers", "locator", "locator_uid", "page_number", "source_document_path", "source_channel", "entity_label_source", "geo_label_source", "metric_label_source", "raw_value_text", "comparability_tier", "prior_filing_id", "original_filing_id", "prior_canonical_value", "original_canonical_value"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +123,51 @@ class CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner(BaseModel):
         if self.period_start is None and "period_start" in self.model_fields_set:
             _dict['period_start'] = None
 
+        # set to None if revision_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.revision_status is None and "revision_status" in self.model_fields_set:
+            _dict['revision_status'] = None
+
+        # set to None if entity_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.entity_label is None and "entity_label" in self.model_fields_set:
+            _dict['entity_label'] = None
+
+        # set to None if geo_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.geo_label is None and "geo_label" in self.model_fields_set:
+            _dict['geo_label'] = None
+
+        # set to None if page_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.page_number is None and "page_number" in self.model_fields_set:
+            _dict['page_number'] = None
+
+        # set to None if source_document_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.source_document_path is None and "source_document_path" in self.model_fields_set:
+            _dict['source_document_path'] = None
+
+        # set to None if prior_filing_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.prior_filing_id is None and "prior_filing_id" in self.model_fields_set:
+            _dict['prior_filing_id'] = None
+
+        # set to None if original_filing_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_filing_id is None and "original_filing_id" in self.model_fields_set:
+            _dict['original_filing_id'] = None
+
+        # set to None if prior_canonical_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.prior_canonical_value is None and "prior_canonical_value" in self.model_fields_set:
+            _dict['prior_canonical_value'] = None
+
+        # set to None if original_canonical_value (nullable) is None
+        # and model_fields_set contains the field
+        if self.original_canonical_value is None and "original_canonical_value" in self.model_fields_set:
+            _dict['original_canonical_value'] = None
+
         return _dict
 
     @classmethod
@@ -113,7 +188,36 @@ class CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner(BaseModel):
             "currency": obj.get("currency"),
             "concept": obj.get("concept"),
             "member": obj.get("member"),
-            "source_filing": CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInnerSourceFiling.from_dict(obj["source_filing"]) if obj.get("source_filing") is not None else None
+            "source_filing": CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInnerSourceFiling.from_dict(obj["source_filing"]) if obj.get("source_filing") is not None else None,
+            "metric_namespace": obj.get("metric_namespace"),
+            "temporal_basis": obj.get("temporal_basis"),
+            "accounting_perimeter": obj.get("accounting_perimeter"),
+            "revision_status": obj.get("revision_status"),
+            "canonical_metric_id": obj.get("canonical_metric_id"),
+            "canonical_unit": obj.get("canonical_unit"),
+            "as_reported_label": obj.get("as_reported_label"),
+            "entity_label": obj.get("entity_label"),
+            "entity_key": obj.get("entity_key"),
+            "entity_level": obj.get("entity_level"),
+            "entity_path": obj.get("entity_path"),
+            "geo_scope": obj.get("geo_scope"),
+            "geo_label": obj.get("geo_label"),
+            "basis_attributes": obj.get("basis_attributes"),
+            "basis_qualifiers": obj.get("basis_qualifiers"),
+            "locator": obj.get("locator"),
+            "locator_uid": obj.get("locator_uid"),
+            "page_number": obj.get("page_number"),
+            "source_document_path": obj.get("source_document_path"),
+            "source_channel": obj.get("source_channel"),
+            "entity_label_source": obj.get("entity_label_source"),
+            "geo_label_source": obj.get("geo_label_source"),
+            "metric_label_source": obj.get("metric_label_source"),
+            "raw_value_text": obj.get("raw_value_text"),
+            "comparability_tier": obj.get("comparability_tier"),
+            "prior_filing_id": obj.get("prior_filing_id"),
+            "original_filing_id": obj.get("original_filing_id"),
+            "prior_canonical_value": obj.get("prior_canonical_value"),
+            "original_canonical_value": obj.get("original_canonical_value")
         })
         return _obj
 

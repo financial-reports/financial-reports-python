@@ -31,8 +31,10 @@ class CompaniesSegmentsRetrieve200ResponseFilters(BaseModel):
     axis: Optional[StrictStr] = None
     metric: Optional[StrictStr] = None
     period: Optional[StrictStr] = None
+    include: Optional[StrictStr] = None
+    as_of: Optional[StrictStr] = None
     include_predecessors: Optional[StrictBool] = Field(default=None, description="Present, `true`, when asked for.")
-    __properties: ClassVar[List[str]] = ["axis", "metric", "period", "include_predecessors"]
+    __properties: ClassVar[List[str]] = ["axis", "metric", "period", "include", "as_of", "include_predecessors"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,6 +105,8 @@ class CompaniesSegmentsRetrieve200ResponseFilters(BaseModel):
             "axis": obj.get("axis"),
             "metric": obj.get("metric"),
             "period": obj.get("period"),
+            "include": obj.get("include"),
+            "as_of": obj.get("as_of"),
             "include_predecessors": obj.get("include_predecessors")
         })
         return _obj

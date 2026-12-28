@@ -41,11 +41,20 @@ class TestCompaniesSegmentsRetrieve200Response(unittest.TestCase):
                     axis = '', 
                     metric = '', 
                     period = '', 
+                    include = '', 
+                    as_of = '', 
                     include_predecessors = True, ),
                 segments = [
                     financial_reports_generated_client.models.companies_segments_retrieve_200_response_segments_inner.companies_segments_retrieve_200_response_segments_inner(
                         axis = '', 
                         name = '', 
+                        entity_level = '', 
+                        entity_path = {
+                            'key' : ''
+                            }, 
+                        entity_key = '', 
+                        geo_scope = '', 
+                        geo_label = '', 
                         values = [
                             financial_reports_generated_client.models.companies_segments_retrieve_200_response_segments_inner_values_inner.companies_segments_retrieve_200_response_segments_inner_values_inner(
                                 metric = '', 
@@ -61,7 +70,41 @@ class TestCompaniesSegmentsRetrieve200Response(unittest.TestCase):
                                     filing_type = '', 
                                     release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                                     document_url = '', 
-                                    viewer_url = '', ), )
+                                    viewer_url = '', ), 
+                                metric_namespace = '', 
+                                temporal_basis = '', 
+                                accounting_perimeter = '', 
+                                revision_status = '', 
+                                canonical_metric_id = '', 
+                                canonical_unit = '', 
+                                as_reported_label = '', 
+                                entity_label = '', 
+                                entity_key = '', 
+                                entity_level = '', 
+                                geo_scope = '', 
+                                geo_label = '', 
+                                basis_attributes = {
+                                    'key' : ''
+                                    }, 
+                                basis_qualifiers = {
+                                    'key' : ''
+                                    }, 
+                                locator = {
+                                    'key' : null
+                                    }, 
+                                locator_uid = '', 
+                                page_number = 1, 
+                                source_document_path = '', 
+                                source_channel = '', 
+                                entity_label_source = '', 
+                                geo_label_source = '', 
+                                metric_label_source = '', 
+                                raw_value_text = '', 
+                                comparability_tier = '', 
+                                prior_filing_id = 56, 
+                                original_filing_id = 56, 
+                                prior_canonical_value = '', 
+                                original_canonical_value = '', )
                             ], )
                     ],
                 history_window = financial_reports_generated_client.models.companies_financials_retrieve_200_response_history_window.companies_financials_retrieve_200_response_history_window(
@@ -78,11 +121,20 @@ class TestCompaniesSegmentsRetrieve200Response(unittest.TestCase):
                     axis = '', 
                     metric = '', 
                     period = '', 
+                    include = '', 
+                    as_of = '', 
                     include_predecessors = True, ),
                 segments = [
                     financial_reports_generated_client.models.companies_segments_retrieve_200_response_segments_inner.companies_segments_retrieve_200_response_segments_inner(
                         axis = '', 
                         name = '', 
+                        entity_level = '', 
+                        entity_path = {
+                            'key' : ''
+                            }, 
+                        entity_key = '', 
+                        geo_scope = '', 
+                        geo_label = '', 
                         values = [
                             financial_reports_generated_client.models.companies_segments_retrieve_200_response_segments_inner_values_inner.companies_segments_retrieve_200_response_segments_inner_values_inner(
                                 metric = '', 
@@ -98,7 +150,41 @@ class TestCompaniesSegmentsRetrieve200Response(unittest.TestCase):
                                     filing_type = '', 
                                     release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                                     document_url = '', 
-                                    viewer_url = '', ), )
+                                    viewer_url = '', ), 
+                                metric_namespace = '', 
+                                temporal_basis = '', 
+                                accounting_perimeter = '', 
+                                revision_status = '', 
+                                canonical_metric_id = '', 
+                                canonical_unit = '', 
+                                as_reported_label = '', 
+                                entity_label = '', 
+                                entity_key = '', 
+                                entity_level = '', 
+                                geo_scope = '', 
+                                geo_label = '', 
+                                basis_attributes = {
+                                    'key' : ''
+                                    }, 
+                                basis_qualifiers = {
+                                    'key' : ''
+                                    }, 
+                                locator = {
+                                    'key' : null
+                                    }, 
+                                locator_uid = '', 
+                                page_number = 1, 
+                                source_document_path = '', 
+                                source_channel = '', 
+                                entity_label_source = '', 
+                                geo_label_source = '', 
+                                metric_label_source = '', 
+                                raw_value_text = '', 
+                                comparability_tier = '', 
+                                prior_filing_id = 56, 
+                                original_filing_id = 56, 
+                                prior_canonical_value = '', 
+                                original_canonical_value = '', )
                             ], )
                     ],
         )

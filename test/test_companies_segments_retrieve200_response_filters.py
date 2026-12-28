@@ -39,6 +39,8 @@ class TestCompaniesSegmentsRetrieve200ResponseFilters(unittest.TestCase):
                 axis = '',
                 metric = '',
                 period = '',
+                include = '',
+                as_of = '',
                 include_predecessors = True
             )
         else:

@@ -75,6 +75,9 @@ class TestFilingsStatementsRetrieve200Response(unittest.TestCase):
                                 label_doc_lang = '', 
                                 label_doc_lang_source = '', 
                                 concept = '', 
+                                dims = {
+                                    'key' : ''
+                                    }, 
                                 kind = '', 
                                 unit = '', 
                                 values = [
@@ -148,6 +151,9 @@ class TestFilingsStatementsRetrieve200Response(unittest.TestCase):
                                 label_doc_lang = '', 
                                 label_doc_lang_source = '', 
                                 concept = '', 
+                                dims = {
+                                    'key' : ''
+                                    }, 
                                 kind = '', 
                                 unit = '', 
                                 values = [

@@ -969,7 +969,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companies_segments_retrieve**
-> CompaniesSegmentsRetrieve200Response companies_segments_retrieve(id, axis=axis, include_predecessors=include_predecessors, metric=metric, period=period)
+> CompaniesSegmentsRetrieve200Response companies_segments_retrieve(id, as_of=as_of, axis=axis, include=include, include_predecessors=include_predecessors, metric=metric, period=period)
 
 Retrieve Company Segments
 
@@ -982,7 +982,11 @@ Returns a company's business-segment and geographic figures: revenue, operating 
 
 **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.
 
-**One filing per period and metric.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by product or another dimension.
+Check `basis_attributes.revenue_recognition_basis`. Segment sales on a `total_incl_intersegment` basis may exceed consolidated revenue. `net_external` covers external customers, and `as_reported_unqualified` leaves that distinction open. A signed reconciliation alone does not establish a specific basis. See `locator.elimination_member`.
+
+**Default selection.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by another dimension unless independently confirmed as a segment total.
+
+**History.** `include=vintages` keeps each filing separately, earliest release first within a period and metric. `revision_status` distinguishes originals, first-seen comparatives, repeats, rounded repeats and changes (`restated_or_recast`, which does not establish a formal restatement). First sightings with unknown primary status return null. Labels may be grouped across a rename. Revision links require the same disclosed entity key. Each record keeps its own path, label and XBRL locator. Page numbers start at one and are null when unavailable.
 
 **Values** are exact decimal strings: parse them with a decimal type.
 
@@ -1024,14 +1028,16 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     # Create an instance of the API class
     api_instance = financial_reports_generated_client.CompaniesApi(api_client)
     id = 56 # int | A unique integer value identifying this company.
+    as_of = 'as_of_example' # str | Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset. (optional)
     axis = 'axis_example' # str | Only business segments or only geographic areas. (optional)
+    include = 'include_example' # str | Keep each disclosure of a period with its revision status. (optional)
     include_predecessors = True # bool | Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out. (optional)
     metric = 'metric_example' # str | Only this metric. (optional)
     period = 'period_example' # str | Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out. (optional)
 
     try:
         # Retrieve Company Segments
-        api_response = await api_instance.companies_segments_retrieve(id, axis=axis, include_predecessors=include_predecessors, metric=metric, period=period)
+        api_response = await api_instance.companies_segments_retrieve(id, as_of=as_of, axis=axis, include=include, include_predecessors=include_predecessors, metric=metric, period=period)
         print("The response of CompaniesApi->companies_segments_retrieve:\n")
         pprint(api_response)
     except Exception as e:
@@ -1046,7 +1052,9 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| A unique integer value identifying this company. | 
+ **as_of** | **str**| Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset. | [optional] 
  **axis** | **str**| Only business segments or only geographic areas. | [optional] 
+ **include** | **str**| Keep each disclosure of a period with its revision status. | [optional] 
  **include_predecessors** | **bool**| Also serve segments from reorganisation or redomicile predecessors (&#x60;predecessors&#x60; of kind &#x60;reorganization&#x60; or &#x60;other&#x60; on &#x60;GET /companies/{id}/&#x60;), from filings released up to and including each link&#39;s effective date (UTC).  Follows the predecessor chain back as &#x60;GET /filings/?include_predecessors&#x3D;true&#x60; does. The latest filing reporting a period and metric wins it, whichever company filed it (&#x60;source_filing&#x60; names it). Predecessors your plan cannot see are left out. | [optional] 
  **metric** | **str**| Only this metric. | [optional] 
  **period** | **str**| Only periods of this length (&#x60;FY&#x60;, &#x60;9M&#x60;, &#x60;H&#x60;, &#x60;Q&#x60;). A balance (assets) has no length, so this leaves balances out. | [optional] 

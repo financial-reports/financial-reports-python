@@ -3354,7 +3354,9 @@ class CompaniesApi:
     async def companies_segments_retrieve(
         self,
         id: Annotated[StrictInt, Field(description="A unique integer value identifying this company.")],
+        as_of: Annotated[Optional[StrictStr], Field(description="Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.")] = None,
         axis: Annotated[Optional[StrictStr], Field(description="Only business segments or only geographic areas.")] = None,
+        include: Annotated[Optional[StrictStr], Field(description="Keep each disclosure of a period with its revision status.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
         metric: Annotated[Optional[StrictStr], Field(description="Only this metric.")] = None,
         period: Annotated[Optional[StrictStr], Field(description="Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out.")] = None,
@@ -3373,12 +3375,16 @@ class CompaniesApi:
     ) -> CompaniesSegmentsRetrieve200Response:
         """Retrieve Company Segments
 
-        **Cost:** 40 credits per request.  --- **Experimental:** the response may change without an API version bump.  Returns a company's business-segment and geographic figures: revenue, operating profit and assets per segment and period, as the company tagged them in its XBRL filings. Available where companies tag their segment note in XBRL: US, Japan, Korea, Chile and India, and the few European companies that tag theirs.  **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.  **One filing per period and metric.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by product or another dimension.  **Values** are exact decimal strings: parse them with a decimal type.
+        **Cost:** 40 credits per request.  --- **Experimental:** the response may change without an API version bump.  Returns a company's business-segment and geographic figures: revenue, operating profit and assets per segment and period, as the company tagged them in its XBRL filings. Available where companies tag their segment note in XBRL: US, Japan, Korea, Chile and India, and the few European companies that tag theirs.  **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.  Check `basis_attributes.revenue_recognition_basis`. Segment sales on a `total_incl_intersegment` basis may exceed consolidated revenue. `net_external` covers external customers, and `as_reported_unqualified` leaves that distinction open. A signed reconciliation alone does not establish a specific basis. See `locator.elimination_member`.  **Default selection.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by another dimension unless independently confirmed as a segment total.  **History.** `include=vintages` keeps each filing separately, earliest release first within a period and metric. `revision_status` distinguishes originals, first-seen comparatives, repeats, rounded repeats and changes (`restated_or_recast`, which does not establish a formal restatement). First sightings with unknown primary status return null. Labels may be grouped across a rename. Revision links require the same disclosed entity key. Each record keeps its own path, label and XBRL locator. Page numbers start at one and are null when unavailable.  **Values** are exact decimal strings: parse them with a decimal type.
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
+        :param as_of: Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.
+        :type as_of: str
         :param axis: Only business segments or only geographic areas.
         :type axis: str
+        :param include: Keep each disclosure of a period with its revision status.
+        :type include: str
         :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
         :type include_predecessors: bool
         :param metric: Only this metric.
@@ -3409,7 +3415,9 @@ class CompaniesApi:
 
         _param = self._companies_segments_retrieve_serialize(
             id=id,
+            as_of=as_of,
             axis=axis,
+            include=include,
             include_predecessors=include_predecessors,
             metric=metric,
             period=period,
@@ -3441,7 +3449,9 @@ class CompaniesApi:
     async def companies_segments_retrieve_with_http_info(
         self,
         id: Annotated[StrictInt, Field(description="A unique integer value identifying this company.")],
+        as_of: Annotated[Optional[StrictStr], Field(description="Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.")] = None,
         axis: Annotated[Optional[StrictStr], Field(description="Only business segments or only geographic areas.")] = None,
+        include: Annotated[Optional[StrictStr], Field(description="Keep each disclosure of a period with its revision status.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
         metric: Annotated[Optional[StrictStr], Field(description="Only this metric.")] = None,
         period: Annotated[Optional[StrictStr], Field(description="Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out.")] = None,
@@ -3460,12 +3470,16 @@ class CompaniesApi:
     ) -> ApiResponse[CompaniesSegmentsRetrieve200Response]:
         """Retrieve Company Segments
 
-        **Cost:** 40 credits per request.  --- **Experimental:** the response may change without an API version bump.  Returns a company's business-segment and geographic figures: revenue, operating profit and assets per segment and period, as the company tagged them in its XBRL filings. Available where companies tag their segment note in XBRL: US, Japan, Korea, Chile and India, and the few European companies that tag theirs.  **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.  **One filing per period and metric.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by product or another dimension.  **Values** are exact decimal strings: parse them with a decimal type.
+        **Cost:** 40 credits per request.  --- **Experimental:** the response may change without an API version bump.  Returns a company's business-segment and geographic figures: revenue, operating profit and assets per segment and period, as the company tagged them in its XBRL filings. Available where companies tag their segment note in XBRL: US, Japan, Korea, Chile and India, and the few European companies that tag theirs.  **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.  Check `basis_attributes.revenue_recognition_basis`. Segment sales on a `total_incl_intersegment` basis may exceed consolidated revenue. `net_external` covers external customers, and `as_reported_unqualified` leaves that distinction open. A signed reconciliation alone does not establish a specific basis. See `locator.elimination_member`.  **Default selection.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by another dimension unless independently confirmed as a segment total.  **History.** `include=vintages` keeps each filing separately, earliest release first within a period and metric. `revision_status` distinguishes originals, first-seen comparatives, repeats, rounded repeats and changes (`restated_or_recast`, which does not establish a formal restatement). First sightings with unknown primary status return null. Labels may be grouped across a rename. Revision links require the same disclosed entity key. Each record keeps its own path, label and XBRL locator. Page numbers start at one and are null when unavailable.  **Values** are exact decimal strings: parse them with a decimal type.
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
+        :param as_of: Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.
+        :type as_of: str
         :param axis: Only business segments or only geographic areas.
         :type axis: str
+        :param include: Keep each disclosure of a period with its revision status.
+        :type include: str
         :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
         :type include_predecessors: bool
         :param metric: Only this metric.
@@ -3496,7 +3510,9 @@ class CompaniesApi:
 
         _param = self._companies_segments_retrieve_serialize(
             id=id,
+            as_of=as_of,
             axis=axis,
+            include=include,
             include_predecessors=include_predecessors,
             metric=metric,
             period=period,
@@ -3528,7 +3544,9 @@ class CompaniesApi:
     async def companies_segments_retrieve_without_preload_content(
         self,
         id: Annotated[StrictInt, Field(description="A unique integer value identifying this company.")],
+        as_of: Annotated[Optional[StrictStr], Field(description="Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.")] = None,
         axis: Annotated[Optional[StrictStr], Field(description="Only business segments or only geographic areas.")] = None,
+        include: Annotated[Optional[StrictStr], Field(description="Keep each disclosure of a period with its revision status.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
         metric: Annotated[Optional[StrictStr], Field(description="Only this metric.")] = None,
         period: Annotated[Optional[StrictStr], Field(description="Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out.")] = None,
@@ -3547,12 +3565,16 @@ class CompaniesApi:
     ) -> RESTResponseType:
         """Retrieve Company Segments
 
-        **Cost:** 40 credits per request.  --- **Experimental:** the response may change without an API version bump.  Returns a company's business-segment and geographic figures: revenue, operating profit and assets per segment and period, as the company tagged them in its XBRL filings. Available where companies tag their segment note in XBRL: US, Japan, Korea, Chile and India, and the few European companies that tag theirs.  **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.  **One filing per period and metric.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by product or another dimension.  **Values** are exact decimal strings: parse them with a decimal type.
+        **Cost:** 40 credits per request.  --- **Experimental:** the response may change without an API version bump.  Returns a company's business-segment and geographic figures: revenue, operating profit and assets per segment and period, as the company tagged them in its XBRL filings. Available where companies tag their segment note in XBRL: US, Japan, Korea, Chile and India, and the few European companies that tag theirs.  **As reported.** Names, segment definitions and currencies are the company's own; nothing is mapped to a standard taxonomy or converted. `operating_profit` is the company's segment profit measure, which may differ from its consolidated operating income. Revenue is the measure the company tags for most of its segments, external-customer revenue where it tags that, otherwise segment revenue as it totals it. Geographic areas may overlap (a region and a country within it). `concept` and `member` say which tag each figure came from.  Check `basis_attributes.revenue_recognition_basis`. Segment sales on a `total_incl_intersegment` basis may exceed consolidated revenue. `net_external` covers external customers, and `as_reported_unqualified` leaves that distinction open. A signed reconciliation alone does not establish a specific basis. See `locator.elimination_member`.  **Default selection.** When several filings report the same metric for the same period, every segment's figure for it comes from the latest of them, so a restated or recast period replaces the original for that metric. Each value names its `source_filing`. Totals, eliminations and reconciling items are left out, and so are figures that also cut a segment by another dimension unless independently confirmed as a segment total.  **History.** `include=vintages` keeps each filing separately, earliest release first within a period and metric. `revision_status` distinguishes originals, first-seen comparatives, repeats, rounded repeats and changes (`restated_or_recast`, which does not establish a formal restatement). First sightings with unknown primary status return null. Labels may be grouped across a rename. Revision links require the same disclosed entity key. Each record keeps its own path, label and XBRL locator. Page numbers start at one and are null when unavailable.  **Values** are exact decimal strings: parse them with a decimal type.
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
+        :param as_of: Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.
+        :type as_of: str
         :param axis: Only business segments or only geographic areas.
         :type axis: str
+        :param include: Keep each disclosure of a period with its revision status.
+        :type include: str
         :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
         :type include_predecessors: bool
         :param metric: Only this metric.
@@ -3583,7 +3605,9 @@ class CompaniesApi:
 
         _param = self._companies_segments_retrieve_serialize(
             id=id,
+            as_of=as_of,
             axis=axis,
+            include=include,
             include_predecessors=include_predecessors,
             metric=metric,
             period=period,
@@ -3610,7 +3634,9 @@ class CompaniesApi:
     def _companies_segments_retrieve_serialize(
         self,
         id,
+        as_of,
         axis,
+        include,
         include_predecessors,
         metric,
         period,
@@ -3638,9 +3664,17 @@ class CompaniesApi:
         if id is not None:
             _path_params['id'] = id
         # process the query parameters
+        if as_of is not None:
+            
+            _query_params.append(('as_of', as_of))
+            
         if axis is not None:
             
             _query_params.append(('axis', axis))
+            
+        if include is not None:
+            
+            _query_params.append(('include', include))
             
         if include_predecessors is not None:
             

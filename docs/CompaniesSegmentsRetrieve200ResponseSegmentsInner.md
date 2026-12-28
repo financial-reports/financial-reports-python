@@ -7,6 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **axis** | **str** |  | 
 **name** | **str** |  | 
+**entity_level** | **str** |  | [optional] 
+**entity_path** | **Dict[str, Optional[str]]** |  | [optional] 
+**entity_key** | **str** |  | [optional] 
+**geo_scope** | **str** |  | [optional] 
+**geo_label** | **str** |  | [optional] 
 **values** | [**List[CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner]**](CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner.md) |  | 
 
 ## Example

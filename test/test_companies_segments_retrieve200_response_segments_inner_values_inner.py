@@ -49,7 +49,44 @@ class TestCompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner(unittest.
                     filing_type = '', 
                     release_datetime = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
                     document_url = '', 
-                    viewer_url = '', )
+                    viewer_url = '', ),
+                metric_namespace = '',
+                temporal_basis = '',
+                accounting_perimeter = '',
+                revision_status = '',
+                canonical_metric_id = '',
+                canonical_unit = '',
+                as_reported_label = '',
+                entity_label = '',
+                entity_key = '',
+                entity_level = '',
+                entity_path = {
+                    'key' : ''
+                    },
+                geo_scope = '',
+                geo_label = '',
+                basis_attributes = {
+                    'key' : ''
+                    },
+                basis_qualifiers = {
+                    'key' : ''
+                    },
+                locator = {
+                    'key' : null
+                    },
+                locator_uid = '',
+                page_number = 1,
+                source_document_path = '',
+                source_channel = '',
+                entity_label_source = '',
+                geo_label_source = '',
+                metric_label_source = '',
+                raw_value_text = '',
+                comparability_tier = '',
+                prior_filing_id = 56,
+                original_filing_id = 56,
+                prior_canonical_value = '',
+                original_canonical_value = ''
             )
         else:
             return CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner(

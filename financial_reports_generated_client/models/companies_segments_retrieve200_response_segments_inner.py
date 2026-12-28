@@ -19,7 +19,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from financial_reports_generated_client.models.companies_segments_retrieve200_response_segments_inner_values_inner import CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,8 +31,13 @@ class CompaniesSegmentsRetrieve200ResponseSegmentsInner(BaseModel):
     """ # noqa: E501
     axis: StrictStr
     name: StrictStr
+    entity_level: Optional[StrictStr] = None
+    entity_path: Optional[Dict[str, Optional[StrictStr]]] = None
+    entity_key: Optional[StrictStr] = None
+    geo_scope: Optional[StrictStr] = None
+    geo_label: Optional[StrictStr] = None
     values: List[CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner]
-    __properties: ClassVar[List[str]] = ["axis", "name", "values"]
+    __properties: ClassVar[List[str]] = ["axis", "name", "entity_level", "entity_path", "entity_key", "geo_scope", "geo_label", "values"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +84,11 @@ class CompaniesSegmentsRetrieve200ResponseSegmentsInner(BaseModel):
             for _item_values in self.values:
                 _items.append(_item_values.to_dict() if _item_values is not None else None)
             _dict['values'] = _items
+        # set to None if geo_label (nullable) is None
+        # and model_fields_set contains the field
+        if self.geo_label is None and "geo_label" in self.model_fields_set:
+            _dict['geo_label'] = None
+
         return _dict
 
     @classmethod
@@ -93,6 +103,11 @@ class CompaniesSegmentsRetrieve200ResponseSegmentsInner(BaseModel):
         _obj = cls.model_validate({
             "axis": obj.get("axis"),
             "name": obj.get("name"),
+            "entity_level": obj.get("entity_level"),
+            "entity_path": obj.get("entity_path"),
+            "entity_key": obj.get("entity_key"),
+            "geo_scope": obj.get("geo_scope"),
+            "geo_label": obj.get("geo_label"),
             "values": [CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInner.from_dict(_item) for _item in obj["values"]] if obj.get("values") is not None else None
         })
         return _obj

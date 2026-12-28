@@ -14,6 +14,35 @@ Name | Type | Description | Notes
 **concept** | **str** | The XBRL concept the filer tagged the figure with. | 
 **member** | **str** | The XBRL axis member the filer tagged the figure with. | 
 **source_filing** | [**CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInnerSourceFiling**](CompaniesSegmentsRetrieve200ResponseSegmentsInnerValuesInnerSourceFiling.md) |  | 
+**metric_namespace** | **str** |  | [optional] 
+**temporal_basis** | **str** |  | [optional] 
+**accounting_perimeter** | **str** |  | [optional] 
+**revision_status** | **str** |  | [optional] 
+**canonical_metric_id** | **str** |  | [optional] 
+**canonical_unit** | **str** |  | [optional] 
+**as_reported_label** | **str** |  | [optional] 
+**entity_label** | **str** |  | [optional] 
+**entity_key** | **str** |  | [optional] 
+**entity_level** | **str** |  | [optional] 
+**entity_path** | **Dict[str, Optional[str]]** |  | [optional] 
+**geo_scope** | **str** |  | [optional] 
+**geo_label** | **str** |  | [optional] 
+**basis_attributes** | **Dict[str, str]** |  | [optional] 
+**basis_qualifiers** | **Dict[str, str]** |  | [optional] 
+**locator** | **Dict[str, Optional[object]]** |  | [optional] 
+**locator_uid** | **str** |  | [optional] 
+**page_number** | **int** |  | [optional] 
+**source_document_path** | **str** |  | [optional] 
+**source_channel** | **str** |  | [optional] 
+**entity_label_source** | **str** |  | [optional] 
+**geo_label_source** | **str** |  | [optional] 
+**metric_label_source** | **str** |  | [optional] 
+**raw_value_text** | **str** |  | [optional] 
+**comparability_tier** | **str** |  | [optional] 
+**prior_filing_id** | **int** |  | [optional] 
+**original_filing_id** | **int** |  | [optional] 
+**prior_canonical_value** | **str** |  | [optional] 
+**original_canonical_value** | **str** |  | [optional] 
 
 ## Example
 
