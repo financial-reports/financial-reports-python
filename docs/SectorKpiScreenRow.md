@@ -26,6 +26,8 @@ Name | Type | Description | Notes
 **trust_tier** | **str** | Assigned quality tier: platinum (passed checks and at least one cross-metric invariant) or gold (passed all deterministic checks). Withheld values are never served. | [readonly] 
 **invariant_status** | **str** | Cross-metric invariant evaluation outcome: pass, warn, fail, or na. | [readonly] 
 **verbatim_quote** | **str** | Verbatim quote from the filing markdown supporting this value. | [readonly] 
+**as_reported_label** | **str** | Exact metric label printed in the source filing when captured by v2 provenance. | [readonly] 
+**basis_provenance** | **Dict[str, object]** | Structured label and basis provenance captured for this observation when available. | [readonly] 
 **page_number** | **int** | 1-based source document page number when available. | [readonly] 
 **line_number** | **int** | 1-based line number in processed filing markdown. | [readonly] 
 **sub_profile** | **str** | Intra-class sub-profile resolved for the extraction run. | [readonly] 
