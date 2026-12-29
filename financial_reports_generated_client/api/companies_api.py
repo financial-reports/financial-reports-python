@@ -3357,7 +3357,7 @@ class CompaniesApi:
         as_of: Annotated[Optional[StrictStr], Field(description="Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.")] = None,
         axis: Annotated[Optional[StrictStr], Field(description="Only business segments or only geographic areas.")] = None,
         include: Annotated[Optional[StrictStr], Field(description="Keep each disclosure of a period with its revision status.")] = None,
-        include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
+        include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC). With `as_of`, links effective after the cutoff's UTC day are excluded.  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
         metric: Annotated[Optional[StrictStr], Field(description="Only this metric.")] = None,
         period: Annotated[Optional[StrictStr], Field(description="Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out.")] = None,
         _request_timeout: Union[
@@ -3385,7 +3385,7 @@ class CompaniesApi:
         :type axis: str
         :param include: Keep each disclosure of a period with its revision status.
         :type include: str
-        :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
+        :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC). With `as_of`, links effective after the cutoff's UTC day are excluded.  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
         :type include_predecessors: bool
         :param metric: Only this metric.
         :type metric: str
@@ -3452,7 +3452,7 @@ class CompaniesApi:
         as_of: Annotated[Optional[StrictStr], Field(description="Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.")] = None,
         axis: Annotated[Optional[StrictStr], Field(description="Only business segments or only geographic areas.")] = None,
         include: Annotated[Optional[StrictStr], Field(description="Keep each disclosure of a period with its revision status.")] = None,
-        include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
+        include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC). With `as_of`, links effective after the cutoff's UTC day are excluded.  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
         metric: Annotated[Optional[StrictStr], Field(description="Only this metric.")] = None,
         period: Annotated[Optional[StrictStr], Field(description="Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out.")] = None,
         _request_timeout: Union[
@@ -3480,7 +3480,7 @@ class CompaniesApi:
         :type axis: str
         :param include: Keep each disclosure of a period with its revision status.
         :type include: str
-        :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
+        :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC). With `as_of`, links effective after the cutoff's UTC day are excluded.  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
         :type include_predecessors: bool
         :param metric: Only this metric.
         :type metric: str
@@ -3547,7 +3547,7 @@ class CompaniesApi:
         as_of: Annotated[Optional[StrictStr], Field(description="Only filings released by this UTC day (YYYY-MM-DD, inclusive) or ISO timestamp with explicit offset.")] = None,
         axis: Annotated[Optional[StrictStr], Field(description="Only business segments or only geographic areas.")] = None,
         include: Annotated[Optional[StrictStr], Field(description="Keep each disclosure of a period with its revision status.")] = None,
-        include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
+        include_predecessors: Annotated[Optional[StrictBool], Field(description="Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC). With `as_of`, links effective after the cutoff's UTC day are excluded.  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.")] = None,
         metric: Annotated[Optional[StrictStr], Field(description="Only this metric.")] = None,
         period: Annotated[Optional[StrictStr], Field(description="Only periods of this length (`FY`, `9M`, `H`, `Q`). A balance (assets) has no length, so this leaves balances out.")] = None,
         _request_timeout: Union[
@@ -3575,7 +3575,7 @@ class CompaniesApi:
         :type axis: str
         :param include: Keep each disclosure of a period with its revision status.
         :type include: str
-        :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC).  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
+        :param include_predecessors: Also serve segments from reorganisation or redomicile predecessors (`predecessors` of kind `reorganization` or `other` on `GET /companies/{id}/`), from filings released up to and including each link's effective date (UTC). With `as_of`, links effective after the cutoff's UTC day are excluded.  Follows the predecessor chain back as `GET /filings/?include_predecessors=true` does. The latest filing reporting a period and metric wins it, whichever company filed it (`source_filing` names it). Predecessors your plan cannot see are left out.
         :type include_predecessors: bool
         :param metric: Only this metric.
         :type metric: str
