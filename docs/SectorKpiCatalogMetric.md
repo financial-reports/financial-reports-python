@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **sign_convention** | **str** |  | [readonly] 
 **plausible_range** | **List[float]** |  | [readonly] 
 **sub_profiles** | **List[str]** |  | [readonly] 
-**qualifiers** | **Dict[str, List[str]]** |  | [readonly] 
+**qualifiers** | **Dict[str, List[str]]** | Optional served qualifier keys. Lists give known values. An empty list denotes free text. | [readonly] 
 
 ## Example
 

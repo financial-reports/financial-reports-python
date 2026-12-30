@@ -69,7 +69,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     ordering = 'ordering_example' # str | Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. (optional)
     page = 56 # int | A page number within the paginated result set. (optional)
     page_size = 56 # int | Number of results to return per page. (optional)
-    trust = 'trust_example' # str | Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. (optional)
+    trust = 'trust_example' # str | Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. (optional)
 
     try:
         # Screen Companies by Sector KPIs
@@ -97,7 +97,7 @@ Name | Type | Description  | Notes
  **ordering** | **str**| Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. | [optional] 
  **page** | **int**| A page number within the paginated result set. | [optional] 
  **page_size** | **int**| Number of results to return per page. | [optional] 
- **trust** | **str**| Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. | [optional] 
+ **trust** | **str**| Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. | [optional] 
 
 ### Return type
 
@@ -132,7 +132,7 @@ List Sector KPI Verticals
 **Cost:** 1 credit per request.
 
 ---
-Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants.
+Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants. Empty qualifier arrays allow free text. Invariants are definitions, not proof of execution. See trust_filters and deprecated_trust_filters for each catalog. Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
 
 ### Example
 

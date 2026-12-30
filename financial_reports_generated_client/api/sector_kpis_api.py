@@ -53,7 +53,7 @@ class SectorKPIsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -91,7 +91,7 @@ class SectorKPIsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -164,7 +164,7 @@ class SectorKPIsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -202,7 +202,7 @@ class SectorKPIsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -275,7 +275,7 @@ class SectorKPIsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -313,7 +313,7 @@ class SectorKPIsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -502,7 +502,7 @@ class SectorKPIsApi:
     ) -> SectorKpiVerticalListResponse:
         """List Sector KPI Verticals
 
-        **Cost:** 1 credit per request.  --- Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants.
+        **Cost:** 1 credit per request.  --- Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants. Empty qualifier arrays allow free text. Invariants are definitions, not proof of execution. See trust_filters and deprecated_trust_filters for each catalog. Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -567,7 +567,7 @@ class SectorKPIsApi:
     ) -> ApiResponse[SectorKpiVerticalListResponse]:
         """List Sector KPI Verticals
 
-        **Cost:** 1 credit per request.  --- Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants.
+        **Cost:** 1 credit per request.  --- Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants. Empty qualifier arrays allow free text. Invariants are definitions, not proof of execution. See trust_filters and deprecated_trust_filters for each catalog. Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -632,7 +632,7 @@ class SectorKPIsApi:
     ) -> RESTResponseType:
         """List Sector KPI Verticals
 
-        **Cost:** 1 credit per request.  --- Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants.
+        **Cost:** 1 credit per request.  --- Lists every active Layer 1 OICS Sector KPI vertical catalog, including its version, coverage tier, bound OICS v0.4.1 class codes, intra-class sub-profiles, standardized KPI definitions, canonical SI units, qualifiers, and cross-metric invariants. Empty qualifier arrays allow free text. Invariants are definitions, not proof of execution. See trust_filters and deprecated_trust_filters for each catalog. Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

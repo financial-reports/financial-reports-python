@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **preferred_doc_types** | **List[str]** |  | [readonly] 
 **sub_profiles** | [**List[SectorKpiSubProfileSummary]**](SectorKpiSubProfileSummary.md) |  | [readonly] 
 **kpi_count** | **int** |  | [readonly] 
+**trust_filters** | **List[str]** | Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. | [readonly] 
+**deprecated_trust_filters** | **List[str]** | Accepted for compatibility. Avoid in new integrations. | [readonly] 
 **invariant_count** | **int** |  | [readonly] 
 **kpis** | [**List[SectorKpiCatalogMetric]**](SectorKpiCatalogMetric.md) |  | [readonly] 
 **invariants** | [**List[SectorKpiInvariantSummary]**](SectorKpiInvariantSummary.md) |  | [readonly] 

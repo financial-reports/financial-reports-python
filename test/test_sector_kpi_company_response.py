@@ -69,6 +69,7 @@ class TestSectorKpiCompanyResponse(unittest.TestCase):
                         raw_unit = '', 
                         raw_scale = '', 
                         currency = '', 
+                        source_scope_label = '', 
                         qualifiers = {
                             'key' : null
                             }, 
@@ -130,6 +131,7 @@ class TestSectorKpiCompanyResponse(unittest.TestCase):
                         raw_unit = '', 
                         raw_scale = '', 
                         currency = '', 
+                        source_scope_label = '', 
                         qualifiers = {
                             'key' : null
                             }, 

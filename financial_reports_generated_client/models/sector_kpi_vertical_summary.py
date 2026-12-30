@@ -39,10 +39,12 @@ class SectorKpiVerticalSummary(BaseModel):
     preferred_doc_types: List[StrictStr]
     sub_profiles: List[SectorKpiSubProfileSummary]
     kpi_count: StrictInt
+    trust_filters: List[StrictStr] = Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")
+    deprecated_trust_filters: List[StrictStr] = Field(description="Accepted for compatibility. Avoid in new integrations.")
     invariant_count: StrictInt
     kpis: List[SectorKpiCatalogMetric]
     invariants: List[SectorKpiInvariantSummary]
-    __properties: ClassVar[List[str]] = ["vertical_id", "name", "version", "tier", "oics_classes", "preferred_doc_types", "sub_profiles", "kpi_count", "invariant_count", "kpis", "invariants"]
+    __properties: ClassVar[List[str]] = ["vertical_id", "name", "version", "tier", "oics_classes", "preferred_doc_types", "sub_profiles", "kpi_count", "trust_filters", "deprecated_trust_filters", "invariant_count", "kpis", "invariants"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +87,8 @@ class SectorKpiVerticalSummary(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "vertical_id",
@@ -95,6 +99,8 @@ class SectorKpiVerticalSummary(BaseModel):
             "preferred_doc_types",
             "sub_profiles",
             "kpi_count",
+            "trust_filters",
+            "deprecated_trust_filters",
             "invariant_count",
             "kpis",
             "invariants",
@@ -143,6 +149,8 @@ class SectorKpiVerticalSummary(BaseModel):
             "preferred_doc_types": obj.get("preferred_doc_types"),
             "sub_profiles": [SectorKpiSubProfileSummary.from_dict(_item) for _item in obj["sub_profiles"]] if obj.get("sub_profiles") is not None else None,
             "kpi_count": obj.get("kpi_count"),
+            "trust_filters": obj.get("trust_filters"),
+            "deprecated_trust_filters": obj.get("deprecated_trust_filters"),
             "invariant_count": obj.get("invariant_count"),
             "kpis": [SectorKpiCatalogMetric.from_dict(_item) for _item in obj["kpis"]] if obj.get("kpis") is not None else None,
             "invariants": [SectorKpiInvariantSummary.from_dict(_item) for _item in obj["invariants"]] if obj.get("invariants") is not None else None

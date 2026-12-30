@@ -41,7 +41,7 @@ class SectorKpiCatalogMetric(BaseModel):
     sign_convention: StrictStr
     plausible_range: List[Union[StrictFloat, StrictInt]]
     sub_profiles: List[StrictStr]
-    qualifiers: Dict[str, List[StrictStr]]
+    qualifiers: Dict[str, List[StrictStr]] = Field(description="Optional served qualifier keys. Lists give known values. An empty list denotes free text.")
     __properties: ClassVar[List[str]] = ["id", "name", "category", "importance", "disclosure_grade", "period_type", "aggregation", "canonical_unit", "accepted_units", "accepted_scales", "sign_convention", "plausible_range", "sub_profiles", "qualifiers"]
 
     model_config = ConfigDict(

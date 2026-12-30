@@ -868,7 +868,7 @@ Returns standardized Layer 1 OICS operational KPIs for one company (for example 
 
 **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.
 
-**Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+**Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. On v2, `trust=platinum` is deprecated. Both `canonical_value` and `raw_value` are exact decimal strings.
 
 ### Example
 
@@ -914,7 +914,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     include_history = True # bool | When true, return all historical filing observations instead of deduplicating each period slot. (optional)
     include_predecessors = True # bool | When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date. (optional)
     metrics = 'metrics_example' # str | Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). (optional)
-    trust = 'trust_example' # str | Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. (optional)
+    trust = 'trust_example' # str | Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. (optional)
     vertical = 'vertical_example' # str | Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). (optional)
 
     try:
@@ -940,7 +940,7 @@ Name | Type | Description  | Notes
  **include_history** | **bool**| When true, return all historical filing observations instead of deduplicating each period slot. | [optional] 
  **include_predecessors** | **bool**| When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date. | [optional] 
  **metrics** | **str**| Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor). | [optional] 
- **trust** | **str**| Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served. | [optional] 
+ **trust** | **str**| Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. | [optional] 
  **vertical** | **str**| Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). | [optional] 
 
 ### Return type

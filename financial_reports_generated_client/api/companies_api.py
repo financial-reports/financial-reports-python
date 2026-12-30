@@ -2950,7 +2950,7 @@ class CompaniesApi:
         include_history: Annotated[Optional[StrictBool], Field(description="When true, return all historical filing observations instead of deduplicating each period slot.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
-        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         vertical: Annotated[Optional[StrictStr], Field(description="Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")] = None,
         _request_timeout: Union[
             None,
@@ -2967,7 +2967,7 @@ class CompaniesApi:
     ) -> SectorKpiCompanyResponse:
         """Retrieve Company Sector KPIs
 
-        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. On v2, `trust=platinum` is deprecated. Both `canonical_value` and `raw_value` are exact decimal strings.
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
@@ -2983,7 +2983,7 @@ class CompaniesApi:
         :type include_predecessors: bool
         :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
         :type metrics: str
-        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param vertical: Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
         :type vertical: str
@@ -3053,7 +3053,7 @@ class CompaniesApi:
         include_history: Annotated[Optional[StrictBool], Field(description="When true, return all historical filing observations instead of deduplicating each period slot.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
-        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         vertical: Annotated[Optional[StrictStr], Field(description="Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")] = None,
         _request_timeout: Union[
             None,
@@ -3070,7 +3070,7 @@ class CompaniesApi:
     ) -> ApiResponse[SectorKpiCompanyResponse]:
         """Retrieve Company Sector KPIs
 
-        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. On v2, `trust=platinum` is deprecated. Both `canonical_value` and `raw_value` are exact decimal strings.
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
@@ -3086,7 +3086,7 @@ class CompaniesApi:
         :type include_predecessors: bool
         :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
         :type metrics: str
-        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param vertical: Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
         :type vertical: str
@@ -3156,7 +3156,7 @@ class CompaniesApi:
         include_history: Annotated[Optional[StrictBool], Field(description="When true, return all historical filing observations instead of deduplicating each period slot.")] = None,
         include_predecessors: Annotated[Optional[StrictBool], Field(description="When true, include filings of visible predecessor companies from reorganization or redomicile chains up to each succession effective date.")] = None,
         metrics: Annotated[Optional[StrictStr], Field(description="Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).")] = None,
-        trust: Annotated[Optional[StrictStr], Field(description="Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.")] = None,
+        trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         vertical: Annotated[Optional[StrictStr], Field(description="Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")] = None,
         _request_timeout: Union[
             None,
@@ -3173,7 +3173,7 @@ class CompaniesApi:
     ) -> RESTResponseType:
         """Retrieve Company Sector KPIs
 
-        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. Both `canonical_value` and `raw_value` are exact decimal strings.
+        **Cost:** 40 credits per request.  --- Returns standardized Layer 1 OICS operational KPIs for one company (for example airline capacity and load factor, retail same-store sales and store count, or automaker deliveries and BEV share).  **Point-in-time discipline.** Pass `as_of` (UTC date `YYYY-MM-DD` or ISO-8601 datetime) to restrict results to filings published at or before `as_of` with zero lookahead.  **Multi-document precedence.** By default (`include_history=false`), each `(vertical_id, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning value: for full-year (`FY`) periods, audited annual filings (`10-K`, `10-K-ESEF`, `AR`, `MDA`) take precedence over unaudited earnings releases (`ER`), with higher `trust_tier` (`platinum` over `gold`) and later `release_datetime` breaking ties. Pass `include_history=true` to inspect every historical filing observation.  **Trust tiers and precision.** Only `platinum` and `gold` values are served; `withheld` rows are never returned. On v2, `trust=platinum` is deprecated. Both `canonical_value` and `raw_value` are exact decimal strings.
 
         :param id: A unique integer value identifying this company. (required)
         :type id: int
@@ -3189,7 +3189,7 @@ class CompaniesApi:
         :type include_predecessors: bool
         :param metrics: Comma-separated canonical metric identifiers (e.g. capacity_ask,passenger_load_factor).
         :type metrics: str
-        :param trust: Minimum trust tier filter: gold_plus (default, serves platinum and gold) or platinum (platinum only). Withheld rows are never served.
+        :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param vertical: Filter by active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
         :type vertical: str

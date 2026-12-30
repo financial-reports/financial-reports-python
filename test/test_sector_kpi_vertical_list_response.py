@@ -60,6 +60,12 @@ class TestSectorKpiVerticalListResponse(unittest.TestCase):
                                     ], )
                             ], 
                         kpi_count = 56, 
+                        trust_filters = [
+                            ''
+                            ], 
+                        deprecated_trust_filters = [
+                            ''
+                            ], 
                         invariant_count = 56, 
                         kpis = [
                             financial_reports_generated_client.models.sector_kpi_catalog_metric.SectorKpiCatalogMetric(
@@ -128,6 +134,12 @@ class TestSectorKpiVerticalListResponse(unittest.TestCase):
                                     ], )
                             ], 
                         kpi_count = 56, 
+                        trust_filters = [
+                            ''
+                            ], 
+                        deprecated_trust_filters = [
+                            ''
+                            ], 
                         invariant_count = 56, 
                         kpis = [
                             financial_reports_generated_client.models.sector_kpi_catalog_metric.SectorKpiCatalogMetric(
