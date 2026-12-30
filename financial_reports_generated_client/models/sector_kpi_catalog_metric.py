@@ -42,7 +42,7 @@ class SectorKpiCatalogMetric(BaseModel):
     plausible_range: List[Union[StrictFloat, StrictInt]]
     sub_profiles: List[StrictStr]
     qualifiers: Dict[str, List[StrictStr]] = Field(description="Optional served qualifier keys. Lists give known values. An empty list denotes free text.")
-    default_screen_qualifiers: Dict[str, StrictStr] = Field(description="Default basis qualifiers enforced on consolidated /screen/ when the caller omits those qualifier keys (for example revenue_scope=passenger_incl_ancillary and ancillary_revenue_basis=included_asc606_ifrs15 on airlines PRASK and passenger yield to require exact positive basis pairs and prevent mixed-basis rankings).")
+    default_screen_qualifiers: Dict[str, StrictStr] = Field(description="When both insurance ROE peer selection and exclusions are enabled, omitted equity, earnings and annualization keys default to these values in every ROE screen scope. For airlines, defaults apply on consolidated /screen/ when the caller omits those qualifier keys (for example revenue_scope=passenger_incl_ancillary and ancillary_revenue_basis=included_asc606_ifrs15 on airlines PRASK and passenger yield to require exact positive basis pairs and prevent mixed-basis rankings).")
     __properties: ClassVar[List[str]] = ["id", "name", "category", "importance", "disclosure_grade", "period_type", "aggregation", "canonical_unit", "accepted_units", "accepted_scales", "sign_convention", "plausible_range", "sub_profiles", "qualifiers", "default_screen_qualifiers"]
 
     model_config = ConfigDict(

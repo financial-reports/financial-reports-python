@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **plausible_range** | **List[float]** |  | [readonly] 
 **sub_profiles** | **List[str]** |  | [readonly] 
 **qualifiers** | **Dict[str, List[str]]** | Optional served qualifier keys. Lists give known values. An empty list denotes free text. | [readonly] 
-**default_screen_qualifiers** | **Dict[str, str]** | Default basis qualifiers enforced on consolidated /screen/ when the caller omits those qualifier keys (for example revenue_scope&#x3D;passenger_incl_ancillary and ancillary_revenue_basis&#x3D;included_asc606_ifrs15 on airlines PRASK and passenger yield to require exact positive basis pairs and prevent mixed-basis rankings). | [readonly] 
+**default_screen_qualifiers** | **Dict[str, str]** | When both insurance ROE peer selection and exclusions are enabled, omitted equity, earnings and annualization keys default to these values in every ROE screen scope. For airlines, defaults apply on consolidated /screen/ when the caller omits those qualifier keys (for example revenue_scope&#x3D;passenger_incl_ancillary and ancillary_revenue_basis&#x3D;included_asc606_ifrs15 on airlines PRASK and passenger yield to require exact positive basis pairs and prevent mixed-basis rankings). | [readonly] 
 
 ## Example
 
