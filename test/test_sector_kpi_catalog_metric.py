@@ -61,6 +61,9 @@ class TestSectorKpiCatalogMetric(unittest.TestCase):
                     'key' : [
                         ''
                         ]
+                    },
+                default_screen_qualifiers = {
+                    'key' : ''
                     }
             )
         else:
@@ -90,6 +93,9 @@ class TestSectorKpiCatalogMetric(unittest.TestCase):
                     'key' : [
                         ''
                         ]
+                    },
+                default_screen_qualifiers = {
+                    'key' : ''
                     },
         )
         """

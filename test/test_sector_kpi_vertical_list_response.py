@@ -94,6 +94,9 @@ class TestSectorKpiVerticalListResponse(unittest.TestCase):
                                     'key' : [
                                         ''
                                         ]
+                                    }, 
+                                default_screen_qualifiers = {
+                                    'key' : ''
                                     }, )
                             ], 
                         invariants = [
@@ -168,6 +171,9 @@ class TestSectorKpiVerticalListResponse(unittest.TestCase):
                                     'key' : [
                                         ''
                                         ]
+                                    }, 
+                                default_screen_qualifiers = {
+                                    'key' : ''
                                     }, )
                             ], 
                         invariants = [

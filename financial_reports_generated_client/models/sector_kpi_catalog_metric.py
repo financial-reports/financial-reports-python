@@ -42,7 +42,8 @@ class SectorKpiCatalogMetric(BaseModel):
     plausible_range: List[Union[StrictFloat, StrictInt]]
     sub_profiles: List[StrictStr]
     qualifiers: Dict[str, List[StrictStr]] = Field(description="Optional served qualifier keys. Lists give known values. An empty list denotes free text.")
-    __properties: ClassVar[List[str]] = ["id", "name", "category", "importance", "disclosure_grade", "period_type", "aggregation", "canonical_unit", "accepted_units", "accepted_scales", "sign_convention", "plausible_range", "sub_profiles", "qualifiers"]
+    default_screen_qualifiers: Dict[str, StrictStr] = Field(description="Default basis qualifiers enforced on consolidated /screen/ when the caller omits those qualifier keys (for example revenue_scope=passenger_incl_ancillary and ancillary_revenue_basis=included_asc606_ifrs15 on airlines PRASK and passenger yield to require exact positive basis pairs and prevent mixed-basis rankings).")
+    __properties: ClassVar[List[str]] = ["id", "name", "category", "importance", "disclosure_grade", "period_type", "aggregation", "canonical_unit", "accepted_units", "accepted_scales", "sign_convention", "plausible_range", "sub_profiles", "qualifiers", "default_screen_qualifiers"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +89,7 @@ class SectorKpiCatalogMetric(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -104,6 +106,7 @@ class SectorKpiCatalogMetric(BaseModel):
             "plausible_range",
             "sub_profiles",
             "qualifiers",
+            "default_screen_qualifiers",
         ])
 
         _dict = self.model_dump(
@@ -136,7 +139,8 @@ class SectorKpiCatalogMetric(BaseModel):
             "sign_convention": obj.get("sign_convention"),
             "plausible_range": obj.get("plausible_range"),
             "sub_profiles": obj.get("sub_profiles"),
-            "qualifiers": obj.get("qualifiers")
+            "qualifiers": obj.get("qualifiers"),
+            "default_screen_qualifiers": obj.get("default_screen_qualifiers")
         })
         return _obj
 
