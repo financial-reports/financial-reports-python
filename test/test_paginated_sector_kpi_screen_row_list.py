@@ -58,6 +58,7 @@ class TestPaginatedSectorKpiScreenRowList(unittest.TestCase):
                         raw_scale = '', 
                         currency = '', 
                         source_scope_label = '', 
+                        comparability_tier = null, 
                         qualifiers = {
                             'key' : null
                             }, 
@@ -110,6 +111,7 @@ class TestPaginatedSectorKpiScreenRowList(unittest.TestCase):
                         raw_scale = '', 
                         currency = '', 
                         source_scope_label = '', 
+                        comparability_tier = null, 
                         qualifiers = {
                             'key' : null
                             }, 

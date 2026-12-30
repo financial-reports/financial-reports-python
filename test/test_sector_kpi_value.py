@@ -53,6 +53,7 @@ class TestSectorKpiValue(unittest.TestCase):
                 raw_scale = '',
                 currency = '',
                 source_scope_label = '',
+                comparability_tier = 'standard_exact',
                 qualifiers = {
                     'key' : null
                     },
@@ -96,6 +97,7 @@ class TestSectorKpiValue(unittest.TestCase):
                 raw_scale = '',
                 currency = '',
                 source_scope_label = '',
+                comparability_tier = 'standard_exact',
                 qualifiers = {
                     'key' : null
                     },

@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **raw_scale** | **str** | Reporting scale printed in the filing before canonical normalization. | [readonly] 
 **currency** | **str** | ISO 4217 currency code for monetary or unit-economics metrics; empty for physical counts. | [readonly] 
 **source_scope_label** | **str** | Scope label stored on the winning observation before case or group normalization. | [readonly] 
+**comparability_tier** | [**ComparabilityTierEnum**](ComparabilityTierEnum.md) | ADR 0107 comparison basis. Null when the source has no tier.  * &#x60;standard_exact&#x60; - standard_exact * &#x60;standard_basis_tagged&#x60; - standard_basis_tagged * &#x60;as_reported_only&#x60; - as_reported_only | [readonly] 
 **qualifiers** | **Dict[str, Optional[object]]** | Structured scope qualifiers (e.g. fuel_basis, jv_scope, ownership). | [readonly] 
 **qualifiers_hash** | **str** | Deterministic 16-char hash of normalized qualifiers, or empty string when unqualified. | [readonly] 
 **trust_tier** | **str** | Assigned quality tier (gold or platinum). Refinery v2 AI imports are capped at gold. | [readonly] 

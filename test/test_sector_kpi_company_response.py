@@ -70,6 +70,7 @@ class TestSectorKpiCompanyResponse(unittest.TestCase):
                         raw_scale = '', 
                         currency = '', 
                         source_scope_label = '', 
+                        comparability_tier = null, 
                         qualifiers = {
                             'key' : null
                             }, 
@@ -132,6 +133,7 @@ class TestSectorKpiCompanyResponse(unittest.TestCase):
                         raw_scale = '', 
                         currency = '', 
                         source_scope_label = '', 
+                        comparability_tier = null, 
                         qualifiers = {
                             'key' : null
                             }, 

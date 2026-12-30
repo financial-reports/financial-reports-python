@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.4.249"
+__version__ = "1.4.250"
 
 # Define package exports
 __all__ = [
@@ -119,6 +119,7 @@ __all__ = [
     "CompanyResolveSummary",
     "CompanyResolveViaEnum",
     "CompanySuccessionLink",
+    "ComparabilityTierEnum",
     "Country",
     "DesignatedSponsor",
     "DividendEventPayload",
@@ -359,6 +360,7 @@ from financial_reports_generated_client.models.company_resolve_status_enum impor
 from financial_reports_generated_client.models.company_resolve_summary import CompanyResolveSummary as CompanyResolveSummary
 from financial_reports_generated_client.models.company_resolve_via_enum import CompanyResolveViaEnum as CompanyResolveViaEnum
 from financial_reports_generated_client.models.company_succession_link import CompanySuccessionLink as CompanySuccessionLink
+from financial_reports_generated_client.models.comparability_tier_enum import ComparabilityTierEnum as ComparabilityTierEnum
 from financial_reports_generated_client.models.country import Country as Country
 from financial_reports_generated_client.models.designated_sponsor import DesignatedSponsor as DesignatedSponsor
 from financial_reports_generated_client.models.dividend_event_payload import DividendEventPayload as DividendEventPayload

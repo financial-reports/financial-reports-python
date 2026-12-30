@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **sector_kpis_screen_list**
-> PaginatedSectorKpiScreenRowList sector_kpis_screen_list(vertical_id, as_of=as_of, countries=countries, fiscal_period=fiscal_period, fiscal_year=fiscal_year, metrics=metrics, oics=oics, ordering=ordering, page=page, page_size=page_size, trust=trust)
+> PaginatedSectorKpiScreenRowList sector_kpis_screen_list(vertical_id, as_of=as_of, comparability_tier=comparability_tier, countries=countries, fiscal_period=fiscal_period, fiscal_year=fiscal_year, metrics=metrics, oics=oics, ordering=ordering, page=page, page_size=page_size, qualifier=qualifier, scope=scope, trust=trust)
 
 Screen Companies by Sector KPIs
 
@@ -17,6 +17,8 @@ Screen Companies by Sector KPIs
 
 ---
 Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.
+
+By default only whole-company rows appear, excluding issuer-specific as-reported-only values. V2 comparisons require a standard tier. Ungraded pre-v2 rows remain eligible. Use `scope=segment` for slices or `scope=all` for all scopes and tiers. Filter by a served qualifier such as `qualifier=geo_scope:domestic` or a comparability tier. Filters apply before ranking. Check basis tags even when comparing company totals.
 
 **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.
 
@@ -61,6 +63,7 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     api_instance = financial_reports_generated_client.SectorKPIsApi(api_client)
     vertical_id = 'vertical_id_example' # str | Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).
     as_of = 'as_of_example' # str | Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). (optional)
+    comparability_tier = 'comparability_tier_example' # str | Filter on the reported ADR 0107 comparison basis. (optional)
     countries = 'countries_example' # str | Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). (optional)
     fiscal_period = 'fiscal_period_example' # str | Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). (optional)
     fiscal_year = 56 # int | Filter by exact fiscal year (e.g. 2025). (optional)
@@ -69,11 +72,13 @@ async with financial_reports_generated_client.ApiClient(configuration) as api_cl
     ordering = 'ordering_example' # str | Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. (optional)
     page = 56 # int | A page number within the paginated result set. (optional)
     page_size = 56 # int | Number of results to return per page. (optional)
+    qualifier = 'qualifier_example' # str | Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization. (optional)
+    scope = 'consolidated' # str | Whole-company rows, segment and subset rows, or all scopes. (optional) (default to 'consolidated')
     trust = 'trust_example' # str | Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. (optional)
 
     try:
         # Screen Companies by Sector KPIs
-        api_response = await api_instance.sector_kpis_screen_list(vertical_id, as_of=as_of, countries=countries, fiscal_period=fiscal_period, fiscal_year=fiscal_year, metrics=metrics, oics=oics, ordering=ordering, page=page, page_size=page_size, trust=trust)
+        api_response = await api_instance.sector_kpis_screen_list(vertical_id, as_of=as_of, comparability_tier=comparability_tier, countries=countries, fiscal_period=fiscal_period, fiscal_year=fiscal_year, metrics=metrics, oics=oics, ordering=ordering, page=page, page_size=page_size, qualifier=qualifier, scope=scope, trust=trust)
         print("The response of SectorKPIsApi->sector_kpis_screen_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -89,6 +94,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **vertical_id** | **str**| Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). | 
  **as_of** | **str**| Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ). | [optional] 
+ **comparability_tier** | **str**| Filter on the reported ADR 0107 comparison basis. | [optional] 
  **countries** | **str**| Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP). | [optional] 
  **fiscal_period** | **str**| Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M). | [optional] 
  **fiscal_year** | **int**| Filter by exact fiscal year (e.g. 2025). | [optional] 
@@ -97,6 +103,8 @@ Name | Type | Description  | Notes
  **ordering** | **str**| Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending. | [optional] 
  **page** | **int**| A page number within the paginated result set. | [optional] 
  **page_size** | **int**| Number of results to return per page. | [optional] 
+ **qualifier** | **str**| Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization. | [optional] 
+ **scope** | **str**| Whole-company rows, segment and subset rows, or all scopes. | [optional] [default to &#39;consolidated&#39;]
  **trust** | **str**| Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served. | [optional] 
 
 ### Return type

@@ -45,6 +45,7 @@ class SectorKPIsApi:
         self,
         vertical_id: Annotated[StrictStr, Field(description="Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")],
         as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
+        comparability_tier: Annotated[Optional[StrictStr], Field(description="Filter on the reported ADR 0107 comparison basis.")] = None,
         countries: Annotated[Optional[StrictStr], Field(description="Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
@@ -53,6 +54,8 @@ class SectorKPIsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
+        qualifier: Annotated[Optional[StrictStr], Field(description="Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization.")] = None,
+        scope: Annotated[Optional[StrictStr], Field(description="Whole-company rows, segment and subset rows, or all scopes.")] = None,
         trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         _request_timeout: Union[
             None,
@@ -69,12 +72,14 @@ class SectorKPIsApi:
     ) -> PaginatedSectorKpiScreenRowList:
         """Screen Companies by Sector KPIs
 
-        **Cost:** 40 credits per request.  --- Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.  **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.  **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
+        **Cost:** 40 credits per request.  --- Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.  By default only whole-company rows appear, excluding issuer-specific as-reported-only values. V2 comparisons require a standard tier. Ungraded pre-v2 rows remain eligible. Use `scope=segment` for slices or `scope=all` for all scopes and tiers. Filter by a served qualifier such as `qualifier=geo_scope:domestic` or a comparability tier. Filters apply before ranking. Check basis tags even when comparing company totals.  **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.  **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
 
         :param vertical_id: Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). (required)
         :type vertical_id: str
         :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
         :type as_of: str
+        :param comparability_tier: Filter on the reported ADR 0107 comparison basis.
+        :type comparability_tier: str
         :param countries: Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
         :type countries: str
         :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
@@ -91,6 +96,10 @@ class SectorKPIsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
+        :param qualifier: Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization.
+        :type qualifier: str
+        :param scope: Whole-company rows, segment and subset rows, or all scopes.
+        :type scope: str
         :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param _request_timeout: timeout setting for this request. If one
@@ -118,6 +127,7 @@ class SectorKPIsApi:
         _param = self._sector_kpis_screen_list_serialize(
             vertical_id=vertical_id,
             as_of=as_of,
+            comparability_tier=comparability_tier,
             countries=countries,
             fiscal_period=fiscal_period,
             fiscal_year=fiscal_year,
@@ -126,6 +136,8 @@ class SectorKPIsApi:
             ordering=ordering,
             page=page,
             page_size=page_size,
+            qualifier=qualifier,
+            scope=scope,
             trust=trust,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -156,6 +168,7 @@ class SectorKPIsApi:
         self,
         vertical_id: Annotated[StrictStr, Field(description="Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")],
         as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
+        comparability_tier: Annotated[Optional[StrictStr], Field(description="Filter on the reported ADR 0107 comparison basis.")] = None,
         countries: Annotated[Optional[StrictStr], Field(description="Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
@@ -164,6 +177,8 @@ class SectorKPIsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
+        qualifier: Annotated[Optional[StrictStr], Field(description="Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization.")] = None,
+        scope: Annotated[Optional[StrictStr], Field(description="Whole-company rows, segment and subset rows, or all scopes.")] = None,
         trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         _request_timeout: Union[
             None,
@@ -180,12 +195,14 @@ class SectorKPIsApi:
     ) -> ApiResponse[PaginatedSectorKpiScreenRowList]:
         """Screen Companies by Sector KPIs
 
-        **Cost:** 40 credits per request.  --- Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.  **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.  **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
+        **Cost:** 40 credits per request.  --- Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.  By default only whole-company rows appear, excluding issuer-specific as-reported-only values. V2 comparisons require a standard tier. Ungraded pre-v2 rows remain eligible. Use `scope=segment` for slices or `scope=all` for all scopes and tiers. Filter by a served qualifier such as `qualifier=geo_scope:domestic` or a comparability tier. Filters apply before ranking. Check basis tags even when comparing company totals.  **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.  **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
 
         :param vertical_id: Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). (required)
         :type vertical_id: str
         :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
         :type as_of: str
+        :param comparability_tier: Filter on the reported ADR 0107 comparison basis.
+        :type comparability_tier: str
         :param countries: Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
         :type countries: str
         :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
@@ -202,6 +219,10 @@ class SectorKPIsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
+        :param qualifier: Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization.
+        :type qualifier: str
+        :param scope: Whole-company rows, segment and subset rows, or all scopes.
+        :type scope: str
         :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param _request_timeout: timeout setting for this request. If one
@@ -229,6 +250,7 @@ class SectorKPIsApi:
         _param = self._sector_kpis_screen_list_serialize(
             vertical_id=vertical_id,
             as_of=as_of,
+            comparability_tier=comparability_tier,
             countries=countries,
             fiscal_period=fiscal_period,
             fiscal_year=fiscal_year,
@@ -237,6 +259,8 @@ class SectorKPIsApi:
             ordering=ordering,
             page=page,
             page_size=page_size,
+            qualifier=qualifier,
+            scope=scope,
             trust=trust,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -267,6 +291,7 @@ class SectorKPIsApi:
         self,
         vertical_id: Annotated[StrictStr, Field(description="Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem).")],
         as_of: Annotated[Optional[StrictStr], Field(description="Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).")] = None,
+        comparability_tier: Annotated[Optional[StrictStr], Field(description="Filter on the reported ADR 0107 comparison basis.")] = None,
         countries: Annotated[Optional[StrictStr], Field(description="Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).")] = None,
         fiscal_period: Annotated[Optional[StrictStr], Field(description="Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).")] = None,
         fiscal_year: Annotated[Optional[StrictInt], Field(description="Filter by exact fiscal year (e.g. 2025).")] = None,
@@ -275,6 +300,8 @@ class SectorKPIsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Comma-separated sort fields from: canonical_value, release_datetime, period_end, fiscal_year, metric_id, company_name, id. Prefix with - for descending.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
+        qualifier: Annotated[Optional[StrictStr], Field(description="Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization.")] = None,
+        scope: Annotated[Optional[StrictStr], Field(description="Whole-company rows, segment and subset rows, or all scopes.")] = None,
         trust: Annotated[Optional[StrictStr], Field(description="Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.")] = None,
         _request_timeout: Union[
             None,
@@ -291,12 +318,14 @@ class SectorKPIsApi:
     ) -> RESTResponseType:
         """Screen Companies by Sector KPIs
 
-        **Cost:** 40 credits per request.  --- Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.  **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.  **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
+        **Cost:** 40 credits per request.  --- Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.  By default only whole-company rows appear, excluding issuer-specific as-reported-only values. V2 comparisons require a standard tier. Ungraded pre-v2 rows remain eligible. Use `scope=segment` for slices or `scope=all` for all scopes and tiers. Filter by a served qualifier such as `qualifier=geo_scope:domestic` or a comparability tier. Filters apply before ranking. Check basis tags even when comparing company totals.  **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.  **Visibility and fences.** Only public companies, released non-hidden filings, and rows within the caller plan entitlements (countries, sources, locked watchlist, rolling history window) are served. Withheld values are never returned.
 
         :param vertical_id: Active Layer 1 OICS vertical identifier (e.g. airlines, retail_restaurants, automotive_oem). (required)
         :type vertical_id: str
         :param as_of: Point-in-time cutoff as UTC date (YYYY-MM-DD, end of day UTC) or ISO-8601 datetime (YYYY-MM-DDTHH:MM:SSZ).
         :type as_of: str
+        :param comparability_tier: Filter on the reported ADR 0107 comparison basis.
+        :type comparability_tier: str
         :param countries: Comma-separated home listing market ISO 3166-1 alpha-2 country codes (e.g. US,DE,JP).
         :type countries: str
         :param fiscal_period: Filter by fiscal period (FY, Q1, Q2, Q3, Q4, H1, H2, 9M).
@@ -313,6 +342,10 @@ class SectorKPIsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
+        :param qualifier: Public key:value pair. Repeat distinct keys to require all. Scope labels follow serving case normalization.
+        :type qualifier: str
+        :param scope: Whole-company rows, segment and subset rows, or all scopes.
+        :type scope: str
         :param trust: Use gold_plus (default) for gold and platinum. On v2, platinum is deprecated because refinery AI imports are capped at gold. The strict filter still returns rows graded platinum by Web invariant checks, if present. Withheld rows are never served.
         :type trust: str
         :param _request_timeout: timeout setting for this request. If one
@@ -340,6 +373,7 @@ class SectorKPIsApi:
         _param = self._sector_kpis_screen_list_serialize(
             vertical_id=vertical_id,
             as_of=as_of,
+            comparability_tier=comparability_tier,
             countries=countries,
             fiscal_period=fiscal_period,
             fiscal_year=fiscal_year,
@@ -348,6 +382,8 @@ class SectorKPIsApi:
             ordering=ordering,
             page=page,
             page_size=page_size,
+            qualifier=qualifier,
+            scope=scope,
             trust=trust,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -373,6 +409,7 @@ class SectorKPIsApi:
         self,
         vertical_id,
         as_of,
+        comparability_tier,
         countries,
         fiscal_period,
         fiscal_year,
@@ -381,6 +418,8 @@ class SectorKPIsApi:
         ordering,
         page,
         page_size,
+        qualifier,
+        scope,
         trust,
         _request_auth,
         _content_type,
@@ -409,6 +448,10 @@ class SectorKPIsApi:
         if as_of is not None:
             
             _query_params.append(('as_of', as_of))
+            
+        if comparability_tier is not None:
+            
+            _query_params.append(('comparability_tier', comparability_tier))
             
         if countries is not None:
             
@@ -441,6 +484,14 @@ class SectorKPIsApi:
         if page_size is not None:
             
             _query_params.append(('page_size', page_size))
+            
+        if qualifier is not None:
+            
+            _query_params.append(('qualifier', qualifier))
+            
+        if scope is not None:
+            
+            _query_params.append(('scope', scope))
             
         if trust is not None:
             

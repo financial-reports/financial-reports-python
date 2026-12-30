@@ -21,6 +21,7 @@ import json
 from datetime import date, datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from financial_reports_generated_client.models.comparability_tier_enum import ComparabilityTierEnum
 from financial_reports_generated_client.models.sector_kpi_source_filing import SectorKpiSourceFiling
 from typing import Optional, Set
 from typing_extensions import Self
@@ -47,6 +48,7 @@ class SectorKpiScreenRow(BaseModel):
     raw_scale: StrictStr = Field(description="Reporting scale printed in the filing before canonical normalization.")
     currency: StrictStr = Field(description="ISO 4217 currency code for monetary or unit-economics metrics; empty for physical counts.")
     source_scope_label: Optional[StrictStr] = Field(description="Scope label stored on the winning observation before case or group normalization.")
+    comparability_tier: Optional[ComparabilityTierEnum] = Field(description="ADR 0107 comparison basis. Null when the source has no tier.  * `standard_exact` - standard_exact * `standard_basis_tagged` - standard_basis_tagged * `as_reported_only` - as_reported_only")
     qualifiers: Dict[str, Any] = Field(description="Structured scope qualifiers (e.g. fuel_basis, jv_scope, ownership).")
     qualifiers_hash: StrictStr = Field(description="Deterministic 16-char hash of normalized qualifiers, or empty string when unqualified.")
     trust_tier: StrictStr = Field(description="Assigned quality tier (gold or platinum). Refinery v2 AI imports are capped at gold.")
@@ -66,7 +68,7 @@ class SectorKpiScreenRow(BaseModel):
     company_name: StrictStr = Field(description="Issuer legal name.")
     country_code: Optional[StrictStr] = Field(description="Home listing market ISO 3166-1 alpha-2 country code (country of primary listing).")
     oics_code: Optional[StrictStr] = Field(description="Issuer primary OICS class code under the active taxonomy.")
-    __properties: ClassVar[List[str]] = ["id", "vertical_id", "metric_id", "period_type", "period_start", "period_end", "period_label", "fiscal_year", "fiscal_period", "canonical_value", "canonical_unit", "raw_value", "raw_value_text", "raw_unit", "raw_scale", "currency", "source_scope_label", "qualifiers", "qualifiers_hash", "trust_tier", "invariant_status", "verbatim_quote", "as_reported_label", "basis_provenance", "page_number", "line_number", "sub_profile", "catalog_version", "company_id", "filing_id", "filing_type", "release_datetime", "source_filing", "company_name", "country_code", "oics_code"]
+    __properties: ClassVar[List[str]] = ["id", "vertical_id", "metric_id", "period_type", "period_start", "period_end", "period_label", "fiscal_year", "fiscal_period", "canonical_value", "canonical_unit", "raw_value", "raw_value_text", "raw_unit", "raw_scale", "currency", "source_scope_label", "comparability_tier", "qualifiers", "qualifiers_hash", "trust_tier", "invariant_status", "verbatim_quote", "as_reported_label", "basis_provenance", "page_number", "line_number", "sub_profile", "catalog_version", "company_id", "filing_id", "filing_type", "release_datetime", "source_filing", "company_name", "country_code", "oics_code"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -134,6 +136,7 @@ class SectorKpiScreenRow(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -153,6 +156,7 @@ class SectorKpiScreenRow(BaseModel):
             "raw_scale",
             "currency",
             "source_scope_label",
+            "comparability_tier",
             "qualifiers",
             "qualifiers_hash",
             "trust_tier",
@@ -206,6 +210,11 @@ class SectorKpiScreenRow(BaseModel):
         # and model_fields_set contains the field
         if self.source_scope_label is None and "source_scope_label" in self.model_fields_set:
             _dict['source_scope_label'] = None
+
+        # set to None if comparability_tier (nullable) is None
+        # and model_fields_set contains the field
+        if self.comparability_tier is None and "comparability_tier" in self.model_fields_set:
+            _dict['comparability_tier'] = None
 
         # set to None if as_reported_label (nullable) is None
         # and model_fields_set contains the field
@@ -276,6 +285,7 @@ class SectorKpiScreenRow(BaseModel):
             "raw_scale": obj.get("raw_scale"),
             "currency": obj.get("currency"),
             "source_scope_label": obj.get("source_scope_label"),
+            "comparability_tier": obj.get("comparability_tier"),
             "qualifiers": obj.get("qualifiers"),
             "qualifiers_hash": obj.get("qualifiers_hash"),
             "trust_tier": obj.get("trust_tier"),
