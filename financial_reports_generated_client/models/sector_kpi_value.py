@@ -58,7 +58,7 @@ class SectorKpiValue(BaseModel):
     basis_provenance: Optional[Dict[str, Any]] = Field(description="Structured label and basis provenance captured for this observation when available.")
     page_number: Optional[StrictInt] = Field(description="1-based source document page number when available.")
     line_number: Optional[StrictInt] = Field(description="1-based line number in processed filing markdown.")
-    sub_profile: StrictStr = Field(description="Intra-class sub-profile resolved for the extraction run.")
+    sub_profile: StrictStr = Field(description="Issuer business profile verified against the current OICS classification for v2.")
     catalog_version: StrictStr = Field(description="Version of the vertical YAML catalog used.")
     company_id: StrictInt = Field(description="Company ID of the source filing.")
     filing_id: StrictInt = Field(description="Source filing ID; join to GET /filings/{filing_id}/.")

@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **basis_provenance** | **Dict[str, object]** | Structured label and basis provenance captured for this observation when available. | [readonly] 
 **page_number** | **int** | 1-based source document page number when available. | [readonly] 
 **line_number** | **int** | 1-based line number in processed filing markdown. | [readonly] 
-**sub_profile** | **str** | Intra-class sub-profile resolved for the extraction run. | [readonly] 
+**sub_profile** | **str** | Issuer business profile verified against the current OICS classification for v2. | [readonly] 
 **catalog_version** | **str** | Version of the vertical YAML catalog used. | [readonly] 
 **company_id** | **int** | Company ID of the source filing. | [readonly] 
 **filing_id** | **int** | Source filing ID; join to GET /filings/{filing_id}/. | [readonly] 

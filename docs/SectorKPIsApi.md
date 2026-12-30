@@ -18,7 +18,7 @@ Screen Companies by Sector KPIs
 ---
 Paginated cross-company peer screener over standardized Layer 1 OICS Sector KPIs for one vertical. Values are normalized into SI-canonical units for direct cross-border comparison and sorting.
 
-By default only whole-company rows appear, excluding issuer-specific as-reported-only values. V2 comparisons require a standard tier. Ungraded pre-v2 rows remain eligible. Use `scope=segment` for slices or `scope=all` for all scopes and tiers. Filter by a served qualifier such as `qualifier=geo_scope:domestic` or a comparability tier. Filters apply before ranking. Check basis tags even when comparing company totals.
+By default only whole-company rows appear, excluding issuer-specific as-reported-only values. The four v2 catalogs require a verified primary issuer profile for all scopes. V2 comparisons require a standard tier. Ungraded pre-v2 rows remain eligible. Use `scope=segment` for slices or `scope=all` for all scopes and tiers. Filter by a served qualifier such as `qualifier=geo_scope:domestic` or a comparability tier. Filters apply before ranking. Check basis tags even when comparing company totals.
 
 **Deduplication and precedence.** Each `(company, metric_id, period_end, period_span, qualifiers_hash)` slot resolves to one winning filing before pagination: audited annual filings take precedence over unaudited releases for `FY`, followed by `platinum` over `gold` and latest `release_datetime`.
 
